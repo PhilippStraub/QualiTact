@@ -1,9 +1,12 @@
-version: "3.9"
+name: qualitact
 
 services:
   jena-fuseki:
     image: stain/jena-fuseki:5.1.0
     container_name: jena-fuseki
+    # Image läuft standardmäßig als uid 100 (fuseki); das frisch angelegte
+    # Named Volume unter /fuseki/databases gehört aber root -> "Not writable".
+    user: "0:0"
     environment:
       ADMIN_PASSWORD: admin
       FUSEKI_BASE: /fuseki

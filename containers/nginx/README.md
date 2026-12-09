@@ -286,7 +286,7 @@ If backend services can't communicate:
 ```powershell
 # Check Docker networks
 docker network ls
-docker network inspect containers_backend-network
+docker network inspect qualitact_backend-network
 
 # Ensure services are on the correct network
 docker-compose ps
@@ -349,7 +349,6 @@ containers/nginx/
 - [ ] Implement request/response logging to ELK stack
 - [ ] Add WebSocket support for real-time updates
 - [ ] Implement API versioning (e.g., `/api/v1/`, `/api/v2/`)
-- [ ] Add GraphQL endpoint as alternative to REST
 - [ ] Implement request ID tracking for distributed tracing
 - [ ] Add A/B testing support with traffic splitting
 - [ ] Implement circuit breaker pattern for backend services
