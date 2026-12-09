@@ -22,7 +22,7 @@ The QualiTact model in this branch is based on linked quality attributes and tac
 ├── quality attribute assessment sheet.xlsx   #Assessment sheet used for studies' quality attribute retrieval
 ├── README.md                                 #You are here!
 ├── js/                                       #Javascript modules webpage
-├── semantic model development/               #Tools for semantic model creation
+├── tools for semantic model creation/               #Tools for semantic model creation, now integrated as containers
 │   ├── foundational_semantic_model_generator/
 │   ├── semantic_model_generator/
 │   ├── score_analysis_project_QAxTactics/
