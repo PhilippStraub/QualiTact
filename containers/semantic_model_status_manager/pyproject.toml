@@ -1,0 +1,25 @@
+[project]
+name = "semantic-model-status-manager"
+version = "0.1.0"
+description = "Microservice for tracking semantic model creation process status"
+authors = [
+    {name = "Your Name", email = "you@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "fastapi>=0.128.5,<0.129.0",
+    "uvicorn>=0.40.0,<0.41.0",
+    "aio-pika>=9.5.8,<10.0.0",
+    "pydantic>=2.0.0,<3.0.0"
+]
+
+[tool.poetry]
+packages = [{include = "semantic_model_status_manager", from = "src"}]
+
+[tool.poetry.scripts]
+semantic-model-status-manager = "semantic_model_status_manager.main:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

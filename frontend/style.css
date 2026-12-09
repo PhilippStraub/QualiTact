@@ -1,0 +1,780 @@
+/* Site-wide text-selection highlight: subtle yellow (brand color) instead of the browser-default blue */
+::selection {
+  background-color: rgba(255, 193, 7, 0.35);
+  color: inherit;
+}
+
+.filters {
+  background-color: #f5f5ff;
+  border-radius: 15px;
+  margin: 20px;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.filterbar-toggle-btn {
+  flex: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 6px 12px;
+  color: #212529;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filterbar-toggle-btn i {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.filterbar-toggle-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.filterbar-toggle-btn:hover {
+  color: #997404;
+  border-color: #ffc107;
+  background: #fff8e1;
+}
+
+.filterbar-toggle-btn.active {
+  color: #997404;
+}
+
+.display-6{
+    text-align: center;
+    margin-top: 20px;
+    /* margin-bottom: 10px; */
+}
+
+.page-header-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.page-header-row .filterbar-toggle-btn {
+  margin-top: 20px;
+}
+
+.page-header-row nav.navbar {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.navbar {
+  /* border-top: 1px solid #dee2e6; */
+  border-bottom: 1px solid #dee2e6;
+  padding: 0;
+}
+.navbar-brand {
+    padding-top: 0;
+    min-width: 0;
+    margin-left: 2rem;
+}
+.navbar .container-fluid {
+  justify-content: center;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.navbar .navbar-nav {
+  margin-right: 0 !important;
+  align-items: baseline;
+}
+
+@media (max-width: 991.98px) {
+  .navbar .container-fluid {
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .navbar-brand {
+    white-space: normal;
+  }
+
+  .navbar-brand .display-6 {
+    font-size: clamp(1.05rem, 5.2vw, 1.4rem);
+    margin: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .navbar .navbar-collapse {
+    width: 100%;
+  }
+
+  .navbar .navbar-nav {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .filterbar-toggle-btn {
+    display: none;
+  }
+
+  .navbar-brand .display-6 {
+    font-size: clamp(1.3rem, 7vw, 1.7rem);
+  }
+}
+
+/* Bootstrap defaults .nav-link.active/.dropdown-item.active to the blue primary color; use the site's yellow instead, kept subtle */
+.navbar .nav-link.active {
+  color: #997404;
+}
+
+.navbar .dropdown-item.active,
+.navbar .dropdown-item:active {
+  background-color: rgba(255, 193, 7, 0.2);
+  color: #997404;
+}
+
+/* Applied by backendAvailability.js to nav links marked [data-requires-backend]
+   (Taxonomies, Admin, API docs) when /api/health is unreachable — e.g. on a
+   static GitHub Pages deployment, which has no nginx/backend behind it. */
+.navbar .nav-link.nav-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+#upper-model {
+  /* border-top: 1px solid #dee2e6; */
+  /* padding-top: 18px;
+  margin-top: 6px; */
+}
+
+.subpage-nav-link {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #6c757d;
+  text-decoration: none;
+  padding: 6px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  background: #fff;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.subpage-nav-link:hover {
+  color: #997404;
+  border-color: #ffc107;
+}
+
+.subpage-nav-link.back {
+  right: auto;
+  left: 20px;
+}
+
+@media (max-width: 700px) {
+  .subpage-nav-link {
+    position: static;
+    transform: none;
+    display: inline-flex;
+    margin: 0 auto 10px;
+  }
+
+  .page-header-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .page-header-row .display-6 {
+    order: 2;
+  }
+}
+
+#stats{
+  margin: 20px 20px 0 20px;
+  padding: 5px;
+}
+
+.filters input{
+    display: inline-block;
+}
+
+
+.filters button{
+    display: inline-block;
+
+}
+
+#filtersCollapse .ps-2,
+#filtersCollapse .addfilters {
+  display: block;
+  width: 100%;
+}
+
+#filtersCollapse label {
+  display: block;
+  width: 100%;
+}
+
+#filtersCollapse .slider,
+#filtersCollapse input[type="number"] {
+  display: inline-block;
+}
+
+
+#kanten .btn-sm{
+    margin-bottom: 5px;
+}
+
+.filters label{
+    margin-bottom: 15px;
+}
+
+#checkboxContainer label{
+    margin-bottom: 10px;
+}
+
+#tacticCheckboxContainer label{
+    margin-bottom: 10px;
+}
+
+.col-12.col-md-auto{
+    background-color: white;
+}
+
+.col-12.col-md-8{
+    background-color: white;
+}
+
+
+#checkboxContainer{
+    max-height: 450px;
+
+}
+
+#tacticCheckboxContainer{
+        max-height: 450px;
+}
+
+.filters p{
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#filterbar{
+    display: block;
+}
+
+
+
+.jstree-default .jstree-themeicon.bi {
+  background: none !important;
+
+  transform: rotate(90deg); 
+}
+
+.input-group {
+  display: flex;
+  flex-wrap: nowrap; 
+  align-items: center; 
+}
+
+.input-group-text {
+  white-space: nowrap; 
+}
+.slider{
+    width: 60%;
+}
+
+#correlationInput {
+    margin-left: 20px;
+}
+
+#certaintyInput{
+    width: 75px;
+}
+
+#correlationInput{
+    width: 75px;
+}
+
+#correlationTacticsInput{
+    width: 75px;
+}
+
+.filters .overflow-auto{
+    max-height: 230px;
+    width: 100%;
+}
+
+#tree-QA{
+    max-height: 170px;
+}
+
+.correlationsvalue{
+    font-weight: normal;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+
+
+.form-control{
+    padding: .200rem .75rem;
+}
+
+.searchbar input{
+  max-width: 45%;
+}
+
+.tree_stats{
+    float: right;
+    text-align: right;
+}
+
+#filtersCollapseHead{
+    font-style: bold;
+}
+.addfilters{
+    font-size: 14px;
+}
+
+.addfilters .form-control{
+  margin-left: 1rem;
+}
+
+.otherFilters{
+    font-weight: normal;
+
+    margin-top: 10px;
+}
+
+.filters .addfilters label{
+    margin-bottom: 5px;
+}
+
+#legend{
+    color: #aaa;
+    font-size: 14px; 
+}
+
+#legend i{
+    margin-right: 5px;
+}
+#hexagonLegend {
+  display: inline-block;
+  transform: rotate(90deg);
+}
+
+.form-check-label{
+    font-weight: normal;
+}
+
+.form-check-inline{
+  margin-right: 0;
+}
+
+#positiveBox{
+  margin-right: 1rem;
+}
+
+.posNeg{
+    margin-top: 5pt;
+}
+
+.ps-2{
+    padding-left: 1rem !important;
+}
+
+#network { 
+  height: 800px; 
+  border: 0px solid #ccc; 
+  margin-top: 0px; 
+}
+
+label { 
+  font-weight: bold; 
+}
+
+.filters { 
+  margin-bottom: 10px; 
+}
+
+#kanten,
+.posNeg,
+.form-check {
+  display: inline-block;
+}
+
+.filters button { 
+  margin-left: 0px; 
+}
+
+#loadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  flex-direction: column;
+}
+#loadingOverlay.show {
+  display: flex;
+}
+.loading-content {
+  text-align: center;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #0d6efd;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.progress-container {
+  width: 300px;
+  margin: 15px auto 10px;
+}
+.progress {
+  height: 25px;
+}
+.loading-text {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+}
+.loading-details {
+  font-size: 12px;
+  color: #666;
+  margin-top: 10px;
+}
+
+#upper-model {
+  align-items: flex-end;
+}
+
+#exportGroup {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  width: fit-content;
+  margin-left: auto;
+}
+
+#includeTacticRelationsWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 5px 0;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+#includeTacticRelations:checked {
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+#includeTacticRelations:focus {
+  border-color: #6c757d;
+  box-shadow: 0 0 0 0.25rem rgba(108, 117, 125, 0.25);
+}
+
+#applyScore {
+  float: right;
+  margin-top: 10px;
+}
+
+@media (max-width: 1100.98px) {
+
+  .col-12.col-md-auto button {
+    margin-top: 10px;
+  }
+
+  #filterbar {
+    max-height: none;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+  
+  .col-12.col-md-8 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+  
+   .row>* {
+    width: fit-content;
+   }
+   #export-area{
+    width: fit-content;
+   }
+
+}
+
+@media (max-width: 1500px) {
+
+  .searchbar input{
+    max-width: 100%;
+  }
+
+
+}
+
+/* Above 1500px the filter toggle button (sitting inline with the navbar)
+   pulls the navbar's centering off-axis. Take it out of the flex flow so
+   the navbar centers on the full row width again. */
+/* @media (min-width: 1501px) {
+  .page-header-row .filterbar-toggle-btn {
+    position: absolute;
+    top: 20px;
+    left: 0;
+  }
+
+  .page-header-row nav.navbar {
+    width: 100%;
+  }
+} */
+
+@media (min-width: 1101px) {
+  body, html {
+    overflow: hidden;
+  }
+  
+  #filterbar {
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    direction: rtl;
+    scrollbar-width: thin;
+  }
+  
+  #filterbar > * {
+    direction: ltr;
+  }
+  
+  #filterbar::-webkit-scrollbar {
+    width: 12px;
+  }
+  
+  
+  #filterbar::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+  }
+  
+  .filters {
+    scrollbar-width: thin;
+  }
+
+  .filters::-webkit-scrollbar {
+    width: 12px;
+  }
+
+}
+
+@media (min-width: 1851px) {
+ .col-md-4{
+  width: 25%;
+ }
+
+
+}
+
+@media (max-width: 767.98px) {
+  #network {
+    height: 50vh;
+  }
+
+  body {
+    padding-bottom: 64px;
+  }
+
+  #export-area {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 12px;
+    background: #fff;
+    border-top: 1px solid #e0e0e0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 1050;
+    display: flex;
+    justify-content: center;
+  }
+
+  #exportGroup {
+    margin: 0 auto;
+  }
+}
+
+/* Admin / Model Update page */
+/* Same centered max-width as the taxonomy pages (#taxonomyPage in taxonomy.css) */
+#adminUpdatePage {
+  padding: 0 24px 60px;
+}
+
+#adminUpdatePage .page-header-row,
+#adminUpdatePage > .row {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Same body/html scroll override as the taxonomy pages: the >=1101px rule
+   above locks scrolling for the model page's fixed-height network canvas;
+   this page has no such canvas and must scroll normally. */
+@media (min-width: 1101px) {
+  html:has(#adminUpdatePage), body:has(#adminUpdatePage) {
+    overflow: auto !important;
+  }
+}
+
+.card-subtitle {
+  font-style: italic;
+  font-weight: normal !important;
+  margin-top: 0 !important;
+  margin-bottom: 10px;
+}
+
+
+.file-clear-btn {
+  flex-shrink: 0;
+}
+
+.admin-file-field {
+  margin-bottom: 14px;
+}
+
+.admin-file-field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.admin-file-field .expected-filename {
+  font-weight: 400;
+  color: #6c757d;
+  font-size: 0.78rem;
+}
+
+.file-check {
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
+
+.file-check:empty {
+  display: none;
+}
+
+.file-check-ok {
+  color: #146c2e;
+}
+
+.file-check-error {
+  color: #b02a37;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge-processing {
+  background: rgba(255, 193, 7, 0.2);
+  color: #997404;
+}
+
+.status-badge-completed {
+  background: rgba(25, 135, 84, 0.15);
+  color: #146c2e;
+}
+
+.status-badge-failed {
+  background: rgba(220, 53, 69, 0.15);
+  color: #b02a37;
+}
+
+.event-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+}
+
+.event-timeline li {
+  padding: 6px 0;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.event-timeline li:last-child {
+  border-bottom: none;
+}
+
+.event-timeline .event-service {
+  color: #495057;
+}
+
+.event-timeline .event-time {
+  color: #6c757d;
+  white-space: nowrap;
+}
+
+.admin-form-message {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.admin-form-message.success {
+  color: #146c2e;
+}
+
+.admin-form-message.error {
+  color: #b02a37;
+}
+
+#csvMeta {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #6c757d;
+}

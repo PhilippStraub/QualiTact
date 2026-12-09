@@ -1,0 +1,2039 @@
+{
+  "response": {
+    "metadata": {
+      "timestamp": "2026-06-16T17:00:13.281706+00:00",
+      "version": "1.0",
+      "statistics": {
+        "total_tactics": 209,
+        "total_quality_attributes": 57,
+        "total_examples": 1
+      }
+    },
+    "tactics": [
+      {
+        "id": "ADMM-based_compression",
+        "name": "ADMM-based compression",
+        "definition": "The tactic ADMM-based compression addresses the stimulus training run by applying the architectural modification of integrating the Alternating Direction Method of Multipliers to enforce sparsity or pruning constraints to the artifact AI model during the development phase of Modeling, resulting in the system response of systematically removing redundant parameters while maintaining decision-making capabilities.",
+        "definitionReferences": ["https://doi.org/10.1109/ISQED51717.2021.9424308", "https://doi.org/10.1145/3297858.3304076"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Ablation",
+        "name": "Updated via Nginx",
+        "definition": "The tactic Ablation addresses the stimulus inference request under model-size and latency constraints by applying the architectural modification of targeted removal or deactivation of whole network components (layers, blocks, or attention heads) to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference with the ablated component set removed from the network.",
+        "definitionReferences": ["https://doi.org/10.1145/3721146.3721957", "https://doi.org/10.1145/3437984.3458834"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Activation_function_selection",
+        "name": "Activation function selection",
+        "definition": "The tactic Activation function selection addresses the stimulus training run by applying the architectural modification of adapting the activation functions to the artifact AI model during the development phase of Modeling, resulting in the system response of adjusting the learning properties and activation behaviour.",
+        "definitionReferences": ["https://doi.org/10.1109/TASLP.2016.2592698", "https://openreview.net/forum?id=Skgvy64tvr", "https://doi.org/10.1007/978-3-319-46493-0_40"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Adapter_module",
+        "name": "Adapter module",
+        "definition": "The tactic Adapter module addresses the stimulus inference request by applying the architectural modification of inserting small, trainable parameter blocks sequentially between the sublayers of a pre-trained model’s layers without altering original weights to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of processing the layer output through the inserted bottleneck adapter in series and adding the adapter's transformation back into the residual stream while the backbone stays frozen.",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.1902.00751', 'https://doi.org/10.48550/arXiv.2005.00247'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Adaptive_batching",
+        "name": "Adaptive batching",
+        "definition": "The tactic Adaptive batching addresses the stimulus variable inference request arrival rates by applying the architectural modification of dynamically adjusting batch sizes based on request patterns and latency constraints to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of processing inference requests with dynamically adjusted batch sizes.",
+        "definitionReferences": ["https://doi.org/10.1109/SC41405.2020.00073", "https://doi.org/10.1109/ICOIN59985.2024.10572152"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Adaptive_model_scheduling",
+        "name": "Adaptive model scheduling",
+        "definition": "The tactic Adaptive model scheduling addresses the stimulus heterogeneous inference requests under resource constraints by applying the architectural modification of dynamic selection and scheduling of models based on runtime conditions to the artifact model serving system during the development phase of Operation, resulting in the system response of executing inference with dynamically scheduled models based on runtime conditions.",
+        "definitionReferences": ["https://doi.org/10.1145/3494559", "https://doi.org/10.1145/3617507"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Additional_side_branches_with_uncertainty_measures",
+        "name": "Additional side branches with uncertainty measures",
+        "definition": "The tactic Additional side branches with uncertainty measures addresses the stimulus inference request by applying the architectural modification of separating the inference pipeline into a main branch and several attached side branches with dedicated exit points to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of enabling high-confidence samples to leave the model early and avoiding processing through all layers.",
+        "definitionReferences": ["https://doi.org/10.1109/ICPR.2016.7900006", "https://doi.org/10.1109/ICDCS.2017.226"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Adversarial_generation_decoupling",
+        "name": "Adversarial generation decoupling",
+        "definition": "The tactic Adversarial generation decoupling addresses the stimulus arriving training mini-batch by applying the architectural modification of decoupling the generation of adversarial examples from the model being trained to the artifact training pipeline during the development phase of Modeling, resulting in the system response of generating adversarial examples through the dedicated generator model, forwarding them to the training target, and computing parameter updates exclusively on the training target's weights.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1705.07204", "https://doi.org/10.48550/arXiv.1901.08573"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Adversarial_training",
+        "name": "Adversarial training",
+        "definition": "The tactic Adversarial training addresses the stimulus perturbed model input by applying the architectural modification of incorporating adversarially perturbed samples to the artifact AI model during the development phase of Modeling, resulting in the system response of training on adversarially perturbed inputs and updating parameters to resist such perturbations.",
+        "definitionReferences": ["'https://dl.acm.org/doi/10.5555/3540261.3540685', 'https://openreview.net/forum?id=rklOg6EFwS', 'https://doi.org/10.1109/ICCV48922.2021.01613'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Analysis_cooldown",
+        "name": "Analysis cooldown",
+        "definition": "The tactic Analysis cooldown addresses the stimulus an analysis request arriving before the minimum waiting period since the last completed analysis has elapsed by applying the architectural modification of introducing a minimum-interval enforcement gate in the analysis scheduler that suppresses analysis requests arriving within the cooldown window to the artifact model monitoring system during the development phase of Deployment, resulting in the system response of suppressing the incoming analysis request while the cooldown timer is active, and upon cooldown expiration executing the analysis operation and restarting the cooldown timer.",
+        "definitionReferences": ["https://doi.org/10.1145/3644815.3644961", "https://doi.org/10.48550/arXiv.2601.00554", "https://doi.org/10.48550/arXiv.2309.00022"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Architecture_design_optimization_with_reinforcement_learning",
+        "name": "Architecture design optimization with reinforcement learning",
+        "definition": "The tactic Architecture design optimization with reinforcement learning addresses the stimulus inference request under specific constraints by applying the architectural modification of automatic exploration of candidate architectures by formulating a reinforcement learning problem in which architectural decisions are encoded as variables, constraints, and reward functions to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference using a constraint-optimized architecture.",
+        "definitionReferences": ["https://doi.org/10.1109/TCAD.2020.3046568", "https://doi.org/10.1109/CVPR.2019.00881"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Architecture_design_through_math._optimization",
+        "name": "Architecture design through math. optimization",
+        "definition": "The tactic Architecture design through math. optimization addresses the stimulus inference request under specific constraints by applying the architectural modification of automatic exploration of candidate architectures by formulating a mathematical optimization problem in which architectural decisions are encoded as variables, constraints, and objective functions to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference using a constraint-optimized architecture.",
+        "definitionReferences": ["'https://doi.org/10.1002/sys.21528', 'https://doi.org/10.48550/arXiv.1802.00150', 'https://doi.org/10.1145/3243734.3243855'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Asynchronous_communication",
+        "name": "Asynchronous communication",
+        "definition": "The tactic Asynchronous communication addresses the stimulus inter-component communication where other's availability or processing readiness cannot be guaranteed by applying the architectural modification of introducing an intermediary message queue or broker between communicating components that buffers outgoing messages and decouples the timing of message sending from message receipt to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of dispatching messages to the intermediary queue and immediately resuming sender execution, while the queue buffers and forwards messages to the receiving component upon its availability.",
+        "definitionReferences": ["https://doi.org/10.1145/3437801.3441596", "https://doi.org/10.48550/arXiv.2402.06085", "https://doi.org/10.48550/arXiv.2603.21600"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Automatic_retraining_and_deployment_triggering",
+        "name": "Automatic retraining and deployment triggering",
+        "definition": "The tactic Automatic retraining and deployment triggering addresses the stimulus model performance degradation or drift detection by applying the architectural modification of automated pipeline triggering model retraining and deployment based on monitoring metrics to the artifact CI/CD Pipeline during the development phase of Operation, resulting in the system response of automatically triggering model retraining and deployment based on performance metrics.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2405.09819", "https://doi.org/10.1109/TII.2025.3528563"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Automatic_testing",
+        "name": "Automatic testing",
+        "definition": "The tactic Automatic testing addresses the stimulus a new model version or code change submitted to the integration pipeline by applying the architectural modification of embedding automated test execution pipelines into the software development workflow that are triggered by model change events and run configured validation test suites to the artifact CI/CD Pipeline during the development phase of Verification, resulting in the system response of receiving the submitted change event, triggering the execution of the configured test suites against the updated model artifact, and reporting the test results back to the integration pipeline.",
+        "definitionReferences": ["https://doi.org/10.1145/3377811.3380368", "https://doi.org/10.48550/arXiv.2509.13656", "https://doi.org/10.48550/arXiv.2604.00222"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Background_queue",
+        "name": "Background queue",
+        "definition": "The tactic Background queue addresses the stimulus a non-time-critical task of the system that does not require the calling process to block and wait for immediate completion by applying the architectural modification of introducing a background queue component and dedicated worker processes that buffer submitted tasks independently of the main execution thread and process them asynchronously to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of accepting the submitted task into the background queue, immediately returning control to the calling process, and independently executing the queued tasks through background workers without blocking primary operations.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2503.02164", "https://doi.org/10.48550/arXiv.2410.07381"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Binary_and_ternary_weights_training",
+        "name": "Binary and ternary weights training",
+        "definition": "The tactic Binary and ternary weights training addresses the stimulus arriving inference request by applying the architectural modification of training the network with a straight-through estimator and full-precision latent weights that are discretized in the forward pass to either a binary {-1, +1} or ternary {-1, 0, +1} value set to the artifact AI model during the development phase of Modeling, resulting in the system response of computing layer outputs by applying the discretized binary or ternary weight values to incoming activations, replacing floating-point multiply-accumulate operations with low-complexity integer operations, and propagating results through the network.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1602.02830", "https://doi.org/10.48550/arXiv.1605.04711", "https://doi.org/10.48550/arXiv.1612.01064"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Binary_weights_and_activations",
+        "name": "Binary weights and activations",
+        "definition": "The tactic Binary weights and activations addresses the stimulus inference request by applying the architectural modification of restricting the numeric precision of weights and activations to discrete values −1 and +1 to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference with 1-bit weights and activations using bitwise XNOR and popcount in place of floating-point multiply-accumulate.",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.1603.05279', 'https://doi.org/10.48550/arXiv.1609.07061'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Bottleneck_module",
+        "name": "Bottleneck module",
+        "definition": "The tactic Bottleneck module addresses the stimulus inference request by applying the architectural modification of introducing a network module to compress intermediate representations within the inference pipeline into a lower-dimensional latent space, before expanding and forwarding it to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference with reduced complexity.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1912.05124", "https://doi.org/10.18653/v1/2020.acl-main.195"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Buffering",
+        "name": "Buffering",
+        "definition": "The tactic Buffering addresses the stimulus data units arriving from the producer at a rate exceeding the consumer component's current processing rate by applying the architectural modification of introducing an intermediate buffer component between producer and consumer that temporarily stores incoming data units when the producer's output rate exceeds the consumer's processing rate to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of writing incoming data units into the intermediate buffer upon arrival and releasing them to the consumer at the consumer's processing rate, thereby decoupling the producer's write rate from the consumer's read rate.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2506.01971", "https://doi.org/10.48550/arXiv.1708.00720", "https://doi.org/10.48550/arXiv.2604.06956"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Cache_preloading",
+        "name": "Cache preloading",
+        "definition": "The tactic Cache preloading addresses the stimulus inference request with predictable access patterns by applying the architectural modification of preemptively loading model parameters or intermediate results into cache memory to the artifact software system during the development phase of Design Definition Process, resulting in the system response of executing inference with preloaded cache memory.",
+        "definitionReferences": ["https://doi.org/10.1109/JIOT.2020.2986015", "https://doi.org/10.48550/arXiv.2501.08192"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Centralized_configuration",
+        "name": "Centralized configuration",
+        "definition": "The tactic Centralized configuration addresses the stimulus a (distributed) system component requesting its configuration parameters during initialization or runtime by applying the architectural modification of consolidating all system configuration parameters in a single authoritative configuration store to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of routing the configuration request to the central configuration store, retrieving the applicable parameters, and delivering them to the requesting component.",
+        "definitionReferences": ["https://doi.org/10.1145/3183519.3183540", "https://doi.org/10.54660/IJMRGE.2020.1.1.110-114", "https://doi.org/10.51594/csitrj.v4i2.613"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Classification_analysis_below_threshold",
+        "name": "Classification analysis below threshold",
+        "definition": "The tactic Classification analysis below threshold addresses the stimulus inference request producing a prediction with confidence score below the defined acceptance threshold by applying the architectural modification of routing low-confidence predictions to a secondary analysis pipeline or human review workflow to the artifact inference pipeline during the development phase of Design Definition Process, resulting in the system response of forwarding uncertain predictions through an alternative processing path instead of returning them as final outputs.",
+        "definitionReferences": ["https://doi.org/10.1109/CVPR.2019.00121", "https://doi.org/10.48550/arXiv.1705.08500"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Classification_confidence_analysis",
+        "name": "Classification confidence analysis",
+        "definition": "The tactic Classification confidence analysis addresses the stimulus an inference request producing a classification output to be consumed by a component requiring prediction reliability information by applying the architectural modification of augmenting the inference pipeline with a confidence analysis step that evaluates uncertainty metrics for each classification output to the artifact inference pipeline during the development phase of Design Definition Process, resulting in the system response of computing uncertainty metrics for the classification output and attaching the resulting confidence score to the prediction before passing it to the downstream consumer.",
+        "definitionReferences": ["https://proceedings.mlr.press/v70/guo17a.html", "https://doi.org/10.48550/arXiv.2107.03342", "https://doi.org/10.48550/arXiv.1703.04977"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Classification_documentation",
+        "name": "Classification documentation",
+        "definition": "The tactic Classification documentation addresses the stimulus an inference request producing a classification result that must be captured with its decision context for audit or accountability purposes by applying the architectural modification of attaching a documentation component to the inference pipeline that records each classification result alongside its associated metadata and explanatory information to the artifact inference pipeline during the development phase of Design Definition Process, resulting in the system response of capturing the classification result, its associated metadata, and explanatory information and persisting them as a structured record.",
+        "definitionReferences": ["https://doi.org/10.1145/3287560.3287596", "https://doi.org/10.48550/arXiv.1910.10045", "https://doi.org/10.48550/arXiv.1803.09010"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Closed-loop_learning",
+        "name": "Closed-loop learning",
+        "definition": "The tactic Closed-loop learning addresses the stimulus availability of corrected results (ground-truth feedback) for previously served predictions during operation by applying the architectural modification of feeding deployment-time inputs together with their corrected results back into the learning process as new supervised signal to the artifact AI model during the development phase of Operation, resulting in the system response of retraining the deployed model on accumulated input–correction pairs to close the feedback loop.",
+        "definitionReferences": ["'https://doi.org/10.1109/ISCAS51556.2021.9401154', 'https://doi.org/10.1109/JIOT.2019.2917066', 'https://doi.org/10.3390/s21041339'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Cloud_compression_and_edge_reconstruction",
+        "name": "Cloud compression and edge reconstruction",
+        "definition": "The tactic Cloud compression and edge reconstruction addresses the stimulus transmission of an AI model from cloud to edge by applying the architectural modification of compressing the model in the cloud and reconstructing it on an edge device to the artifact CI/CD Pipeline during the development phase of System Architecture Definition, resulting in the system response of transmitting compressed model between cloud and edge.",
+        "definitionReferences": ["https://doi.org/10.1109/JIOT.2020.2986015", "https://doi.org/10.1016/j.icte.2021.12.007"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Comparative_architectural_analysis",
+        "name": "Comparative architectural analysis",
+        "definition": "The tactic Comparative architectural analysis addresses the stimulus multiple candidate architectures for a system with competing quality attribute requirements by applying the architectural modification of systematically comparing multiple architectural variants against evaluation criteria to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of evaluating each candidate architecture against the defined criteria, producing a documented comparative assessment to inform the architecture selection decision.",
+        "definitionReferences": ["https://doi.org/10.1109/52.542294", "https://doi.org/10.48550/arXiv.1808.05377"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Competing_models_",
+        "name": "Competing models ",
+        "definition": "The tactic Competing models  addresses the stimulus inference request by applying the architectural modification of deploying multiple models operating in parallel on same task to the artifact model serving system during the development phase of Design Definition Process, resulting in the system response of running the redundant models in parallel on the same task and selecting or comparing their outputs for the final result.",
+        "definitionReferences": ["https://dl.acm.org/doi/10.5555/3154630.3154681", "https://doi.org/10.48550/arXiv.1909.06677"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Concurrent_processing_hardware",
+        "name": "Concurrent processing hardware",
+        "definition": "The tactic Concurrent processing hardware addresses the stimulus ongoing computational task request by applying the architectural modification of using hardware which is capable of executing multiple computations across separate processing units or cores to the artifact hardware platform during the development phase of System Architecture Definition, resulting in the system response of executing computation tasks concurrently.",
+        "definitionReferences": ["'https://doi.org/10.1145/2973750.2973777', 'https://doi.org/10.1145/3093337.3037698', 'https://doi.org/10.1109/JIOT.2021.3067382'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Containerization",
+        "name": "Containerization",
+        "definition": "The tactic Containerization addresses the stimulus arriving component deployment request by applying the architectural modification of encapsulating software components and their runtime dependencies into isolated, portable execution environments to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of launching the requested component from its container image, resolving its dependencies within the isolated environment, and executing it independently of the underlying hardware and operating system configuration.",
+        "definitionReferences": ["'https://doi.org/10.5555/2600239.2600241', 'https://doi.org/10.1109/MCC.2014.51', 'https://doi.org/10.1145/2898442.2898444'"],
+        "plantUML": null,
+        "examples": [
+          {
+            "id": "69a6e29ecd4f6b23527749dd",
+            "title": "Test2",
+            "language": "java",
+            "code": "boolean i = true",
+            "createdAt": "2026-03-03T13:31:10.276251+00:00",
+            "lastEditedAt": "2026-03-03T13:52:46.868555+00:00"
+          }
+        ]
+      },
+      {
+        "id": "Continous_learning",
+        "name": "Continous learning",
+        "definition": "The tactic Continous learning addresses the stimulus arrival of a new task or data distribution to be learned without discarding prior knowledge by applying the architectural modification of incrementally integrating new tasks or classes while applying a forgetting-mitigation mechanism (regularization, replay, or parameter isolation) to the artifact AI model during the development phase of Operation, resulting in the system response of incorporating the new task while retaining performance on previously learned tasks.",
+        "definitionReferences": ["https://doi.org/10.1016/j.tics.2020.09.004", "https://doi.org/10.1109/JETCAS.2021.3121554"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Contrastive_representation_learning",
+        "name": "Contrastive representation learning",
+        "definition": "The tactic Contrastive representation learning addresses the stimulus training for a new task with limited data by applying the architectural modification of learning representations by contrasting similar and dissimilar samples in self-supervised manner to the artifact AI model during the development phase of Modeling, resulting in the system response of obtaining generalizable feature representations with minimal supervision.",
+        "definitionReferences": ["https://doi.org/10.1109/ACCESS.2020.3031549", "http://proceedings.mlr.press/v119/wang20k", "https://doi.org/10.48550/arXiv.2505.02380"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Convolution_unfolding",
+        "name": "Convolution unfolding",
+        "definition": "The tactic Convolution unfolding addresses the stimulus inference request for convolution operation by applying the architectural modification of transforming inputs into column matrices (im2col) for efficient matrix multiplication to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing convolution via matrix multiplication on unfolded inputs.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1907.02129", "https://doi.org/10.1109/ASAP.2017.7995254"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Coupled_semantic_descriptions",
+        "name": "Coupled semantic descriptions",
+        "definition": "The tactic Coupled semantic descriptions addresses the stimulus request for information about available service capabilities and interaction interfaces by applying the architectural modification of associating W3C Thing Description metadata with interfaces to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of enabling standardized discovery and interaction with services.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2202.09113", "https://doi.org/10.48550/arXiv.1910.04617"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Cross-dataset_evaluation",
+        "name": "Cross-dataset evaluation",
+        "definition": "The tactic Cross-dataset evaluation addresses the stimulus a trained model completing the training process and requiring validation of its prediction behavior on data from distributions not encountered during training by applying the architectural modification of integrating an evaluation stage that systematically applies the trained model to datasets from distinct distributions or domains to the artifact CI/CD Pipeline during the development phase of Verification, resulting in the system response of executing inference on samples from each evaluation dataset and collecting the prediction results per distribution for subsequent analysis.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2012.07421", "https://doi.org/10.48550/arXiv.1903.12261", "https://doi.org/10.48550/arXiv.2007.01434"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Data-driven_augmentations",
+        "name": "Data-driven augmentations",
+        "definition": "The tactic Data-driven augmentations addresses the stimulus training for a new task with insufficient or imbalanced training data by applying the architectural modification of applying learned or data-derived transformations for expansion to the artifact training data during the development phase of AI Data Engineering Process, resulting in the system response of generating augmented training samples using learned transformations.",
+        "definitionReferences": ["https://doi.org/10.1186/s40537-019-0197-0", "https://proceedings.neurips.cc/paper_files/paper/2019/hash/6add07cf50424b14fdf649da87843d01-Abstract.html"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Data-level_parallelsim_in_CNN_layer",
+        "name": "Data-level parallelsim in CNN layer",
+        "definition": "The tactic Data-level parallelsim in CNN layer addresses the stimulus request with large-scale computational workload by applying the architectural modification of partitioning input data batches across multiple processing units for parallel computation to the artifact software system during the development phase of Design Definition Process, resulting in the system response of processing data batches in parallel.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2405.19257", "https://doi.org/10.1145/3447818.3460372"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Deadline-aware_scheduling",
+        "name": "Deadline-aware scheduling",
+        "definition": "The tactic Deadline-aware scheduling addresses the stimulus computational task request by applying the architectural modification of prioritizing and scheduling tasks based on a strict deadline to the artifact software system during the development phase of Design Definition Process, resulting in the system response of dynamically adjusting priorities during operation to handle varying workloads, sensing rates, and available resources for meeting deadlines.",
+        "definitionReferences": ["'https://doi.org/10.1145/3362743.3362964', 'https://doi.org/10.1109/RTAS.2018.00028'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Decision_smoothing",
+        "name": "Decision smoothing",
+        "definition": "The tactic Decision smoothing addresses the stimulus inference with noisy or uncertain model predictions by applying the architectural modification of applying temporal or spatial averaging to the artifact post-processor during the development phase of Design Definition Process, resulting in the system response of producing stabilized predictions.",
+        "definitionReferences": ["https://doi.org/10.1007/s10618-018-0575-9", "https://doi.org/10.1007/978-3-030-36718-3_43"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Denoising",
+        "name": "Denoising",
+        "definition": "The tactic Denoising addresses the stimulus receipt of input with noise by applying the architectural modification of applying denoising to the input based on filters before providing it to the AI model to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of suppressing the influence of adversarial perturbations.",
+        "definitionReferences": ["https://doi.org/10.1109/CVPR.2018.00191", "https://doi.org/10.1109/CVPR.2019.00059"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Deployment_pipeline_creation",
+        "name": "Deployment pipeline creation",
+        "definition": "The tactic Deployment pipeline creation addresses the stimulus model deployment by applying the architectural modification of packaging routines that bundle the trained model and conduct model transfer, setup, and activation based on a model repository to an inference device to the artifact software system during the development phase of Operation, resulting in the system response of replacing productive AI model deployments automatically.",
+        "definitionReferences": ["'https://doi.org/10.1109/EAIS51927.2022.9787703', 'https://doi.org/10.1109/IC2E52221.2021.00034', 'https://doi.org/10.1145/3617507'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Depth_adjustment",
+        "name": "Depth adjustment",
+        "definition": "The tactic Depth adjustment addresses the stimulus inference request by applying the architectural modification of adapting the number of layers to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference through the network with the adjusted number of layers.",
+        "definitionReferences": ["'https://doi.org/10.1007/978-3-031-42941-5_14', 'https://openreview.net/forum?id=OdklztJBBYH'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Depthwise-separable_convolution_layers",
+        "name": "Depthwise-separable convolution layers",
+        "definition": "The tactic Depthwise-separable convolution layers addresses the stimulus inference request for convolution operation by applying the architectural modification of decomposing standard convolutions into separate channel-wise spatial filtering and cross-channel feature combination operations to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference with reduced number of weights and computations.",
+        "definitionReferences": ["https://proceedings.mlsys.org/paper_files/paper/2019/hash/4b1648906c25077d5232aa166af08eb0-Abstract.html", "https://doi.org/10.1186/s13636-020-00176-2"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Device_registry",
+        "name": "Device registry",
+        "definition": "The tactic Device registry addresses the stimulus an inference workload being submitted for execution requiring identification of a suitable edge device matching the required hardware capabilities by applying the architectural modification of introducing a device registry component that maintains availability status and hardware capability metadata for all connected edge devices to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of querying the registry for devices matching the required capability profile and returning the identified candidate deployment targets to the requesting component.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1905.10083", "https://doi.org/10.1109/COMST.2015.2444095", "https://doi.org/10.1016/j.future.2013.01.010"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Diagonal_scalar_weight_matrix",
+        "name": "Diagonal scalar weight matrix",
+        "definition": "The tactic Diagonal scalar weight matrix addresses the stimulus inference request under specific constraints by applying the architectural modification of restricting weight matrices to diagonal scalar structure to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference operations with reduced computational complexity.",
+        "definitionReferences": ["https://doi.org/10.1109/IJCNN.2018.8489312", "https://doi.org/10.1109/CVPR.2018.00452"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Early-exit_inference",
+        "name": "Early-exit inference",
+        "definition": "The tactic Early-exit inference addresses the stimulus inference request under specific constraints by applying the architectural modification of including multiple intermediate exit points to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of caching intermediate AI model results constraint-dependent.",
+        "definitionReferences": ["'https://doi.org/10.1109/TWC.2019.2946140', 'https://doi.org/10.1145/3229556.3229562', 'https://doi.org/10.1109/ICPR.2016.7900006'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Edge_case_testing",
+        "name": "Edge case testing",
+        "definition": "The tactic Edge case testing addresses the stimulus a trained model completing the training process and requiring verification of its prediction behavior at boundary inputs and corner cases prior to deployment by applying the architectural modification of augmenting the model validation pipeline with a systematic edge case test suite covering boundary inputs and corner cases to the artifact CI/CD Pipeline during the development phase of Verification, resulting in the system response of executing the model against each boundary and corner case input from the test suite and recording the produced outputs and deviation instances per test case.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1903.12261", "https://doi.org/10.1145/3546947"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Edge_compute_hardware",
+        "name": "Edge compute hardware",
+        "definition": "The tactic Edge compute hardware addresses the stimulus receipt of sensor data by applying the architectural modification of using hardware for inference near the data source to the artifact hardware platform during the development phase of System Architecture Definition, resulting in the system response of executing computation locally and reducing dependence on and transmission to remote services.",
+        "definitionReferences": ["'https://doi.org/10.1109/TVT.2019.2907692', 'https://doi.org/10.1109/SMARTCOMP50058.2020.00065', 'https://doi.org/10.48550/arXiv.1912.00186'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "End-to-end_learning",
+        "name": "End-to-end learning",
+        "definition": "The tactic End-to-end learning addresses the stimulus training on raw input(s) and prediction output(s) by applying the architectural modification of conducting training without human involvement, so the importance of different representations is not impacted to the artifact AI model during the development phase of Modeling, resulting in the system response of learning the importance of relevant representations for predictions.",
+        "definitionReferences": ["https://doi.org/10.3390/s19092064", "https://dl.acm.org/doi/10.5555/3489212.3489262", "https://doi.org/10.1109/CVPR.2019.00059"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Error_documentation",
+        "name": "Error documentation",
+        "definition": "The tactic Error documentation addresses the stimulus an inference request triggering an erroneous model output or a software system error during runtime by applying the architectural modification of attaching an error capture component that records each error occurrence together with its associated diagnostic information to the artifact software system during the development phase of Design Definition Process, resulting in the system response of capturing the input data, model output or software error state, and contextual metadata of the failed request and persisting them as a structured diagnostic record in the error log.",
+        "definitionReferences": ["https://dl.acm.org/doi/10.5555/2969442.2969519", "https://doi.org/10.1145/3533378", "https://doi.org/10.1145/3287560.3287596"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Event-based_processing",
+        "name": "Event-based processing",
+        "definition": "The tactic Event-based processing addresses the stimulus a detected change in the sensor input data stream during continuous monitoring by applying the architectural modification of structuring data processing as event handlers triggered by detected changes in the monitored input stream to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of detecting a change event in the monitored input stream, invoking the associated computation handler, and producing output exclusively for the changed data.",
+        "definitionReferences": ["https://doi.org/10.1109/tpami.2020.3008413", "https://doi.org/10.1145/857076.857078", "https://doi.org/10.1109/jssc.2007.914337"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Event_documentation",
+        "name": "Event documentation",
+        "definition": "The tactic Event documentation addresses the stimulus a significant operational event or state transition occurring during runtime by applying the architectural modification of adding an event capture mechanism that records occurring events with timestamps and contextual metadata to the artifact software system during the development phase of Design Definition Process, resulting in the system response of receiving the event notification, extracting the associated timestamp and contextual metadata, and appending a structured event record to the audit log.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2209.09125", "https://doi.org/10.1109/ICSE.2012.6227202", "https://doi.org/10.1145/3533378"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Explicit_interfaces",
+        "name": "Explicit interfaces",
+        "definition": "The tactic Explicit interfaces addresses the stimulus an interaction request arriving at a component boundary during runtime by applying the architectural modification of defining and enforcing explicit interface contracts for all inter-component interactions to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of receiving the interaction at the defined component interface, validating the request against the interface contract, and delegating execution to the implementing component.",
+        "definitionReferences": ["https://doi.org/10.1109/2.161279", "https://doi.org/10.1109/ACCESS.2023.3305687", "https://doi.org/10.1145/361598.361623"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "External_component_integration",
+        "name": "External component integration",
+        "definition": "The tactic External component integration addresses the stimulus a runtime request requiring data or functionality provided by an external third-party component or service by applying the architectural modification of introducing adapter components that translate between the internal system interfaces and the external component interfaces to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of receiving the internal request, translating it through the adapter to the external component's interface, forwarding the translated request to the external service, and returning the received response to the requesting component.",
+        "definitionReferences": ["https://dl.acm.org/doi/10.5555/2969442.2969519", "https://doi.org/10.1109/ACCESS.2023.3305687", "https://doi.org/10.1145/3533378"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "External_computational_offloading",
+        "name": "External computational offloading",
+        "definition": "The tactic External computational offloading addresses the stimulus computational task request by applying the architectural modification of transferring computation-intensive tasks to external compute resources to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of dispatching the computation-intensive task to the external compute resource and returning its computed result to the requesting component.",
+        "definitionReferences": ["'https://doi.org/10.1109/TWC.2019.2946140', 'https://doi.org/10.1109/JIOT.2020.2986015', 'https://doi.org/10.1109/MNET.2018.1700145'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "External_dependency_reduction",
+        "name": "External dependency reduction",
+        "definition": "The tactic External dependency reduction addresses the stimulus a runtime operation requiring the invocation of an external library or third-party service by applying the architectural modification of introducing abstraction layers that decouple internal components from external libraries and services, enabling selective internalization of critical functionality to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of resolving the operation request through the abstraction layer to the internalized implementation or a controlled external dependency, and returning the result to the calling component.",
+        "definitionReferences": ["https://dl.acm.org/doi/10.5555/2969442.2969519", "https://doi.org/10.48550/arXiv.1907.11073", "https://doi.org/10.1145/3533378"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Failure_prevention_or_mitigation",
+        "name": "string",
+        "definition": "The tactic Failure prevention or mitigation addresses the stimulus hardware fault or faulty input by applying the architectural modification of integrating fault detection routines for the identification of corrupted data at runtime, followed by masking operations that neutralize the impact to the artifact software system during the development phase of Design Definition Process, resulting in the system response of detecting fault and neutralizing fault impact.",
+        "definitionReferences": ["'https://doi.org/10.1109/DAC.2018.8465834', 'https://doi.org/10.1109/CAHPC.2018.8645906', 'https://doi.org/10.1145/3061639.3062248'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Fault-aware_retraining",
+        "name": "Fault-aware retraining",
+        "definition": "The tactic Fault-aware retraining addresses the stimulus detection of permanent faults in fabricated DNN accelerator hardware by applying the architectural modification of retraining model weights using fault maps identifying defective components to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference on faulty accelerator with fault-adapted model weights.",
+        "definitionReferences": ["https://doi.org/10.23919/DATE56975.2023.10137268", "https://doi.org/10.1109/IJCNN54540.2023.10191377"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Fault-map-based_neuron_re-mapping",
+        "name": "Fault-map-based neuron re-mapping",
+        "definition": "The tactic Fault-map-based neuron re-mapping addresses the stimulus detection of permanent faults in fabricated DNN accelerator hardware by applying the architectural modification of remapping neurons to functional processing units guided by fault location maps to the artifact neural network accelerator during the development phase of Integration, resulting in the system response of routing neuron computations away from the faulty processing units to functional ones according to the fault map and executing inference on the remapped accelerator.",
+        "definitionReferences": ["https://royalsocietypublishing.org/doi/10.1098/rsta.2019.0164", "https://ieeexplore.ieee.org/abstract/document/10130549/"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Fault_tolerant_training",
+        "name": "Fault tolerant training",
+        "definition": "The tactic Fault tolerant training addresses the stimulus hardware fault by applying the architectural modification of applying training procedures that detect, simulate, or adapt to hardware-induced faults to the artifact AI model during the development phase of Modeling, resulting in the system response of adapting the behavior through retraining, neuron remapping, or threshold-based accuracy evaluation.",
+        "definitionReferences": ["'https://doi.org/10.1109/DSD53832.2021.00072', 'https://doi.org/10.1109/ASP-DAC47756.2020.9045324', 'https://doi.org/10.1145/3061639.3062248'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Feature_encoding",
+        "name": "Feature encoding",
+        "definition": "The tactic Feature encoding addresses the stimulus receipt of raw or high-dimensional input data by applying the architectural modification of transforming input data into a compact intermediate representation, used for further processing, that preserves the essential characteristics needed for this processing task to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of creating a compact intermediate representation.",
+        "definitionReferences": ["'https://doi.org/10.1145/3362743.3362964', 'https://doi.org/10.1145/3081333.3081360', 'https://doi.org/10.1109/AVSS.2018.8639121'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Feature_format_conversion",
+        "name": "Feature format conversion",
+        "definition": "The tactic Feature format conversion addresses the stimulus an input data sample arriving at a pipeline component in a feature representation incompatible with the component's expected input format by applying the architectural modification of inserting format conversion steps that transform feature representations to the required target format to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of converting the representation to the target format, and forwarding the converted features to the downstream pipeline component.",
+        "definitionReferences": ["https://dl.acm.org/doi/10.5555/1953048.2078195", "https://doi.org/10.1145/3097983.3098021", "https://doi.org/10.48550/arXiv.1708.06519"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Federated_learning",
+        "name": "Federated learning",
+        "definition": "The tactic Federated learning addresses the stimulus model training execution on data distributed across privacy-constrained client devices by applying the architectural modification of distributing the training process across client devices that perform local model updates and transmit only aggregated model parameters to the artifact training system during the development phase of System Architecture Definition, resulting in the system response of executing local training iterations on each client device using locally stored data, computing parameter updates, forwarding these to an aggregation instance, and incorporating the aggregated updates into the global model without accessing raw client data.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1602.05629", "https://doi.org/10.48550/arXiv.1912.04977", "https://doi.org/10.48550/arXiv.1902.01046"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Few-shot_learning",
+        "name": "Few-shot learning",
+        "definition": "The tactic Few-shot learning addresses the stimulus training for a new task with limited data or time by applying the architectural modification of conducting model training with a fixed feature extractor, where only a small, task-specific component, such as the final classification layer, is retrained to the artifact AI model during the development phase of Modeling, resulting in the system response of adapting the task-specific AI model component and generalizing to a new tasks.",
+        "definitionReferences": ["'https://doi.org/10.15588/1607-3274-2023-2-9', 'https://doi.org/10.48550/arXiv.2102.10454', 'https://dl.acm.org/doi/10.5555/3495724.3497225'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Finetuning",
+        "name": "Finetuning",
+        "definition": "The tactic Finetuning addresses the stimulus inference request by applying the architectural modification of updating a small subset of parameters or selected layers while the remaining are kept fixed to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference with the fine-tuned subset of parameters while the remaining parameters stay fixed.",
+        "definitionReferences": ["'https://ceur-ws.org/Vol-3702/paper38.pdf', 'https://doi.org/10.1111/mice.12449', 'https://doi.org/10.1109/CVPR42600.2020.00078'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Frame_rate_reduction",
+        "name": "Frame rate reduction",
+        "definition": "The tactic Frame rate reduction addresses the stimulus ongoing receipt of camera image input data by applying the architectural modification of decreasing the number of frames of the input data of a model prior to inference to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of converting input framerate to processable, target framerate.",
+        "definitionReferences": ["'https://doi.org/10.1109/ICCE-TW.2016.7520980', 'https://doi.org/10.23919/FPL.2017.8056850'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Hardware-driven_software_design",
+        "name": "Hardware-driven software design",
+        "definition": "The tactic Hardware-driven software design addresses the stimulus software execution on hardware platforms with defined architectural constraints and capabilities by applying the architectural modification of designing the software architecture to align with the target hardware's instruction set, memory hierarchy, parallelism model, and resource limits to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of executing software operations by routing computations to hardware-specific execution units and utilizing platform-aligned memory access patterns and instruction-level primitives.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1812.03443", "https://doi.org/10.48550/arXiv.1812.00332"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Hardware_and_Software_codesign",
+        "name": "Hardware and Software codesign",
+        "definition": "The tactic Hardware and Software codesign addresses the stimulus computational task request by applying the architectural modification of jointly and iteratively co-optimizing the hardware architecture and the software/algorithm implementation, such that hardware customizations are driven by software requirements and software adaptations are driven by hardware capabilities, to the artifact hardware-software system during the development phase of Design Definition Process, resulting in the system response of executing the computational task on hardware components and software components that were mutually shaped by each other's constraints and capabilities.",
+        "definitionReferences": ["'https://doi.org/10.1109/JIOT.2019.2917066', 'https://doi.org/10.1109/TBCAS.2019.2959160', 'https://doi.org/10.1109/COINS51742.2021.9524188'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Hardware_simulation",
+        "name": "Hardware simulation",
+        "definition": "The tactic Hardware simulation addresses the stimulus performance evaluation request on an unavailable target hardware platform by applying the architectural modification of integrating a hardware simulator component that replicates target hardware execution characteristics to the artifact CI/CD Pipeline during the development phase of Verification, resulting in the system response of routing the evaluation request to the hardware simulator, executing software operations under simulated hardware constraints, and recording latency, throughput, and resource utilization estimates.",
+        "definitionReferences": ["https://doi.org/10.1109/PMBS49563.2019.00012", "https://doi.org/10.1109/OSSC.2009.5416870", "https://doi.org/10.48550/arXiv.2405.06038"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Heartbeat",
+        "name": "Heartbeat",
+        "definition": "The tactic Heartbeat addresses the stimulus operation request to a remote component in a distributed system by applying the architectural modification of adding a periodic liveness signaling channel between components and a dedicated monitor with configurable timeout thresholds to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of receiving periodic liveness signals from monitored components, resetting their timeout counters on receipt, and publishing a failure notification when a signal is absent beyond the configured threshold.",
+        "definitionReferences": ["https://doi.org/10.1145/226643.226647", "https://doi.org/10.1109/EI2.2018.8582217"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Heuristics-driven_augmentation",
+        "name": "Heuristics-driven augmentation",
+        "definition": "The tactic Heuristics-driven augmentation addresses the stimulus inference request by applying the architectural modification of generating and using synthetic training samples through linear interpolation of pairs of inputs and their corresponding labels to the artifact AI model during the development phase of AI Data Engineering Process, resulting in the system response of interpolating pairs of training inputs and their labels to synthesize additional samples and adding them to the training set.",
+        "definitionReferences": ["'https://doi.org/10.1609/aaai.v35i8.16874', 'https://openreview.net/forum?id=S1gmrxHFvB', 'https://doi.org/10.48550/arXiv.2103.01946'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "High-level_synthesis",
+        "name": "High-level synthesis",
+        "definition": "The tactic High-level synthesis addresses the stimulus neural network inference execution on FPGA hardware by applying the architectural modification of automatic synthesis of hardware description code from high-level language specifications to the artifact neural network accelerator during the development phase of Design Definition Process, resulting in the system response of executing neural network operations on synthesized FPGA circuits.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2512.01463", "https://doi.org/10.1109/MWSCAS57524.2023.10405914"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Huffman_coding",
+        "name": "Huffman coding",
+        "definition": "The tactic Huffman coding addresses the stimulus inference request under specific constraints by applying the architectural modification of applying lossless Huffman encoding to quantized weights and indices to the artifact AI model during the development phase of Modeling, resulting in the system response of storing model with Huffman-encoded weights and indices.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1510.00149", "https://doi.org/10.1145/3426745.3431334"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Imitation_learning",
+        "name": "Imitation learning",
+        "definition": "The tactic Imitation learning addresses the stimulus training for a new task with available expert demonstrations by applying the architectural modification of learning policy parameters from expert demonstration trajectories through behavioral cloning to the artifact AI model during the development phase of Modeling, resulting in the system response of executing task using policy learned from expert demonstrations.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2404.19456", "https://doi.org/10.1109/TNNLS.2022.3213246"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Inclusion_of_wrong_labeled_data_in_training",
+        "name": "Inclusion of wrong labeled data in training",
+        "definition": "The tactic Inclusion of wrong labeled data in training addresses the stimulus training for a new task with dataset containing noisy or incorrectly labeled samples by applying the architectural modification of incorporating noise-robust loss functions or label correction mechanisms to the artifact training optimization algorithm during the development phase of Modeling, resulting in the system response of executing inference using a model trained with robustness to label noise.",
+        "definitionReferences": ["https://doi.org/10.1109/TNNLS.2022.3152527", "https://openaccess.thecvf.com/content_ICCV_2019/html/Wang_Symmetric_Cross_Entropy_for_Robust_Learning_With_Noisy_Labels_ICCV_2019_paper.html"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Incremental_training_with_sensor_data",
+        "name": "Incremental training with sensor data",
+        "definition": "The tactic Incremental training with sensor data addresses the stimulus ongoing receipt of sensor input data by applying the architectural modification of updating the model on a periodic or event-driven schedule triggered by incoming sensor readings to the artifact AI model during the development phase of Operation, resulting in the system response of adapting the model to the evolving sensor environment on a periodic or event-triggered cadence.",
+        "definitionReferences": ["'https://doi.org/10.1109/ACCESS.2024.3357510', 'https://doi.org/10.1145/3410992.3411014'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Independent_model_development",
+        "name": "Independent model development",
+        "definition": "The tactic Independent model development addresses the stimulus inference requests requiring uncertainty quantification or high-confidence predictions by applying the architectural modification of training multiple models independently with different initializations or configurations to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference with multiple independent models, obtaining diverse predictions.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2010.06610", "https://doi.org/10.48550/arXiv.1912.02757"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Input_contrast_improvement",
+        "name": "Input contrast improvement",
+        "definition": "The tactic Input contrast improvement addresses the stimulus receipt of low-contrast or poor-quality input images by applying the architectural modification of applying contrast enhancement techniques as preprocessing step to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of preprocessing inputs with contrast enhancement.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2006.13873", "https://doi.org/10.48550/arXiv.2402.16221"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Input_modification",
+        "name": "Input modification",
+        "definition": "The tactic Input modification addresses the stimulus receipt of input data by applying the architectural modification of designing preprocessing operations that transform the raw input representation to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of applying the defined operations sequentially to the raw input sample and forwarding the transformed representation to the model.",
+        "definitionReferences": ["'https://doi.org/10.1186/s40537-019-0197-0', 'https://doi.org/10.1145/3065386', 'https://doi.org/10.48550/arxiv.1502.03167'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Input_resolution_adjustment",
+        "name": "Input resolution adjustment",
+        "definition": "The tactic Input resolution adjustment addresses the stimulus receipt of raw high-resolution input data by applying the architectural modification of adjusting the resolution size of the input data of a model prior to inference to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of converting the input resolution size to the models' target size.",
+        "definitionReferences": ["'https://dl.acm.org/doi/abs/10.5555/3495724.3496706', 'https://doi.org/10.1109/ICCVW54120.2021.00118'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Input_spatial_partitioning",
+        "name": "Input spatial partitioning",
+        "definition": "The tactic Input spatial partitioning addresses the stimulus receipt of high-resolution input images exceeding memory constraints by applying the architectural modification of partitioning input into spatial patches for parallel or sequential processing to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of enabling processing of high-resolution inputs within memory limits.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1909.03108", "https://www.usenix.org/conference/hotedge19/presentation/zhou"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Integer-only_operations",
+        "name": "Integer-only operations",
+        "definition": "The tactic Integer-only operations addresses the stimulus inference request by applying the architectural modification of executing the entire inference pipeline in integer arithmetic (integer matmul with requantization), without floating-point operations at runtime to the artifact AI model during the development phase of Modeling, resulting in the system response of executing all inference operations in integer arithmetic without runtime floating-point.",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.1712.05877', 'https://doi.org/10.48550/arXiv.1806.08342'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Internal_computation_balancing",
+        "name": "Internal computation balancing",
+        "definition": "The tactic Internal computation balancing addresses the stimulus computational task request by applying the architectural modification of transferring computation-intensive tasks between internal compute resources to the artifact software system during the development phase of Design Definition Process, resulting in the system response of distributing the incoming task across the available internal compute resources according to their current load and returning the computed result.",
+        "definitionReferences": ["https://doi.org/10.1145/2935643.2935650", "https://doi.org/10.1145/3081333.3081360", "https://doi.org/10.1145/3302424.3303950"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Internal_interface_abstraction",
+        "name": "Internal interface abstraction",
+        "definition": "The tactic Internal interface abstraction addresses the stimulus interaction request from one internal component directed at another internal component's functionality by applying the architectural modification of introducing abstraction layers at internal component boundaries that expose stable interfaces while hiding concrete implementation details to the artifact software system during the development phase of Design Definition Process, resulting in the system response of routing the interaction request through the abstraction layer to the concrete implementing component and returning the result without exposing implementation internals to the calling component.",
+        "definitionReferences": ["https://doi.org/10.1145/361598.361623", "https://doi.org/10.1145/2693208.2693252"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Internal_interface_declarative_data_modeling",
+        "name": "Internal interface declarative data modeling",
+        "definition": "The tactic Internal interface declarative data modeling addresses the stimulus data exchange request at an internal component interface boundary by applying the architectural modification of specifying internal interface data structures using declarative schema definitions to the artifact software system during the development phase of Design Definition Process, resulting in the system response of receiving incoming data at the interface boundary, validating its structure against the declared schema, and forwarding validated data to the consuming component.",
+        "definitionReferences": ["https://doi.org/10.1109/2.161279", "https://doi.org/10.1145/2872427.2883029"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Internal_interface_segregation",
+        "name": "Internal interface segregation",
+        "definition": "The tactic Internal interface segregation addresses the stimulus runtime invocation from a client component targeting a specific functional capability of another component by applying the architectural modification of splitting component interfaces into smaller, cohesive units aligned with distinct client roles, so that each client depends only on the methods it requires to the artifact software system during the development phase of Design Definition Process, resulting in the system response of dispatching the incoming request to the implementing component via the targeted, role-specific interface, executing only the methods relevant to the invoking client's required capability.",
+        "definitionReferences": ["https://doi.org/10.1002/pfi.21408", "https://doi.org/10.1145/2693208.2693252"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Kernel_regularization",
+        "name": "Kernel regularization",
+        "definition": "The tactic Kernel regularization addresses the stimulus a gradient update step computed on a training batch by applying the architectural modification of adding a regularization penalty to network parameter magnitudes to the artifact AI model during the development phase of Modeling, resulting in the system response of computing parameter updates by combining the task loss gradient with a penalty term proportional to the magnitude of each network parameter.",
+        "definitionReferences": ["https://doi.org/10.48550/arxiv.1711.05101", "https://doi.org/10.1145/1015330.1015435", "https://doi.org/10.1007/s10710-017-9314-z"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Label_smooting",
+        "name": "Label smooting",
+        "definition": "The tactic Label smooting addresses the stimulus classification training samples being processed with hard one-hot target labels by applying the architectural modification of replacing hard one-hot target labels with soft probabilistic distributions that assign small probability mass to non-target classes to the artifact training objective during the development phase of Modeling, resulting in the system response of computing cross-entropy loss against soft target distributions across all training iterations, preventing the model from assigning full probability mass to a single class.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1906.02629", "https://doi.org/10.48550/arXiv.1909.11723"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Last_stage_reduction",
+        "name": "Last stage reduction",
+        "definition": "The tactic Last stage reduction addresses the stimulus inference request under specific constraints by applying the architectural modification of reducing dimensionality of final network layers through low-rank decomposition or tensor factorization to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference with dimensionally reduced final layers.",
+        "definitionReferences": ["https://openreview.net/forum?id=OdklztJBBYH", "http://doi.org/10.1109/TPAMI.2020.2975796"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Later_local_processing_of_encoded_features",
+        "name": "Later local processing of encoded features",
+        "definition": "The tactic Later local processing of encoded features addresses the stimulus inference requests from bandwidth-constrained or privacy-sensitive edge devices by applying the architectural modification of encoding raw data into compressed intermediate feature representations at the edge for later processing to the artifact software system during the development phase of Design Definition Process, resulting in the system response of storing and processing encoded features instead of raw data.",
+        "definitionReferences": ["https://doi.org/10.1145/3362743.3362964", "https://doi.org/10.48550/arXiv.1910.14315"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Layer_fusion",
+        "name": "Layer fusion",
+        "definition": "The tactic Layer fusion addresses the stimulus CNN inference execution on memory-bandwidth-limited accelerator hardware by applying the architectural modification of sending layer outputs directly to next layer inputs without intermediate memory access to the artifact AI model during the development phase of Integration, resulting in the system response of executing CNN inference with reduced off-chip data movement by bypassing memory for inter-layer data transfer.",
+        "definitionReferences": ["https://www.usenix.org/conference/hotedge19/presentation/zhou", "https://doi.org/10.48550/arXiv.1802.04799"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Lazy_loading",
+        "name": "Lazy loading",
+        "definition": "The tactic Lazy loading addresses the stimulus a runtime request to access a resource or model component that has not yet been loaded into memory by applying the architectural modification of deferring resource loading until actual usage time to the artifact software system during the development phase of Design Definition Process, resulting in the system response of intercepting the access request for the unloaded resource, loading it from persistent storage into memory, and servicing the original request with the now-available resource.",
+        "definitionReferences": ["https://doi.org/10.1145/3587694", "https://doi.org/10.1109/ASE56229.2023.00192"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Library_Encapsulation",
+        "name": "Library Encapsulation",
+        "definition": "The tactic Library Encapsulation addresses the stimulus software component invoking external functionality by applying the architectural modification of encapsulating reusable code behind abstraction layers or interfaces as library to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of routing the invocation through the abstraction layer to the underlying library implementation, isolating the calling component from library-specific details.",
+        "definitionReferences": ["https://doi.org/10.1109/ICIT52682.2021.9491719", "https://doi.org/10.1109/TLT.2008.18"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Light_communication_protocol_usage",
+        "name": "Light communication protocol usage",
+        "definition": "The tactic Light communication protocol usage addresses the stimulus communication requests in a distributed system with resource-constrained edge nodes by applying the architectural modification of implementing lightweight publish-subscribe or request-response communication protocols with reduced message overhead to the artifact communication middleware during the development phase of System Architecture Definition, resulting in the system response of transmitting data with reduced protocol overhead and network bandwidth consumption.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2208.08764", "https://doi.org/10.48550/arXiv.2503.13624"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Lightweight_framework_usage",
+        "name": "Lightweight framework usage",
+        "definition": "The tactic Lightweight framework usage addresses the stimulus execution request arriving on a resource-constrained deployment target by applying the architectural modification of selecting minimal-footprint frameworks and libraries to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of processing the request by loading and invoking application logic through the selected minimal-footprint framework, forwarding execution with reduced memory allocation and runtime initialization overhead.",
+        "definitionReferences": ["https://doi.org/10.1109/IPDPSW52791.2021.00128", "https://doi.org/10.48550/arXiv.1905.10083"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Lightweight_model",
+        "name": "Lightweight model",
+        "definition": "The tactic Lightweight model addresses the stimulus inference request arriving on a resource-constrained device by applying the architectural modification of designing or selecting models with reduced computational and memory requirements to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of processing the inference request by executing forward passes through the reduced-parameter model architecture within the device's available memory and compute budget.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1704.04861", "https://doi.org/10.48550/arXiv.1602.07360"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Long-running_automatic_testing",
+        "name": "Long-running automatic testing",
+        "definition": "The tactic Long-running automatic testing addresses the stimulus new software or model version submitted for extended validation by applying the architectural modification of implementing continuous automated testing over extended time periods to the artifact CI/CD Pipeline during the development phase of Verification, resulting in the system response of repeatedly executing the configured test suite against the submitted version, collecting results over an extended runtime, and recording deviations from expected behavior.",
+        "definitionReferences": ["https://doi.org/10.1109/ICSME.2017.13", "https://doi.org/10.48550/arXiv.2111.13657"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Matrix-multiplication_optimization",
+        "name": "Matrix-multiplication optimization",
+        "definition": "The tactic Matrix-multiplication optimization addresses the stimulus arriving inference request by applying the architectural modification of implementing fast matrix multiplication algorithms (Winograd transform, FFT-based convolution, or optimized GEMM) that reduce arithmetic operations to the artifact inference pipeline during the development phase of Integration, resulting in the system response of transforming layer inputs using the selected fast computation algorithm, executing the reduced-arithmetic kernel, and forwarding the computed outputs to subsequent network layers.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1509.09308", "https://doi.org/10.48550/arXiv.1412.7580", "https://doi.org/10.48550/arXiv.1410.0759"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Matrix_reusing",
+        "name": "Matrix reusing",
+        "definition": "The tactic Matrix reusing addresses the stimulus convolution execution on hardware by applying the architectural modification of implementing dataflow patterns that maximize reuse of input activations, weights, or partial sums in on-chip memory to the artifact neural network accelerator during the development phase of Integration, resulting in the system response of executing convolutions with minimized off-chip memory transfers through hierarchical on-chip buffer reuse.",
+        "definitionReferences": ["https://doi.org/10.1145/3566052", "https://doi.org/10.1109/SEEDA-CECNSM49515.2020.9221846"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Memory_scheduling",
+        "name": "Memory scheduling",
+        "definition": "The tactic Memory scheduling addresses the stimulus memory allocation request during model execution on memory-constrained hardware by applying the architectural modification of strategically scheduling memory allocation and deallocation for activations and parameters to the artifact inference pipeline during the development phase of Design Definition Process, resulting in the system response of processing the allocation request by selectively retaining, evicting, or recomputing activations and parameters according to the computed memory schedule, mapping operations to the available hardware memory hierarchy.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1604.06174", "https://doi.org/10.1145/3178487.3178491", "https://doi.org/10.48550/arXiv.2309.06180"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Merging_of_fault_maps",
+        "name": "Merging of fault maps",
+        "definition": "The tactic Merging of fault maps addresses the stimulus fault characterization through multiple test campaigns on DNN accelerator hardware by applying the architectural modification of combining fault location data from multiple sources into a unified fault representation to eliminate redundancy to the artifact neural network accelerator during the development phase of Integration, resulting in the system response of consolidating the fault location data from each source into a single unified fault map and providing it for downstream fault handling.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2503.04426", "https://doi.org/10.48550/arXiv.2412.16208"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Meta-learning",
+        "name": "Meta-learning",
+        "definition": "The tactic Meta-learning addresses the stimulus inference request by applying the architectural modification of introducing a bi-level optimization structure, where an inner loop covers task-specific adaptation and an outer loop covers the task-agnostic meta-parameter updates to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference through the meta-learned initialization and adapting parameters via an inner-loop update for the incoming task.",
+        "definitionReferences": ["'https://doi.org/10.1109/ICASSP39728.2021.9414959', 'https://doi.org/10.48550/arXiv.2102.10454', 'https://doi.org/10.48550/arXiv.2103.16201'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Metric_documentation",
+        "name": "Metric documentation",
+        "definition": "The tactic Metric documentation addresses the stimulus performance metric measured during model operation by applying the architectural modification of systematically recording performance metrics with metadata to the artifact software system during the development phase of Design Definition Process, resulting in the system response of extracting the metric value, attaching operational metadata such as timestamp, model version, and input context, and persisting the structured record.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2111.13657", "https://doi.org/10.1145/2523813"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Metrics-driven_optimization",
+        "name": "Metrics-driven optimization",
+        "definition": "The tactic Metrics-driven optimization addresses the stimulus metric evaluation result received for a tested configuration candidate by applying the architectural modification of incorporating a performance-feedback mechanism that uses evaluated metrics to guide the selection of subsequent configuration candidates to the artifact AI model during the development phase of System Architecture Definition, resulting in the system response of capturing the evaluated metric, updating the optimization model or search state, and deriving the next configuration candidate based on metric-guided optimization criteria.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1206.2944", "https://doi.org/10.1109/JPROC.2015.2494218"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Mixed-precision_compression",
+        "name": "Mixed-precision compression",
+        "definition": "The tactic Mixed-precision compression addresses the stimulus inference request under specific constraints by applying the architectural modification of assigning per-layer bit-widths according to each layer's sensitivity statistics (mixed-precision allocation) to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference using reduced-precision model parameters, varying per layer.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1811.08886", "https://doi.org/10.48550/arXiv.1905.03696"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Model_format_conversion",
+        "name": "Model format conversion",
+        "definition": "The tactic Model format conversion addresses the stimulus model deployment request targeting a platform that requires a model representation incompatible with the model's trained format by applying the architectural modification of converting the model's internal representation to a platform-compatible format or standard to the artifact AI model during the development phase of Deployment, resulting in the system response of loading the model's native representation, applying format transformation rules, and producing a platform-compatible model artifact for execution on the target deployment environment.",
+        "definitionReferences": ["https://doi.org/10.1109/JPROC.2022.3226481", "https://doi.org/10.48550/arXiv.2202.03541"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Model_fusion",
+        "name": "Model fusion",
+        "definition": "The tactic Model fusion addresses the stimulus inference execution requiring robust or diverse model perspectives by applying the architectural modification of merging multiple trained models into a single model by fusing their parameters (weight averaging, alignment, or merging) to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of combining the models at the parameter level into one fused model and executing inference with the single merged model.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2309.15698", "https://doi.org/10.48550/arXiv.2408.07666"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Model_pool_for_deployment",
+        "name": "Model pool for deployment",
+        "definition": "The tactic Model pool for deployment addresses the stimulus inference request with specific runtime constraints by applying the architectural modification of maintaining multiple pre-trained model variants and selecting appropriate variant based on request constraints to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of executing inference with dynamically selected model variant from pre-configured pool.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1909.04783", "https://doi.org/10.48550/arXiv.1909.02053"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Model_snapshot",
+        "name": "Model snapshot",
+        "definition": "The tactic Model snapshot addresses the stimulus checkpoint interval reached during model training or on-device model adaptation by applying the architectural modification of integrating a state serialization step that captures model weights and associated metadata at defined intervals to the artifact AI model during the development phase of Operation, resulting in the system response of serializing the current model weights and associated metadata to persistent storage as a recoverable checkpoint.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1704.00109", "https://doi.org/10.48550/arXiv.1604.06174", "https://doi.org/10.1145/3377454"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Model_snapshot_registry",
+        "name": "Model snapshot registry",
+        "definition": "The tactic Model snapshot registry addresses the stimulus new model snapshot generated and submitted for registration by applying the architectural modification of introducing a centralized registry component that indexes model snapshots with versioning metadata and retrieval identifiers to the artifact AI model during the development phase of System Architecture Definition, resulting in the system response of receiving the submitted snapshot, assigning a version identifier, persisting associated metadata, and making the snapshot retrievable via the registry index.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2202.03541", "https://doi.org/10.48550/arXiv.2209.09125"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Model_snapshot_rollback",
+        "name": "Model snapshot rollback",
+        "definition": "The tactic Model snapshot rollback addresses the stimulus rollback request triggered by detected performance degradation of the currently deployed model by applying the architectural modification of equipping the deployment pipeline with a rollback mechanism that resolves a previous stable snapshot from the registry and substitutes it for the active model to the artifact model serving system during the development phase of Operation, resulting in the system response of retrieving the designated previous snapshot from the registry, replacing the active model with the restored snapshot, and resuming inference execution under the prior model version.",
+        "definitionReferences": ["https://doi.org/10.1145/3533378", "https://doi.org/10.48550/arXiv.2209.09125"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Model_versioning",
+        "name": "Model versioning",
+        "definition": "The tactic Model versioning addresses the stimulus new model artifact produced and submitted for release into the system by applying the architectural modification of establishing a versioning scheme that assigns semantic version identifiers to model artifacts and records their lineage metadata upon release to the artifact AI model during the development phase of System Architecture Definition, resulting in the system response of assigning a semantic version identifier to the submitted model artifact, recording its lineage metadata including training configuration and predecessor version, and registering it as a retrievable versioned release.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2202.03541", "https://doi.org/10.48550/arXiv.2209.09125"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Modular_system_design",
+        "name": "Modular system design",
+        "definition": "The tactic Modular system design addresses the stimulus arriving service request by applying the architectural modification of decomposing the system into independent, cohesive components with well-defined interfaces to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of routing the request to the responsible module, processing it within the module's encapsulated boundary, and returning the result through the defined interface.",
+        "definitionReferences": ["'https://doi.org/10.1145/361598.361623', 'https://doi.org/10.1142/9789812798039_0001'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Multi-model_of_different_models",
+        "name": "Multi-model of different models",
+        "definition": "The tactic Multi-model of different models addresses the stimulus (task-varying) inference requests by applying the architectural modification of co-hosting and scheduling multiple heterogeneous models on the same shared hardware (multi-tenant execution) to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of scheduling the co-located heterogeneous models and executing their inferences on the shared hardware.",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.2203.09040', 'https://doi.org/10.48550/arXiv.2109.01611'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Multi_threading",
+        "name": "Multi threading",
+        "definition": "The tactic Multi threading addresses the stimulus computational request containing parallelizable subtasks submitted to a multi-core processing unit by applying the architectural modification of decomposing the component's execution logic into concurrent threads assigned to independent subtasks to the artifact software system during the development phase of Design Definition Process, resulting in the system response of partitioning the incoming request into independent subtasks, dispatching each subtask to a separate thread, executing subtasks concurrently across available cores, and aggregating results upon thread completion.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1612.03079", "https://doi.org/10.48550/arXiv.1603.04467", "https://doi.org/10.1109/JPROC.2022.3226481"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Multiscale_feature_processing_architectures",
+        "name": "Multiscale feature processing architectures",
+        "definition": "The tactic Multiscale feature processing architectures addresses the stimulus image recognition inference requests on inputs subject to corruptions or spatial scale variations by applying the architectural modification of propagating and combining features across multiple spatial scales at each network layer to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of processing input images by routing features through parallel sub-networks at multiple spatial resolutions and aggregating cross-scale representations at each layer.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1903.12261", "https://doi.org/10.48550/arXiv.1611.07661"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Multitask_Scheduling",
+        "name": "Multitask Scheduling",
+        "definition": "The tactic Multitask Scheduling addresses the stimulus computational task request by applying the architectural modification of scheduling the transfer of computational tasks between internal and external compute resources to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of assigning each incoming task to an internal or external compute resource according to the scheduling policy and dispatching it for execution.",
+        "definitionReferences": ["https://doi.org/10.3390/s22166097", "https://doi.org/10.1109/MNET.2018.1700145", "https://doi.org/10.1145/2973750.2973777"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Mutual_exclusion",
+        "name": "Mutual exclusion",
+        "definition": "The tactic Mutual exclusion addresses the stimulus thread attempting to access a shared resource that is concurrently used by another thread by applying the architectural modification of equipping the component with a synchronization primitive that enforces exclusive access to its critical section to the artifact software system during the development phase of Design Definition Process, resulting in the system response of blocking the requesting thread until the lock is released, granting exclusive access upon acquisition, executing the critical section, and releasing the lock upon completion.",
+        "definitionReferences": ["https://doi.org/10.1007/978-1-4757-3472-0_10", "https://doi.org/10.1109/PACT.2009.20"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Network_combination",
+        "name": "Network combination",
+        "definition": "The tactic Network combination addresses the stimulus receipt of input data containing multiple types of information or the need to incorporate additional information (e.g., dependencies across time steps) by applying the architectural modification of composing different model architecture types (e.g., a CNN and an RNN) into a single feed-forward pipeline where one model's intermediate representation feeds the next to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of passing intermediate representations between models for decision-making.",
+        "definitionReferences": ["https://doi.org/10.1109/ASRU46091.2019.9004021", "https://doi.org/10.1109/JIOT.2021.3067382"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Network_partitioning",
+        "name": "Network partitioning",
+        "definition": "The tactic Network partitioning addresses the stimulus inference request by applying the architectural modification of splitting a neural network into sequential layer-based segments to the artifact AI model during the development phase of System Architecture Definition, resulting in the system response of executing distributed inference.",
+        "definitionReferences": ["'https://doi.org/10.1109/TWC.2019.2946140', 'https://doi.org/10.1145/3362743.3362964', 'https://doi.org/10.1145/3093337.3037698'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Neural_architecture_search",
+        "name": "Neural architecture search",
+        "definition": "The tactic Neural architecture search addresses the stimulus inference request under specific constraints by applying the architectural modification of automatic exploration of candidate neural architectures within a predefined search space to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference using a constraint-optimized architecture.",
+        "definitionReferences": ["'https://proceedings.mlsys.org/paper_files/paper/2021/file/c4d41d9619462c534b7b61d1f772385e-Paper.pdf', 'https://dl.acm.org/doi/abs/10.5555/3495724.3496706', 'https://doi.org/10.23919/DATE54114.2022.9774615'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "New_or_specific_layer_module",
+        "name": "New or specific layer module",
+        "definition": "The tactic New or specific layer module addresses the stimulus inference request by applying the architectural modification of integrating compact blocks of layers for feature extraction and processing to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference through the integrated compact layer block to extract and process the input features.",
+        "definitionReferences": ["https://doi.org/10.1109/CVPR.2018.00474", "https://doi.org/10.1016/j.patcog.2018.10.029", "https://doi.org/10.1109/CVPR.2018.00716"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Node_masking",
+        "name": "Node masking",
+        "definition": "The tactic Node masking addresses the stimulus inference request under specific constraints by applying the architectural modification of inserting mask layers with learnable per-node binary parameters that gate node activations during training and allows permanent removal of nodes upon training completion to the artifact AI model during the development phase of Modeling, resulting in the system response of executing forward passes through the network with node activations gated by learned binary mask parameters, progressively routing computations through an increasingly sparse node set until only the active subnetwork remains.",
+        "definitionReferences": ["https://doi.org/10.1145/3140659.3080215", "https://doi.org/10.48550/arXiv.1712.01312"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Normalization",
+        "name": "Normalization",
+        "definition": "The tactic Normalization addresses the stimulus receipt of input data or faulty input by applying the architectural modification of integrating normalization in the processing pipeline to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of normalizing the values flowing through the processing pipeline to a consistent scale before passing them to subsequent layers.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1905.13082", "https://doi.org/10.1145/3126908.3126964"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "On-chip_weight_caching",
+        "name": "On-chip weight caching",
+        "definition": "The tactic On-chip weight caching addresses the stimulus inference request requiring weight data to be fetched from off-chip memory by applying the architectural modification of provisioning a dedicated on-chip cache memory within the accelerator to retain frequently accessed weight tensors across inference operations to the artifact neural network accelerator during the development phase of Design Definition Process, resulting in the system response of intercepting weight fetch requests, serving cache-resident weights directly from on-chip memory, and forwarding only cache-missing weights to off-chip memory, thereby reducing off-chip memory access frequency per inference operation.",
+        "definitionReferences": ["https://doi.org/10.1109/JSSC.2016.2616357", "https://doi.org/10.1109/JPROC.2017.2761740", "https://doi.org/10.3390/fi12070113"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "On-device_local_training",
+        "name": "On-device local training",
+        "definition": "The tactic On-device local training addresses the stimulus accumulation of local data on a resource-constrained device during operation by applying the architectural modification of executing parameter updates locally on the device from on-device data, optionally exchanging parameter updates with other nodes to the artifact AI model during the development phase of Operation, resulting in the system response of updating the model on-device within the device's compute and memory budget without transmitting raw data.",
+        "definitionReferences": ["'https://doi.org/10.1109/EAIS51927.2022.9787703', 'http://doi.org/10.1016/j.ins.2021.06.039', 'https://doi.org/10.1145/3410992.3411014'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "On-device_testing",
+        "name": "On-device testing",
+        "definition": "The tactic On-device testing addresses the stimulus new model version submitted for validation on the target deployment hardware by applying the architectural modification of integrating a target-device execution stage into the validation pipeline that deploys and runs test suites directly on physical edge hardware to the artifact CI/CD Pipeline during the development phase of Verification, resulting in the system response of deploying the model to the target device, executing the test suite under real hardware constraints, collecting latency, throughput, and accuracy measurements, and reporting results against defined acceptance criteria.",
+        "definitionReferences": ["https://doi.org/10.1109/JPROC.2022.3226481", "https://doi.org/10.48550/arXiv.2209.09125"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Online_training",
+        "name": "Online training",
+        "definition": "The tactic Online training addresses the stimulus inference execution on streaming data or continuously evolving data distribution by applying the architectural modification of incrementally updating model parameters from each arriving sample or mini-batch of the data stream to the artifact AI model during the development phase of Operation, resulting in the system response of continuously updating parameters on the target device to track the drifting data stream.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1711.03705", "https://doi.org/10.48550/arXiv.2203.10681"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Out-of-distribution_detection",
+        "name": "Out-of-distribution detection",
+        "definition": "The tactic Out-of-distribution detection addresses the stimulus receipt of input data by applying the architectural modification of running an out-of-distribution detector in parallel to the AI model to flag input outside the distribution of the training data to the artifact software system during the development phase of Operation, resulting in the system response of entering a safe state, requesting control by a human operator, or preventing undesirable system behaviour.",
+        "definitionReferences": ["https://doi.org/10.1109/RTCSA55878.2022.00025", "https://doi.org/10.1145/3477026", "https://doi.org/10.1109/ICCPS48487.2020.00024"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Package_compression",
+        "name": "Package compression",
+        "definition": "The tactic Package compression addresses the stimulus deployment request targeting a storage-constrained device or bandwidth-limited transfer channel by applying the architectural modification of compressing deployment packages and dependencies to the artifact CI/CD Pipeline during the development phase of Deployment, resulting in the system response of transmitting the compressed package to the target environment and decompressing its contents prior to execution.",
+        "definitionReferences": ["https://arxiv.org/abs/1710.09282", "https://arxiv.org/abs/1905.10083"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Parameter_amount_reduction",
+        "name": "Parameter amount reduction",
+        "definition": "The tactic Parameter amount reduction addresses the stimulus arriving inference request by applying the architectural modification of deliberately constraining layer dimensions and connectivity patterns to minimize the total parameter count to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of processing the input through the compact layer stack, applying reduced-dimension weight matrices at each network position, and returning predictions within the configured parameter budget.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1602.07360", "https://doi.org/10.48550/arXiv.1704.04861", "https://doi.org/10.48550/arXiv.1905.11946"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Partial_layer_execution",
+        "name": "Partial layer execution",
+        "definition": "The tactic Partial layer execution addresses the stimulus inference request by applying the architectural modification of partitioning a deep neural network into subsets of layers, where only a part is executed on a given device or within a given timeframe to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of producing encoded features.",
+        "definitionReferences": ["'https://doi.org/10.1145/3362743.3362964', 'https://doi.org/10.1109/AVSS.2018.8639121'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Policy_conversion",
+        "name": "Policy conversion",
+        "definition": "The tactic Policy conversion addresses the stimulus execution of a deep reinforcement learning policy in environments requiring formal verification or human-interpretable action by applying the architectural modification of distilling the trained policy network into a compact, interpretable representation (such as rule lists, programmatic trees, or symbolic expressions) by fitting an interpretable surrogate that reproduces the trained policy's behavior to the artifact AI model during the development phase of Modeling, resulting in the system response of processing observations through the interpretable representation structure and computing actions by evaluating its conditions or expressions against the current state.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1805.08328", "https://doi.org/10.48550/arXiv.1804.02477", "https://doi.org/10.48550/arXiv.2507.07848"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Post-hoc_uncertainty_calibration_",
+        "name": "Post-hoc uncertainty calibration ",
+        "definition": "The tactic Post-hoc uncertainty calibration  addresses the stimulus inference request requiring reliable probability estimates from a trained model by applying the architectural modification of applying calibration methods to adjust prediction confidence after training to the artifact inference pipeline during the development phase of Design Definition Process, resulting in the system response of passing raw model outputs through the calibration component and transforming confidence scores into calibrated probability estimates before returning the prediction.",
+        "definitionReferences": ["http://openaccess.thecvf.com/content/CVPR2021/html/Tomani_Post-Hoc_Uncertainty_Calibration_for_Domain_Drift_Scenarios_CVPR_2021_paper.html", "https://link.springer.com/chapter/10.1007/978-3-031-19778-9_32"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Post-processing",
+        "name": "Post-processing",
+        "definition": "The tactic Post-processing addresses the stimulus inference execution producing raw model outputs that do not yet conform to the format, scale, or task-specific representation expected or required by applying the architectural modification of attaching a post-processor component to the inference pipeline that applies domain-specific transformation operations (such as non-maximum suppression, confidence thresholding, coordinate normalization, or output calibration) to the raw network outputs to the artifact post-processor during the development phase of Integration, resulting in the system response of passing raw model outputs through the post-processor to forward the transformed result to other components.",
+        "definitionReferences": ["https://doi.org/10.1016/j.patcog.2021.107885", "https://doi.org/10.48550/arXiv.1706.04599"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Post-training_quantization",
+        "name": "Post-training quantization",
+        "definition": "The tactic Post-training quantization addresses the stimulus inference request on hardware with limited memory or compute capacity by applying the architectural modification of quantizing model weights and activations after training completion using calibration dataset to the artifact AI model during the development phase of Modeling, resulting in the system response of executing model operations using reduced-precision integer representations of weights and activations.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2111.13824", "https://doi.org/10.48550/arXiv.2109.12948"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Prediction_combination_of_multi-models",
+        "name": "Prediction combination of multi-models",
+        "definition": "The tactic Prediction combination of multi-models addresses the stimulus inference request requiring aggregated predictions from multiple models by applying the architectural modification of combining outputs from multiple models through voting, averaging, or weighted fusion to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of routing the input to each constituent model, collecting their individual predictions, and aggregating them through the configured combination method to produce the final output.",
+        "definitionReferences": ["https://doi.org/10.1109/access.2022.3207287", "https://doi.org/10.1007/s00521-019-04359-7", "https://doi.org/10.1016/j.patcog.2011.01.017"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Prediction_or_intermediate_result_caching",
+        "name": "Prediction or intermediate result caching",
+        "definition": "The tactic Prediction/intermediate result caching addresses the stimulus repetitive inference requests for similar inputs by applying the architectural modification of caching predictions or intermediate layer outputs for reuse to the artifact inference pipeline during the development phase of Design Definition Process, resulting in the system response of reusing existing results to process incoming requests.",
+        "definitionReferences": ["https://doi.org/10.1145/3297858.3304038", "https://doi.org/10.1109/MICRO.2018.00070"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Pretraining",
+        "name": "Pretraining",
+        "definition": "The tactic Pretraining addresses the stimulus training run by applying the architectural modification of conducting model training on a large, typically unlabeled dataset without task-specific objectives to the artifact AI model during the development phase of Modeling, resulting in the system response of learning general-purpose feature representations.",
+        "definitionReferences": ["'https://doi.org/10.1109/CVPR42600.2020.00078', 'https://doi.org/10.1109/ICCV48922.2021.00823', 'https://proceedings.mlr.press/v97/hendrycks19a.html'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Principal_component_analysis_",
+        "name": "Principal component analysis ",
+        "definition": "The tactic Principal component analysis  addresses the stimulus input data arriving at the preprocessor with a high-dimensional feature representation by applying the architectural modification of applying dimensionality reduction through principal component extraction to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of projecting the input features onto the retained principal components and forwarding the reduced-dimension representation to the downstream component.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1404.1100", "https://doi.org/10.1109/access.2020.2980942", "https://doi.org/10.1186/s41044-016-0014-0"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Pruning",
+        "name": "Pruning",
+        "definition": "The tactic Pruning addresses the stimulus inference request by applying the architectural modification of permanently removing individual weights or connections selected as irrelevant from a trained network (unstructured pruning) to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference through the pruned network with irrelevant weights and connections removed.",
+        "definitionReferences": ["'https://doi.org/10.1145/3555776.3577747', 'https://dl.acm.org/doi/10.5555/2969239.2969366', 'https://doi.org/10.48550/arXiv.1510.00149'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Pull-based_processing",
+        "name": "Pull-based processing",
+        "definition": "The tactic Pull-based processing addresses the stimulus consumer component issuing a data retrieval request to the system by applying the architectural modification of implementing consumer-initiated data retrieval and processing to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of receiving the consumer's retrieval request, fetching available data from the source, and delivering it to the requesting consumer.",
+        "definitionReferences": ["https://doi.org/10.1109/access.2020.3046503", "https://doi.org/10.1109/access.2019.2946884"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Quantitative_sensor_selection",
+        "name": "Quantitative sensor selection",
+        "definition": "The tactic Quantitative sensor selection addresses the stimulus concurrent readings arriving from multiple sensors by applying the architectural modification of evaluating each sensor reading against a quantitative quality criterion and routing only the highest-scoring input to the downstream component to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of scoring the incoming sensor readings, selecting the input with the highest quantitative score, and forwarding it for further processing.",
+        "definitionReferences": ["https://doi.org/10.1109/mcs.2018.2810460", "https://doi.org/10.1109/tac.2011.2175070", "https://doi.org/10.1109/access.2021.3069770"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Quantization",
+        "name": "Quantization",
+        "definition": "The tactic Quantization addresses the stimulus inference request by applying the architectural modification of uniformly mapping 32-bit floating-point weights and activations to a lower-bit fixed-point (integer) representation to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference over the uniformly quantized fixed-point weights and activations.",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.2106.08295', 'https://doi.org/10.48550/arXiv.2103.13630'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Quantization-aware_retraining",
+        "name": "Quantization-aware retraining",
+        "definition": "The tactic Quantization-aware retraining addresses the stimulus inference request on hardware requiring integer or low-precision arithmetic by applying the architectural modification of retraining a pre-trained model with simulated quantization operations applied during the forward pass to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference using quantized weights and activations conditioned during training to operate under reduced numerical precision.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2103.13630", "https://doi.org/10.48550/arXiv.1909.05840", "https://doi.org/10.48550/arXiv.2109.12948"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Quantization-aware_training",
+        "name": "Quantization-aware training",
+        "definition": "The tactic Quantization-aware training addresses the stimulus inference request on hardware requiring integer or low-precision arithmetic by applying the architectural modification of inserting fake quantization operations into the training graph from the beginning of model training to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference using weights and activations trained from the ground up to operate under quantization constraints.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2103.13630", "https://doi.org/10.48550/arXiv.2407.11722", "https://doi.org/10.48550/arXiv.2302.08469"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Queue_with_data_limitation",
+        "name": "Queue with data limitation",
+        "definition": "The tactic Queue with data limitation addresses the stimulus continuous incoming requests arriving at a queue component by applying the architectural modification of configuring queues with explicit size or capacity constraints and an overflow policy (such as rejection, producer blocking, or item dropping) to the artifact software system during the development phase of Design Definition Process, resulting in the system response of evaluating the incoming item against the configured capacity bound and either enqueuing the item or applying the overflow policy to prevent unbounded memory consumption.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2008.00842", "https://doi.org/10.32996/jcsts.2025.7.8.30", "https://doi.org/10.1145/2901318.2901354"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Regularization",
+        "name": "Regularization",
+        "definition": "The tactic Regularization addresses the stimulus ongoing inference requests with comparable input by applying the architectural modification of incorporating a dedicated regularization or penalty layer into the network architecture to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of limiting excessive parameter growth and decreasing sensitivity to small input changes.",
+        "definitionReferences": ["'https://openreview.net/forum?id=rk6H0ZbRb', 'https://doi.org/10.48550/arXiv.2102.10454', 'https://dl.acm.org/doi/10.5555/3305381.3305470'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Regularization_training",
+        "name": "Regularization training",
+        "definition": "The tactic Regularization training addresses the stimulus ongoing inference requests with comparable input by applying the architectural modification of introducing a dedicated constraint or penalty term into the training objective to the artifact training optimization algorithm during the development phase of Modeling, resulting in the system response of reducing reliance on specific features or assignment of excessively high probabilities to a single class.",
+        "definitionReferences": ["'https://proceedings.mlr.press/v97/pang19a.html', 'https://dl.acm.org/doi/10.5555/3504035.3504238', 'https://doi.org/10.1109/CVPR.2016.308'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Relevant_content_caching",
+        "name": "Relevant content caching",
+        "definition": "The tactic Relevant content caching addresses the stimulus data retrieval request for content residing in slower backing storage by applying the architectural modification of inserting a caching layer between requesting components and backing storage that retains previously retrieved content in faster-access memory according to a configured eviction and relevance policy to the artifact software system during the development phase of Design Definition Process, resulting in the system response of checking the cache for the requested content, returning the cached copy on a hit, or on a miss fetching content from backing storage, populating the cache entry, and delivering the content to the requesting component.",
+        "definitionReferences": ["https://doi.org/10.1145/505696.505701", "https://doi.org/10.1145/319151.319153", "https://doi.org/10.1145/3468521"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Retraining_for_fine_tuning",
+        "name": "Retraining for fine tuning",
+        "definition": "The tactic Retraining for fine tuning addresses the stimulus removing information or neurons from the model in training by applying the architectural modification of executing a final retraining with the reduced information to the artifact AI model during the development phase of Modeling, resulting in the system response of executing a final retraining pass on the reduced model and updating its parameters to recover task performance.",
+        "definitionReferences": ["https://dl.acm.org/doi/10.5555/2969239.2969366", "https://doi.org/10.48550/arXiv.1510.00149"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Robust_feature_extraction",
+        "name": "Robust feature extraction",
+        "definition": "The tactic Robust feature extraction addresses the stimulus inference request carrying noisy or perturbed input data by applying the architectural modification of designing the feature extraction layers with noise-invariant operations to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of passing the incoming input through the noise-invariant feature extraction operations and forwarding the resulting stable feature representation to downstream model components.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1502.03167", "https://doi.org/10.48550/arXiv.1810.00069", "https://doi.org/10.48550/arXiv.1812.08342"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Rule-based_decision_making",
+        "name": "Rule-based decision making",
+        "definition": "The tactic Rule-based decision making addresses the stimulus arriving decision request by applying the architectural modification of implementing explicit condition-action rule sets to the artifact software system during the development phase of Design Definition Process, resulting in the system response of matching the input against the condition parts of all applicable rules, resolving conflicts among simultaneously firing rules by priority or specificity, and executing the action associated with the highest-priority matching rule.",
+        "definitionReferences": ["https://doi.org/10.1136/jamia.2001.0080527", "https://doi.org/10.1146/annurev-control-060117-105157"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Self-adjusted_learning",
+        "name": "Self-adjusted learning",
+        "definition": "The tactic Self-adjusted learning addresses the stimulus training iteration producing a suboptimal or stagnating loss signal by applying the architectural modification of automatically adjusting learning parameters or network structure during training to the artifact AI model during the development phase of Modeling, resulting in the system response of evaluating the current training signal, computing the required parameter or structural adjustments, and applying them to the model before the next training step.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1412.6980", "https://doi.org/10.48550/arXiv.2107.05847", "https://doi.org/10.1016/j.neucom.2022.04.078"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Self-supervision_learning",
+        "name": "Self-supervision learning",
+        "definition": "The tactic Self-supervision learning addresses the stimulus training for a new task without manual labeled data available by applying the architectural modification of introducing a self-supervised pretraining stage that defines auxiliary prediction tasks derived from the training input data to the artifact AI model during the development phase of Modeling, resulting in the system response of learning general-purpose feature representations without manual supervision.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2103.16201", "https://doi.org/10.1109/CVPR42600.2020.00078", "https://dl.acm.org/doi/10.5555/3454287.3455690"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Sensor_duty_cycle",
+        "name": "Sensor duty cycle",
+        "definition": "The tactic Sensor duty cycle addresses the stimulus arriving sensor activation trigger by applying the architectural modification of scheduling periodic sensor activation and deactivation cycles to the artifact sensor management component during the development phase of Design Definition Process, resulting in the system response of activating the sensor for the configured measurement window, collecting sensor readings, and transitioning the sensor to low-power state until the next scheduled activation cycle.",
+        "definitionReferences": ["https://doi.org/10.1016/j.jnca.2019.01.022", "https://doi.org/10.1109/tmc.2010.35", "https://doi.org/10.3390/s90906869"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Sensor_or_input_data_fusion",
+        "name": "Sensor or input data fusion",
+        "definition": "The tactic Sensor or input data fusion addresses the stimulus receipt of input data by applying the architectural modification of combining multiple input data sources (raw, feature, or decision-level) into a unified representation to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of integrating data into a unified representation.",
+        "definitionReferences": ["'http://doi.org/10.3390/s21123992', 'https://doi.org/10.1109/RTAS.2019.00033', 'https://doi.org/10.1109/TVT.2019.2907692'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Sensor_ring_architecture",
+        "name": "Sensor ring architecture",
+        "definition": "The tactic Sensor ring architecture addresses the stimulus sensing request arriving with one or more individual ring sensors unavailable or reporting invalid measurements by applying the architectural modification of arranging sensors in ring topology to the artifact sensor array during the development phase of System Architecture Definition, resulting in the system response of collecting readings from the available ring sensors, identifying and excluding sensors reporting invalid measurements, and aggregating the remaining directional readings into a combined sensing output.",
+        "definitionReferences": ["https://doi.org/10.1109/access.2020.2983149", "https://doi.org/10.1155/2015/683701", "https://doi.org/10.1051/matecconf/20153004003"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Separation_of_I_or_O_operations",
+        "name": "Separation of I or O operations",
+        "definition": "The tactic Separation of I/O operations addresses the stimulus compute step issuing a data retrieval request to an I/O-bound source during active processing by applying the architectural modification of isolating input/output operations from computational logic to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of dispatching the I/O request to a dedicated handler, continuing compute execution on available data concurrently, and delivering the retrieved data to the compute component upon I/O completion.",
+        "definitionReferences": ["https://doi.org/10.1145/3079856.3080246", "https://doi.org/10.1109/jproc.2017.2761740", "https://doi.org/10.48550/arXiv.2101.12127"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Separation_of_concerns",
+        "name": "Separation of concerns",
+        "definition": "The tactic Separation of concerns addresses the stimulus arriving component interaction request by applying the architectural modification of decomposing the system into modules with distinct responsibilities to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of delegating the incoming request to the module responsible for the addressed concern and processing it in isolation from other system concerns.",
+        "definitionReferences": ["https://doi.org/10.1145/361598.361623", "https://doi.org/10.1007/BFb0053381", "https://doi.org/10.1145/2693208.2693252"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Separation_of_configuration_and_code",
+        "name": "Separation of configuration and code",
+        "definition": "The tactic Separation of configuration and code addresses the stimulus component initialization request requiring environment-specific parameter values by applying the architectural modification of externalizing configuration parameters from application code to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of resolving the requested parameter values from the external configuration source and supplying them to the initializing component.",
+        "definitionReferences": ["https://doi.org/10.1007/s00450-019-00412-x", "https://doi.org/10.1016/j.infsof.2019.06.010", "https://doi.org/10.1145/3377813.3381366"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Separation_of_convolutional_kernels",
+        "name": "Separation of convolutional kernels",
+        "definition": "The tactic Separation of convolutional kernels addresses the stimulus arriving inference request for a convolution operation with a large spatial kernel by applying the architectural modification of factorizing each k×k spatial convolution kernel into a low-rank sequence of one-dimensional kernels (a k×1 vertical filter followed by a 1×k horizontal filter, or a sum of rank-1 separable filters), leaving the channel structure unchanged to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference with the spatial convolution approximated by cascaded 1-D filtering, reducing per-kernel parameter and computation cost from O(k²) to O(k) along the spatial dimensions.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1405.3866", "https://doi.org/10.48550/arXiv.1512.00567"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Sequential_input_fusion",
+        "name": "Sequential input fusion",
+        "definition": "The tactic Sequential input fusion addresses the stimulus arriving sequential or multi-modal input by applying the architectural modification of combining sequential inputs through fusion mechanisms at different network stages to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of encoding each input stream through its dedicated processing path, applying the configured fusion mechanism at the designated network stage, and forwarding the combined representation to subsequent processing layers.",
+        "definitionReferences": ["https://doi.org/10.1109/tpami.2018.2798607", "https://doi.org/10.48550/arXiv.1406.2199", "https://doi.org/10.1109/cvpr.2014.223"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Signal_overwriting",
+        "name": "Signal overwriting",
+        "definition": "The tactic Signal overwriting addresses the stimulus arriving corrupted or unreliable sensor signal by applying the architectural modification of replacing faulty sensor signals with valid substitute values or estimates to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of detecting the corrupted or missing signal value, substituting it with a valid estimate or last known valid reading, and forwarding the corrected signal for downstream processing.",
+        "definitionReferences": ["https://doi.org/10.1145/1541880.1541882", "https://doi.org/10.48550/arXiv.1805.10572", "https://doi.org/10.1177/0962280206074463"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Simultaneous_memory_loading",
+        "name": "Simultaneous memory loading",
+        "definition": "The tactic Simultaneous memory loading addresses the stimulus accessing memory during computation under specific constraints by applying the architectural modification of determining the order of calculations during runtime in order to preload the required information into memory to the artifact software system during the development phase of Design Definition Process, resulting in the system response of loading only necessary information adaptively into memory.",
+        "definitionReferences": ["https://doi.org/10.1145/2935643.2935650", "https://doi.org/10.48550/arXiv.1910.05110", "https://doi.org/10.1016/j.patcog.2021.107885"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Single_task_assignment",
+        "name": "Single task assignment",
+        "definition": "The tactic Single task assignment addresses the stimulus computational task submitted to the system by applying the architectural modification of assigning individual tasks or computational units to dedicated processing resources to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of selecting an available dedicated processing resource from the pool, binding the submitted task exclusively to it, and dispatching the task for execution on that resource.",
+        "definitionReferences": ["https://doi.org/10.1145/1327452.1327492", "https://doi.org/10.1145/2741948.2741964", "https://doi.org/10.48550/arXiv.1712.05889"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Sliding_Window",
+        "name": "Sliding Window",
+        "definition": "The tactic Sliding Window addresses the stimulus arriving input sequence or image exceeding the processing window size by applying the architectural modification of processing input through overlapping or non-overlapping sliding windows to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of segmenting the incoming input into fixed-size windows with the configured stride, applying the model to each window independently, and aggregating the per-window results into a unified output.",
+        "definitionReferences": ["https://doi.org/10.1109/cvpr.2005.177", "https://doi.org/10.48550/arXiv.2010.11929"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Smaller_computation_datatype",
+        "name": "Smaller computation datatype",
+        "definition": "The tactic Smaller computation datatype addresses the stimulus inference request by applying the architectural modification of narrowing weights and activations from 32-bit to a lower-precision floating-point format (e.g., FP16 or BF16) without integer mapping to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference in the narrower floating-point format (e.g., FP16/BF16).",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.1710.03740', 'https://doi.org/10.48550/arXiv.1905.12322'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Sparsification",
+        "name": "Sparsification",
+        "definition": "The tactic Sparsification addresses the stimulus inference request under specific constraints by applying the architectural modification of driving parameters toward exact zero through sparsity-promoting penalties or thresholding so the weight tensors become sparse to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference over the sparse weight tensors with zero-valued parameters skipped.",
+        "definitionReferences": ["'https://doi.org/10.1145/2994551.2994564', 'https://doi.org/10.1109/CVPR46437.2021.00707', 'https://doi.org/10.1109/IPDPSW.2019.00145'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Specific_model_type_selection",
+        "name": "Specific model type selection",
+        "definition": "The tactic Specific model type selection addresses the stimulus task-specific inference request by applying the architectural modification of selecting a purpose-tailored model type to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of performing inference while taking advantage of model-specific properties.",
+        "definitionReferences": ["https://doi.org/10.1109/SAS51076.2021.9530181", "https://doi.org/10.1145/3477026", "https://doi.org/10.1109/FOCS52979.2021.00098"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Standard_training_on_fully_labeled_datasets",
+        "name": "Standard training on fully labeled datasets",
+        "definition": "The tactic Standard training on fully labeled datasets addresses the stimulus training for a new task with manual labeled data available by applying the architectural modification of conducting model training using supervised learning with labeled input and output pairs to the artifact AI model during the development phase of Modeling, resulting in the system response of learning task-specific feature representations.",
+        "definitionReferences": ["https://dl.acm.org/doi/10.5555/3454287.3455690", "https://doi.org/10.1038/s41598-019-50587-1", "https://doi.org/10.1186/s13636-020-00176-2"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Standardization_scaling",
+        "name": "Standardization scaling",
+        "definition": "The tactic Standardization scaling addresses the stimulus input feature vector arriving with values spanning heterogeneous numerical ranges by applying the architectural modification of normalizing features to zero mean and unit variance to the artifact preprocessor during the development phase of Design Definition Process, resulting in the system response of subtracting the precomputed mean and dividing by the precomputed standard deviation for each feature dimension and forwarding the normalized feature vector to downstream components.",
+        "definitionReferences": ["https://doi.org/10.1007/3-540-49430-8_2", "https://doi.org/10.1016/0305-0483(96)00010-2", "https://doi.org/10.48550/arXiv.1201.0490"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Standardized_package-based_dependency_management",
+        "name": "Standardized package-based dependency management",
+        "definition": "The tactic Standardized package-based dependency management addresses the stimulus arriving build or deployment request requiring external dependency resolution by applying the architectural modification of managing dependencies through standardized package management systems to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of reading the dependency manifest, resolving the dependency graph to compatible package versions, downloading and installing the required packages, and making them available to the requesting software components.",
+        "definitionReferences": ["https://doi.org/10.1109/msr.2017.55", "https://doi.org/10.1145/2901739.2901743", "https://doi.org/10.1007/s10664-017-9589-y"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "State-based_decision_making",
+        "name": "State-based decision making",
+        "definition": "The tactic State-based decision making addresses the stimulus decision request arriving that must be resolved against the current system state by applying the architectural modification of implementing decision logic based on current system state to the artifact software system during the development phase of Design Definition Process, resulting in the system response of evaluating the current system state, selecting the decision branch corresponding to that state, and executing the state-associated action.",
+        "definitionReferences": ["https://doi.org/10.1016/0167-6423(87)90035-9", "https://doi.org/10.1613/jair.301", "https://doi.org/10.1201/9780429489105"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "State_documentation",
+        "name": "State documentation",
+        "definition": "The tactic State documentation addresses the stimulus state transition occurring in the system during operation by applying the architectural modification of recording system state transitions with timestamps and context to the artifact software system during the development phase of Design Definition Process, resulting in the system response of detecting the state transition, capturing the source state, target state, timestamp and contextual metadata, and persisting the structured record to the state audit log.",
+        "definitionReferences": ["https://doi.org/10.1007/s10664-021-10063-9", "https://doi.org/10.1109/access.2022.3193102", "https://doi.org/10.3390/fi14100274"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "State_serialization",
+        "name": "State serialization",
+        "definition": "The tactic State serialization addresses the stimulus arriving state persistence or restoration request by applying the architectural modification of serializing system state to persistent storage to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of converting the current system state into a serializable representation and writing it to persistent storage, or reading and deserializing the stored representation to reconstruct the system state upon restoration.",
+        "definitionReferences": ["https://doi.org/10.1145/214451.214456", "https://doi.org/10.1145/568522.568522", "https://doi.org/10.48550/arXiv.1912.01703"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Straggler_mitigation",
+        "name": "Straggler mitigation",
+        "definition": "The tactic Straggler mitigation addresses the stimulus arriving straggler signal from a delayed worker task by applying the architectural modification of implementing redundancy, speculation, or dynamic rescheduling to handle slow workers to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of detecting the delayed worker task, launching a speculative backup execution to an available worker, and accepting the result from the first completing execution while cancelling the remaining straggler.",
+        "definitionReferences": ["https://doi.org/10.1145/1327452.1327492", "https://doi.org/10.48550/arXiv.1106.5730"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Suppress_redundant_channel_activations",
+        "name": "Suppress redundant channel activations",
+        "definition": "The tactic Suppress redundant channel activations addresses the stimulus inference request on hardware with limited compute or memory capacity by applying the architectural modification of removing entire channels or filters identified as redundant by their low activation or contribution (structured channel pruning) to the artifact AI model during the development phase of Modeling, resulting in the system response of routing input activations through the retained channel subset, skipping suppressed channel computations, and producing predictions from the reduced feature representation.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1608.08710", "https://doi.org/10.48550/arXiv.1611.06440", "https://doi.org/10.48550/arXiv.1607.03250"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "System_documentation_provisioning",
+        "name": "System documentation provisioning",
+        "definition": "The tactic System documentation provisioning addresses the stimulus developer or operator request for information about system behavior, interfaces, or configuration by applying the architectural modification of maintaining and providing a structured system documentation during runtime as service to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of receiving the request, retrieving the matching documentation artifact from the documentation store at runtime, and returning it to the requesting party.",
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "TPU_SoC_or_Accelerator_Hardware_",
+        "name": "TPU SoC or Accelerator Hardware ",
+        "definition": "The tactic TPU SoC or Accelerator Hardware  addresses the stimulus inference request by applying the architectural modification of usage of specialized hardware such as TPUs, accelerator SoCs, or similar units for tensor computation to the artifact neural network accelerator during the development phase of System Architecture Definition, resulting in the system response of increasing computational throughput.",
+        "definitionReferences": ["'http://doi.org/10.3390/s21123992', 'https://doi.org/10.1145/3363347.3363363', 'https://doi.org/10.1145/3173162.3173191'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Task-level_parallelism_on_CNN_layer-level",
+        "name": "Task-level parallelism on CNN layer-level",
+        "definition": "The tactic Task-level parallelism on CNN layer-level addresses the stimulus ongoing inference requests by applying the architectural modification of partitioning of CNN layers into independent pipeline stages to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inferences concurrently.",
+        "definitionReferences": ["'https://doi.org/10.1007/978-3-030-60939-9_2', 'https://doi.org/10.1109/RTAS.2019.00033', 'https://doi.org/10.23919/FPL.2017.8056850', '249'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Task_priorization",
+        "name": "Task priorization",
+        "definition": "The tactic Task priorization addresses the stimulus arriving task submission request by applying the architectural modification of assigning priority levels to tasks for scheduling decisions to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of assigning the incoming task its configured priority level, inserting it into the priority queue at the corresponding position, and dispatching the highest-priority available task for execution.",
+        "definitionReferences": ["https://doi.org/10.1145/321738.321743", "https://doi.org/10.1109/2.7053"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Tenary_weights",
+        "name": "Tenary weights",
+        "definition": "The tactic Ternary weights addresses the stimulus inference request by applying the architectural modification of restricting the numeric precision of weights to discrete values −1, 0, and +1 to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference with ternary-valued weights and higher-precision activations, skipping zero-valued weights.",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.1605.04711', 'https://doi.org/10.48550/arXiv.1612.01064'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Tensor_or_matrix_decomposition",
+        "name": "Tensor or matrix decomposition",
+        "definition": "The tactic Tensor or matrix decomposition addresses the stimulus inference request under specific constraints by applying the architectural modification of approximating high-dimensional tensors or matrices into lower-rank structures to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference through the low-rank factorized tensors and matrices, computing each layer output as a sequence of smaller multiplications.",
+        "definitionReferences": ["https://doi.org/10.1145/3081333.3081360", "https://doi.org/10.48550/arXiv.1511.06530", "https://doi.org/10.48550/arXiv.1412.6553"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Ternary_weights_and_activations_2-bit",
+        "name": "Ternary weights and activations 2-bit",
+        "definition": "The tactic Ternary weights and activations 2-bit addresses the stimulus inference request by applying the architectural modification of restricting the numeric precision of weights and activations to discrete values −1, 0, and +1 (2-bit representation) to the artifact AI model during the development phase of Modeling, resulting in the system response of executing inference with 2-bit ternary weights and activations.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1705.01462"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Test-time_training",
+        "name": "Test-time training",
+        "definition": "The tactic Test-time training addresses the stimulus arriving inference request on out-of-distribution input by applying the architectural modification of adding a self-supervised auxiliary branch jointly trained with the main task at training time, and at inference updating the shared parameters by gradient descent on that auxiliary loss for the arriving sample before predicting to the artifact AI model during the development phase of Modeling, resulting in the system response of computing the self-supervised auxiliary task loss on the arriving test sample, updating the model parameters through gradient descent, and executing inference with the adapted parameters to produce the prediction.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1909.13231", "https://doi.org/10.48550/arXiv.2006.10726", "https://doi.org/10.48550/arXiv.2209.07522"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Test_time_adaption",
+        "name": "Test time adaption",
+        "definition": "The tactic Test time adaption addresses the stimulus arriving inference request on distribution-shifted input by applying the architectural modification of adapting only the model's normalization statistics and channel-wise affine parameters at inference via an unsupervised objective computed from its own predictions (entropy- or confidence-minimization), without any auxiliary task or change to training to the artifact AI model during the development phase of Operation, resulting in the system response of self-tuning the pre-trained model on the incoming test samples and producing a prediction robust to the distribution shift.",
+        "definitionReferences": ["'https://ceur-ws.org/Vol-3702/paper38.pdf', 'https://doi.org/10.48550/arXiv.2110.09506'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Thread_for_synchronous_or__blocking_operation",
+        "name": "Thread for synchronous or  blocking operation",
+        "definition": "The tactic Thread for synchronous, blocking operation addresses the stimulus synchronous blocking operation submitted to a system executing asynchronous processing by applying the architectural modification of offloading the blocking operation to a dedicated worker thread separate from the main asynchronous execution loop to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of receiving the blocking operation, dispatching it to a dedicated thread, resuming asynchronous processing in the main thread, and returning the result to the caller upon completion.",
+        "definitionReferences": ["https://doi.org/10.1145/1095408.1095421", "https://doi.org/10.1145/1018203.1018205", "https://doi.org/10.1145/1238844.1238850"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Training_loss_early_stopping",
+        "name": "Training loss early stopping",
+        "definition": "The tactic Training loss early stopping addresses the stimulus arriving validation loss signal showing no improvement beyond the configured patience threshold by applying the architectural modification of terminating training when the validation loss ceases to improve within the configured patience window to the artifact AI model during the development phase of Modeling, resulting in the system response of monitoring the validation loss after each training epoch, comparing it against the best recorded value, and terminating the training loop when no improvement has been observed for the configured number of consecutive epochs.",
+        "definitionReferences": ["https://doi.org/10.1007/3-540-49430-8_3", "https://doi.org/10.1007/s00365-006-0663-2"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Training_loss_function_selection_or_adaptation",
+        "name": "Training loss function selection or adaptation",
+        "definition": "The tactic Training loss function selection or adaptation addresses the stimulus training run by applying the architectural modification of replacing, adapting or expanding the loss function to the artifact training optimization algorithm during the development phase of Modeling, resulting in the system response of enforcing properties in the learned representations or behaviour.",
+        "definitionReferences": ["https://openreview.net/forum?id=Byg9A24tvB", "https://doi.org/10.1109/CVPR.2016.485"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Training_optimization_algorithm_selection_or_adaptation",
+        "name": "Training optimization algorithm selection or adaptation",
+        "definition": "The tactic Training optimization algorithm selection or adaptation addresses the stimulus training run by applying the architectural modification of defining specific optimization rules for updating model parameters to the artifact training optimization algorithm during the development phase of Modeling, resulting in the system response of updating model parameters according to the defined optimization rules during each training step.",
+        "definitionReferences": ["'https://doi.org/10.1109/CVPR.2018.00889', 'https://doi.org/10.48550/arXiv.1803.05407', 'https://doi.org/10.1109/DSD.2019.00052'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Training_pipeline",
+        "name": "Training pipeline",
+        "definition": "The tactic Training pipeline addresses the stimulus arriving model training execution request by applying the architectural modification of orchestrating training stages through an automated pipeline to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of receiving the training execution request, orchestrating the sequential execution of configured pipeline stages, passing stage outputs as inputs to subsequent stages, and producing the trained model artifact upon pipeline completion.",
+        "definitionReferences": ["https://doi.org/10.1109/icse-seip.2019.00042", "https://doi.org/10.1145/3097983.3098021"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Training_sample_condensation",
+        "name": "Training sample condensation",
+        "definition": "The tactic Training sample condensation addresses the stimulus model training request with a dataset exceeding available compute or time resources by applying the architectural modification of reducing training set size through sample selection or distillation to the artifact AI model during the development phase of AI Data Engineering Process, resulting in the system response of processing the condensed training samples, updating model parameters based on the selected or distilled representative examples, and completing training iterations with reduced computational overhead.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.2006.05929", "https://doi.org/10.48550/arXiv.2107.07075", "https://doi.org/10.48550/arXiv.1812.05159"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Training_with_adversarial_noise",
+        "name": "Training with adversarial noise",
+        "definition": "The tactic Training with adversarial noise addresses the stimulus inference request by applying the architectural modification of introducing small, structured, or stochastic perturbations in the training input data to the artifact AI model during the development phase of Modeling, resulting in the system response of perturbing the training inputs with the configured noise and updating model parameters on the perturbed samples.",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.1910.13875', 'https://doi.org/10.1609/aaai.v35i8.16874', 'https://proceedings.mlr.press/v97/cohen19c.html'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Training_with_gradient_noise",
+        "name": "Training with gradient noise",
+        "definition": "The tactic Training with gradient noise addresses the stimulus arriving training mini-batch by applying the architectural modification of injecting controlled noise into gradients during training to the artifact AI model during the development phase of Modeling, resulting in the system response of computing gradients via backpropagation, sampling noise from the configured distribution, adding the noise to the computed gradients, and updating the model parameters using the perturbed gradients.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1511.06807", "https://doi.org/10.5555/3104482.3104568"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Training_with_uncertainty_measures",
+        "name": "Training with uncertainty measures",
+        "definition": "The tactic Training with uncertainty measures addresses the stimulus arriving training mini-batch by applying the architectural modification of incorporating uncertainty estimation techniques to the artifact AI model during the development phase of Modeling, resulting in the system response of computing the forward pass through the uncertainty estimation mechanism, evaluating the uncertainty-aware training objective, backpropagating the combined loss, and updating the model parameters to reflect both task error and calibrated uncertainty.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1506.02142", "https://doi.org/10.48550/arXiv.1612.01474", "https://doi.org/10.48550/arXiv.1703.04977"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Training_with_unlabed_data",
+        "name": "Training with unlabed data",
+        "definition": "The tactic Training with unlabed data addresses the stimulus a model training request with an insufficient number of labeled examples for the target learning task by applying the architectural modification of incorporating unlabeled data through semi-supervised or self-supervised learning to the artifact AI model during the development phase of Modeling, resulting in the system response of processing labeled and unlabeled examples jointly by generating supervisory signals from unlabeled data and combining them with the supervised loss to update model parameters.",
+        "definitionReferences": ["https://doi.org/10.1007/s10994-019-05855-6", "https://doi.org/10.48550/arXiv.2002.05709", "https://doi.org/10.18653/v1/n19-1423"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Transfer_learning",
+        "name": "Transfer learning",
+        "definition": "The tactic Transfer learning addresses the stimulus inference request or training in a target domain with limited data by applying the architectural modification of reusing and adapting a pretrained model and its learned representations from a source domain to a new, related target domain to the artifact AI model during the development phase of Modeling, resulting in the system response of leveraging existing knowledge and executing inference adapted to the target domain.",
+        "definitionReferences": ["'https://doi.org/10.1109/EAIS51927.2022.9787703', 'https://doi.org/10.1109/JIOT.2020.2986015', 'https://doi.org/10.1111/mice.12449'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Tuner_and_meta-tuner_blocks",
+        "name": "Tuner and meta-tuner blocks",
+        "definition": "The tactic Tuner and meta-tuner blocks addresses the stimulus arriving inference request by applying the architectural modification of attaching a parallel low-rank delta tuner alongside each frozen block, and for meta-tuners a higher-level hypernetwork that generates these per-block tuners, computing an additive delta to the frozen path to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of processing the input through the frozen block and the parallel adapter simultaneously, summing the frozen block's output with the adapter's computed delta, and forwarding the combined result to the next layer.",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.2106.09685', 'https://doi.org/10.48550/arXiv.2110.04366', 'https://doi.org/10.48550/arXiv.2106.04489'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "User-controlled_system_reset",
+        "name": "User-controlled system reset",
+        "definition": "The tactic User-controlled system reset addresses the stimulus a reset command received from the user through the system interface by applying the architectural modification of providing a user interface control for triggering system reset to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of reinitializing all runtime state variables and session data to their predefined initial values and returning the system to its defined start configuration.",
+        "definitionReferences": ["https://doi.org/10.1145/3290605.3300233", "https://doi.org/10.1093/oso/9780192845290.001.0001", "https://doi.org/10.1109/icse-seip.2019.00042"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "User-in-the-loop",
+        "name": "User-in-the-loop",
+        "definition": "The tactic User-in-the-loop addresses the stimulus a decision request for which the model confidence score falls below a predefined threshold or the output is classified as requiring mandatory human review by applying the architectural modification of routing decision requests to human reviewers and incorporating their judgments into the system output to the artifact software system during the development phase of System Architecture Definition, resulting in the system response of forwarding the decision request to a human reviewer, collecting the reviewer's judgment, and incorporating the human decision into the final system output.",
+        "definitionReferences": ["https://doi.org/10.1007/s10462-022-10246-w", "https://doi.org/10.1613/jair.1.11345", "https://doi.org/10.1145/3290605.3300233"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Weight_averaging",
+        "name": "Weight averaging",
+        "definition": "The tactic Weight averaging addresses the stimulus arriving training checkpoint by applying the architectural modification of averaging weights from multiple training checkpoints or independently trained models to the artifact AI model during the development phase of Modeling, resulting in the system response of collecting the current model weights, computing the running average with previously accumulated checkpoint weights, and updating the stored weight average as the candidate model state.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1803.05407", "https://doi.org/10.48550/arXiv.2203.05482"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Weight_grouping",
+        "name": "Weight grouping",
+        "definition": "The tactic Weight grouping addresses the stimulus a model training run targeting deployment hardware with constrained memory bandwidth and storage capacity by applying the architectural modification of clustering or grouping weights into shared value sets to the artifact AI model during the development phase of Modeling, resulting in the system response of assigning weight parameters to cluster centroids, representing each weight as a codebook index, and fine-tuning the shared centroid values via gradient accumulation.",
+        "definitionReferences": ["https://doi.org/10.1109/msp.2017.2765695", "https://doi.org/10.1109/jproc.2020.2976475", "https://doi.org/10.1109/cvpr.2018.00286"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Weight_initialization_random",
+        "name": "Weight initialization random",
+        "definition": "The tactic Weight initialization random addresses the stimulus arriving training run by applying the architectural modification of initializing network weights using random sampling from specific distributions to the artifact AI model during the development phase of Modeling, resulting in the system response of sampling weight values from the configured probability distribution and assigning them to each layer's weight tensor prior to gradient-based optimization.",
+        "definitionReferences": ["https://doi.org/10.48550/arXiv.1502.01852", "https://doi.org/10.48550/arXiv.1511.06422"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Weight_sharing",
+        "name": "Weight sharing",
+        "definition": "The tactic Weight sharing addresses the stimulus arriving input tensor by applying the architectural modification of reusing identical weight parameters across multiple network locations to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of applying the shared weight parameters at each designated network position and aggregating their respective outputs into the layer response.",
+        "definitionReferences": ["https://doi.org/10.1162/neco.1989.1.4.541", "https://doi.org/10.48550/arXiv.1510.00149", "https://doi.org/10.48550/arXiv.1504.04788"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Width_adjustment",
+        "name": "Width adjustment",
+        "definition": "The tactic Width adjustment addresses the stimulus inference request by applying the architectural modification of adapting the number of channels or filters in layers to the artifact AI model during the development phase of Design Definition Process, resulting in the system response of executing inference through the layers with the adjusted number of channels or filters.",
+        "definitionReferences": ["'https://doi.org/10.1007/978-3-031-42941-5_14', 'https://dl.acm.org/doi/10.5555/3540261.3540685', 'https://dl.acm.org/doi/abs/10.5555/3495724.3496706'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "Distillation_learning",
+        "name": "Distillation learning",
+        "definition": "The tactic Distillation learning addresses the stimulus inference request under specific constraints by applying the architectural modification of training a smaller student network to match the soft output distribution (and/or intermediate features) of a larger pre-trained teacher network to the artifact AI model during the development phase of Modeling, resulting in the system response of mimicking the teacher’s outputs.",
+        "definitionReferences": ["'https://doi.org/10.48550/arXiv.1503.02531', 'https://doi.org/10.48550/arXiv.2006.05525'"],
+        "plantUML": null,
+        "examples": []
+      },
+      {
+        "id": "User_Interface_convention_usage",
+        "name": "User Interface convention usage",
+        "definition": "The tactic User Interface convention usage addresses the stimulus arriving user interaction request by applying the architectural modification of applying established UI design patterns and conventions to the artifact system user interface during the development phase of Design Definition Process, resulting in the system response of receiving the user interaction event, applying the convention-defined behavior for the corresponding UI element, and rendering the standardized visual response.",
+        "definitionReferences": ["https://doi.org/10.1145/97243.97281", "https://doi.org/10.1145/191666.191729"],
+        "plantUML": null,
+        "examples": []
+      }
+    ],
+    "quality-attributes": [
+      {
+        "id": "Accessibility",
+        "name": null,
+        "definition": "Degree to which a product or system can be used by people with diverse characteristics and capabilities to achieve specified goals effectively, efficiently and satisfactorily.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Accountability",
+        "name": "Accountability",
+        "definition": "Degree to which the actions of an entity can be traced uniquely to the entity.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Adaptability",
+        "name": "Adaptability",
+        "definition": "Degree to which a product or system can effectively and efficiently be adapted for or transferred to different hardware, software or other operational or usage environments.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Analysability_",
+        "name": "Nix",
+        "definition": "Degree of effectiveness and efficiency with which it is possible to assess the impact on a product or system of an intended change to one or more of its parts, to diagnose a product for deficiencies or causes of failures, or to identify parts to be modified.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Appropriateness_recognizability",
+        "name": "Appropriateness recognizability",
+        "definition": "Degree to which users can recognize whether a product or system is appropriate for their needs.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Authenticity",
+        "name": "Authenticity",
+        "definition": "Degree to which the identity of a subject or resource can be proved to be the one claimed.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Availability",
+        "name": "Availability",
+        "definition": "Degree to which a system, product or component is operational and accessible when required for use.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Capacity",
+        "name": "Capacity",
+        "definition": "Degree to which the maximum limits of a product or system parameter meet requirements.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Co-existence",
+        "name": "Co-existence",
+        "definition": "Degree to which a product can perform its required functions efficiently while sharing a common environment and resources with other products, without detrimental impact on any other product.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Compatibility",
+        "name": "Compatibility",
+        "definition": "Degree to which a product, system or component can exchange information with other products, systems or components, and/or perform its required functions while sharing the same common environment and resources.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Confidentiality",
+        "name": "Confidentiality",
+        "definition": "Degree to which a product or system ensures that data are accessible only to those authorized to have access.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Explainability",
+        "name": "Explainability",
+        "definition": "Degree to which an AI model's process of decision-making allows post hoc comprehension by experts.",
+        "definitionReferences": ["https://doi.org/10.1016/j.neucom.2023.02.040"]
+      },
+      {
+        "id": "Fairness",
+        "name": "Fairness",
+        "definition": "Degree to which a system is able to ensure the exhibition of similar behaviors or production of similar results given a set of inputs that only differ in sensitive attributes.",
+        "definitionReferences": ["https://doi.org/10.1145/3762170"]
+      },
+      {
+        "id": "Fault_tolerance",
+        "name": "Fault tolerance",
+        "definition": "Degree to which a system, product or component operates as intended despite the presence of hardware or software faults.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Flexibility",
+        "name": "Flexibility",
+        "definition": "Degree to which a product can be adapted to changes in its requirements, contexts of use or system environment.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Functional_adaptability",
+        "name": "Functional adaptability",
+        "definition": "Degree to which an AI system can accurately acquire information from data, or the result of previous actions, and use that information in future predictions.",
+        "definitionReferences": ["ISO/IEC 25059"]
+      },
+      {
+        "id": "Functional_appropriateness",
+        "name": "Functional appropriateness",
+        "definition": "Degree to which the functions facilitate the accomplishment of specified tasks and objectives.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Functional_completeness",
+        "name": "Functional completeness",
+        "definition": "Degree to which the set of functions covers all the specified tasks and intended users' objectives.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Functional_correctness",
+        "name": "Functional correctness",
+        "definition": "Degree to which a product or system provides accurate results when used by intended users.",
+        "definitionReferences": ["ISO/IEC 25059"]
+      },
+      {
+        "id": "Functional_suitability",
+        "name": "Functional suitability",
+        "definition": "This characteristic represents the degree to which a product or system provides functions that meet stated and implied needs when used under specified conditions",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Indenpendency_or_Autonomy",
+        "name": "Indenpendency or Autonomy",
+        "definition": "Degree to which a system is able to fulfill its responsibilities during operation in an unreachable area without relying on external dependencies or requiring human intervention.",
+        "definitionReferences": ["https://doi.org/10.1109/AERO.2006.1656023"]
+      },
+      {
+        "id": "Installability",
+        "name": "Installability",
+        "definition": "Degree of effectiveness and efficiency with which a product or system can be successfully installed and/or uninstalled in a specified environment.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Interoperability",
+        "name": "Interoperability",
+        "definition": "Degree to which a system, product or component can exchange information with other products and mutually use the information that has been exchanged.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Interpretability",
+        "name": "Interpretability",
+        "definition": "Degree to which an AI model's decision-making process can be comprehended by experts based on a priori defined model design.",
+        "definitionReferences": ["https://doi.org/10.1016/j.neucom.2023.02.040"]
+      },
+      {
+        "id": "Interventability",
+        "name": "Interventability",
+        "definition": "Degree to which an operator can intervene in the operation of an AI system in a timely manner to avoid damage or danger.",
+        "definitionReferences": ["ISO/IEC 25059"]
+      },
+      {
+        "id": "Learnability",
+        "name": "Learnability",
+        "definition": "Degree to which the functions of a product or system can be learnt to be used by specified users within a specified amount of time.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Lightweight",
+        "name": "Lightweight",
+        "definition": "Degree to which a system, product or component is composed of parts that perform its functions and fulfill its responsibilities with fewer or more efficient use of resources",
+        "definitionReferences": ["https://doi.org/10.1016/j.jppr.2018.04.001"]
+      },
+      {
+        "id": "Maintainability",
+        "name": "Maintainability",
+        "definition": "This characteristic represents the degree of effectiveness and efficiency with which a product or system can be modified to improve it, correct it or adapt it to changes in environment, and in requirements.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Maturity",
+        "name": "Maturity",
+        "definition": "Degree to which a system, product or component is ready to meet reliability needs satisfactorily.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Modularity",
+        "name": "Modularity",
+        "definition": "Degree to which a system or computer program is composed of discrete components such that a change to one component has minimal impact on other components.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Non-repudiation",
+        "name": "Non-repudiation",
+        "definition": "Degree to which actions or events can be proven to have taken place so that the events or actions cannot be repudiated later.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Operability",
+        "name": "Operability",
+        "definition": "Degree to which a product or system has attributes that make it easy to operate and control.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Performance_Efficiency",
+        "name": "Performance Efficiency",
+        "definition": "This characteristic represents the degree to which a product performs its functions within specified time and throughput parameters and is efficient in the use of resources (such as CPU, memory, storage, network devices, energy, materials...) under specified conditions",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Physically_small",
+        "name": "Physically small",
+        "definition": "Degree to which an embedded system, product or component provides its required functionalities within minimal size, weight and power constraints, so it allows integration or embedding in a more extensive system.",
+        "definitionReferences": ["https://doi.org/10.1109/JPROC.2009.2036747"]
+      },
+      {
+        "id": "Portability",
+        "name": "Portability",
+        "definition": "Degree to which a system, product or component can be effectively and efficiently transferred from one hardware, software or operational environment to another.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Recoverability",
+        "name": "Recoverability",
+        "definition": "Degree to which, in the event of an interruption or a failure, a product or system can recover the data directly affected and re-establish the desired state of the system.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Reliability",
+        "name": "Reliability",
+        "definition": "Degree to which a system, product or component performs specified functions under specified conditions for a specified period of time.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Replaceability",
+        "name": "Replaceability",
+        "definition": "Degree to which a product can replace another specified software product for the same purpose in the same environment.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Resiliency",
+        "name": "Resiliency",
+        "definition": "Degree to which a system is able to support necessary functions for operation while withstanding adverse conditions",
+        "definitionReferences": ["https://doi.org/10.1016/j.infsof.2017.10.006"]
+      },
+      {
+        "id": "Ressource_utilization",
+        "name": "Ressource utilization",
+        "definition": "Degree to which the amounts and types of resources used by a product or system, when performing its functions, meet requirements.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Reusability",
+        "name": "Reusability",
+        "definition": "Degree to which a product can be used as an asset in more than one system, or in building other assets.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Robustness",
+        "name": "Robustness",
+        "definition": "Degree to which an AI system can maintain its level of performance under all circumstances.",
+        "definitionReferences": ["ISO/IEC 25059"]
+      },
+      {
+        "id": "Safety",
+        "name": "Safety",
+        "definition": "This characteristic represents the degree to which a product under defined conditions to avoid a state in which human life, health, property, or the environment is endangered.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Scalability",
+        "name": "Scalability",
+        "definition": "Degree to which a product can handle growing or shrinking workloads or to adapt its capacity to handle variability.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Security",
+        "name": "Security",
+        "definition": "Degree to which a product or system defends against attack patterns by malicious actos and protects information and data so that persons or other products or systems have the degree of data access appropriate to their types and levels of authorization",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Time_behaviour",
+        "name": "Time behaviour",
+        "definition": "Degree to which the response time and throughput rates of a product or system, when performing its functions, meet requirements.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Training_performance_efficiency",
+        "name": "Training performance efficiency",
+        "definition": "Degree to which an system, product or component can achieve required training objectives (e.g. target quality, convergence) using computing resources (time, memory, energy, hardware) in an efficient and scalable manner.",
+        "definitionReferences": ["https://doi.org/10.1016/j.jss.2025.112373"]
+      },
+      {
+        "id": "Transparancy",
+        "name": "Transparancy",
+        "definition": "Degree to which adequate information about the AI system is communicated to stakeholders.",
+        "definitionReferences": ["ISO/IEC 25059"]
+      },
+      {
+        "id": "Usability",
+        "name": "Usability",
+        "definition": "Degree to which a product or system can be interacted with by specified users to exchange information in the user interface to complete specific tasks in a variety of contexts of use.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "User_controlability",
+        "name": "User controlability",
+        "definition": "Degree to which a user can adequately intervene in the operation of an AI system in an adequate manner.",
+        "definitionReferences": ["ISO/IEC 25059"]
+      },
+      {
+        "id": "User_error_protection",
+        "name": "User error protection",
+        "definition": "Degree to which a system prevents users against operation errors.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "User_interface_aesthetics",
+        "name": "User interface aesthetics",
+        "definition": "Capability of a product to present functions and information in an inviting and motivating manner encouraging continued interaction",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Integrity",
+        "name": "Integrity",
+        "definition": "Degree to which a system, product or component ensures that the state of its system and data are protected from unauthorized modification or deletion either by malicious action or computer error.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Modifiability",
+        "name": "Modifiability",
+        "definition": "Degree to which a product or system can be effectively and efficiently modified without introducing defects or degrading existing product quality.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Testability",
+        "name": "Testability",
+        "definition": "Degree of effectiveness and efficiency with which test criteria can be established for a system, product or component and tests can be performed to determine whether those criteria have been met.",
+        "definitionReferences": ["ISO/IEC 25010"]
+      },
+      {
+        "id": "Verifiability",
+        "name": "Verifiability",
+        "definition": "Degree to which a system supports assessment by external tools to prove fulfillment of properties.",
+        "definitionReferences": ["https://doi.org/10.5281/zenodo.8237328"]
+      },
+      {
+        "id": "Other",
+        "name": "Other",
+        "definition": "Includes all quality attributes, that are not included within a characteristic by ISO25059",
+        "definitionReferences": []
+      }
+    ]
+  }
+}

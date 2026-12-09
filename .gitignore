@@ -1,0 +1,16 @@
+# === Secrets (NIEMALS committen) ===
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+**/secrets/
+
+# === Datenbank / lokaler Zustand (kann Konfiguration/Key-Referenzen enthalten) ===
+*.db
+*.sqlite
+*.sqlite3
+
+# local files
+.claude

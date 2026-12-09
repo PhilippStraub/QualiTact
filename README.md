@@ -16,18 +16,18 @@ The QualiTact model in this branch is based on linked quality attributes and tac
 ## Overview
 ```
 .
-├── index.html                                #Model webpage
-├── style.css                                 #Webpage style
-├── references.xlsx                           #References for meanings of tactics
-├── quality attribute assessment sheet.xlsx   #Assessment sheet used for studies' quality attribute retrieval
 ├── README.md                                 #You are here!
-├── js/                                       #Javascript modules webpage
-├── semantic model development/               #Tools for semantic model creation
+├── quality attribute assessment sheet.xlsx   #Assessment sheet used for studies' quality attribute retrieval
+├── frontend/                                 #Webpage and Subpages of the QualiTact model, including styles and css
+├── containers/                               #Containers to run the fullstack webapp of the QualiTact model
+├── tools for semantic model creation/               #Tools for semantic model creation, now integrated as containers
 │   ├── foundational_semantic_model_generator/
 │   ├── semantic_model_generator/
 │   ├── score_analysis_project_QAxTactics/
 │   └── score_analysis_project_TacticsxTactics/
-└── data/                                     #Experimental data of our study
+└── data/                                     
+    ├── research-results (JSS article)/       #Data of the results of our JSS study
+    └── qualitact-model-input/                #Data required to reach a defined qualitact state
 ```
 For each tool to create the semantic model, a *dedicated readme* is provided within the project. 
 

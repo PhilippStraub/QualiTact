@@ -1,0 +1,480 @@
+name: qualitact
+
+services:
+  jena-fuseki:
+    image: stain/jena-fuseki:5.1.0
+    container_name: jena-fuseki
+    # Image läuft standardmäßig als uid 100 (fuseki); das frisch angelegte
+    # Named Volume unter /fuseki/databases gehört aber root -> "Not writable".
+    user: "0:0"
+    environment:
+      ADMIN_PASSWORD: admin
+      FUSEKI_BASE: /fuseki
+      FUSEKI_HOME: /jena-fuseki
+      JVM_ARGS: "-Xmx4g -Xms1g"
+    volumes:
+      - fuseki_data:/fuseki/databases
+      - ./fuseki-config:/fuseki/configuration
+    ports:  # Auskommentiert für Produktion - optional für Admin-Zugriff aktivieren
+      - "3030:3030"
+    restart: "unless-stopped"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3030/$/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - backend-network
+
+  rabbitmq:
+    image: rabbitmq:4.2.3-management
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+    # ports:  # Auskommentiert für Produktion - 15672 für Management UI optional aktivieren
+    #   - "5672:5672"   
+    #   - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_port_connectivity"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    restart: "unless-stopped"
+    networks:
+      - backend-network
+  
+  mongodb:
+    image: mongo:8.0
+    container_name: mongodb
+    command: mongod --quiet
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    # ports:  # Auskommentiert für Produktion - optional für Admin-Zugriff aktivieren
+    #   - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 60s  # Reduziert von 10s auf 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: "unless-stopped"
+    networks:
+      - backend-network
+  
+
+  semantic-model-aggregator:
+    build:
+      context: ./semantic_model_aggregator
+      dockerfile: Dockerfile
+    container_name: semantic-model-aggregator
+    environment:
+      RABBITMQ_URL: "amqp://admin:admin@rabbitmq:5672/"
+      FUSEKI_ENDPOINT: "http://jena-fuseki:3030/qualiTact/data"
+      FUSEKI_USER: "admin"
+      FUSEKI_PASSWORD: "admin"
+      QUEUE_NAMES: "qaXtac_model_queue,tacXtac_model_queue,foundation_model_queue"
+      GRAPH_URI: "http://example.org/qualitact"
+      LOG_LEVEL: "INFO"
+    # ports:  # Nur intern über backend-network erreichbar
+    #   - "8000:8000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      jena-fuseki:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./semantic_model_aggregator/src:/app/src
+    networks:
+      - backend-network
+
+  semantic-model-generator:
+    build:
+      context: ./semantic_model_generator
+      dockerfile: Dockerfile
+    container_name: semantic-model-generator
+    environment:
+      RABBITMQ_URL: "amqp://admin:admin@rabbitmq:5672/"
+      QACTAC_SCORE_QUEUE: "qaXtac_score_queue"
+      TACXTAC_SCORE_QUEUE: "tacXtac_score_queue"
+      QACTAC_MODEL_QUEUE: "qaXtac_model_queue"
+      TACXTAC_MODEL_QUEUE: "tacXtac_model_queue"
+      LOG_LEVEL: "INFO"
+    # ports:  # Nur intern über backend-network erreichbar
+    #   - "8001:8000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      semantic-model-aggregator: # Output queues werden dort erstellt
+        condition: service_started
+    restart: unless-stopped
+    # Für Entwicklung: Code-Änderungen live synchronisieren
+    volumes:
+      - ./semantic_model_generator/src:/app/src
+    networks:
+      - backend-network
+
+  score-csv-receptor:
+    build:
+      context: ./score_csv_receptor
+      dockerfile: Dockerfile
+    container_name: score-csv-receptor
+    environment:
+      RABBITMQ_URL: "amqp://admin:admin@rabbitmq:5672/"
+      MONGODB_URL: "mongodb://admin:admin@mongodb:27017/"
+      MONGODB_DATABASE: "qualitact"
+      QAXTAC_SCORE_CSV_QUEUE: "qaXtac_score_csv_queue"
+      TACXTAC_SCORE_CSV_QUEUE: "tacXtac_score_csv_queue"
+      QAXTAC_SCORE_CSV_DLQ: "qaXtac_score_csv_dlq"
+      TACXTAC_SCORE_CSV_DLQ: "tacXtac_score_csv_dlq"
+      LOG_LEVEL: "INFO"
+    # ports:  # Nur intern über backend-network erreichbar
+    #   - "8005:8000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./score_csv_receptor/src:/app/src
+    networks:
+      - backend-network
+
+  score-csv-provider:
+    build:
+      context: ./score_csv_provider
+      dockerfile: Dockerfile
+    container_name: score-csv-provider
+    environment:
+      MONGODB_URL: "mongodb://admin:admin@mongodb:27017/"
+      MONGODB_DATABASE: "qualitact"
+      LOG_LEVEL: "INFO"
+    # ports:  # Nur über Nginx /api/admin/model/csv erreichbar
+    #   - "8008:8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./score_csv_provider/src:/app/src
+    networks:
+      - backend-network
+
+  semantic-model-provider:
+    build:
+      context: ./semantic_model_provider
+      dockerfile: Dockerfile
+    container_name: semantic-model-provider
+    environment:
+      FUSEKI_URL: "http://jena-fuseki:3030"
+      FUSEKI_DATASET: "qualiTact"
+      FUSEKI_USER: "admin"
+      FUSEKI_PASSWORD: "admin"
+      GRAPH_URI: "http://example.org/qualitact"
+      COMPLEMENTARY_DATA_PROVIDER_URL: "http://complementary-data-provider:8000"
+      NGINX_URL: "http://nginx:80"
+      DEFAULT_MIN_QA_SCORE: "0.06"
+      DEFAULT_MIN_TACTIC_SCORE: "0.2"
+      CACHE_DURATION_SECONDS: "86400"
+      LOG_LEVEL: "INFO"
+    ports:  # Nur über Nginx /api/model erreichbar
+      - "8009:8000"
+    depends_on:
+      jena-fuseki:
+        condition: service_healthy
+      complementary-data-provider:
+        condition: service_started
+    restart: unless-stopped
+    volumes:
+      - ./semantic_model_provider/src:/app/src
+    networks:
+      - backend-network
+
+  complementary-data-receptor:
+    build:
+      context: ./complementary_data_receptor
+      dockerfile: Dockerfile
+    container_name: complementary-data-receptor
+    environment:
+      MONGODB_URL: "mongodb://admin:admin@mongodb:27017/"
+      MONGODB_DATABASE: "qualitact"
+      RABBITMQ_URL: "amqp://admin:admin@rabbitmq:5672/"
+      UPDATE_INFO_QUEUE: "update_info_queue"
+      UPDATE_INFO_DLQ: "update_info_dlq"
+      SEMANTIC_MODEL_PROVIDER_URL: "http://semantic-model-provider:8000"
+      NGINX_URL: "http://nginx:80"
+      LOG_LEVEL: "INFO"
+    ports:  # Nur über Nginx /api/admin/model/* erreichbar
+      - "8010:8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      semantic-model-provider:
+        condition: service_started
+      semantic-model-aggregator:
+        condition: service_started
+    restart: unless-stopped
+    volumes:
+      - ./complementary_data_receptor/src:/app/src
+    networks:
+      - backend-network
+
+  complementary-data-provider:
+    build:
+      context: ./complementary_data_provider
+      dockerfile: Dockerfile
+    container_name: complementary-data-provider
+    environment:
+      MONGODB_URL: "mongodb://admin:admin@mongodb:27017/"
+      MONGODB_DATABASE: "qualitact"
+      LOG_LEVEL: "INFO"
+    ports:  # Nur über Nginx /api/model/* erreichbar
+      - "8011:8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./complementary_data_provider/src:/app/src
+    networks:
+      - backend-network
+
+  foundational-semantic-model-generator:
+    build:
+      context: ./foundational_semantic_model_generator
+      dockerfile: Dockerfile
+    container_name: foundational-semantic-model-generator
+    environment:
+      RABBITMQ_URL: "amqp://admin:admin@rabbitmq:5672/"
+      FOUNDATION_DATA_QUEUE: "foundation_data_queue"
+      FOUNDATION_MODEL_QUEUE: "foundation_model_queue"
+      FOUNDATION_DATA_DLQ: "foundation_data_dlq"
+      LOG_LEVEL: "INFO"
+    # ports:  # Nur intern über backend-network erreichbar
+    #   - "8002:8000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      semantic-model-aggregator: # Sonst DLQ konflikt
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    volumes:
+      - ./foundational_semantic_model_generator/src:/app/src
+    networks:
+      - backend-network
+
+  score-analysis-project:
+    build:
+      context: ./score_analysis_project_QAxTactics
+      dockerfile: Dockerfile
+    container_name: score-analysis-project
+    environment:
+      RABBITMQ_URL: "amqp://admin:admin@rabbitmq:5672/"
+      QAXTAC_DATA_QUEUE: "qaXtac_data_queue"
+      QAXTAC_SCORE_QUEUE: "qaXtac_score_queue"
+      QAXTAC_SCORE_CSV_QUEUE: "qaXtac_score_csv_queue"
+      QAXTAC_DATA_DLQ: "qaXtac_data_dlq"
+      MIN_SUPPORT_TACTIC: "1"
+      MIN_SUPPORT_QA: "1"
+      USE_PSEUDOCOUNT: "False"
+      PSEUDOCOUNT: "0.5"
+      TANH_ALPHA: "0.5"
+      CONFIDENCE_K: "15"
+      DEFAULT_WEIGHT_LOGRR: "0.5"
+      DEFAULT_WEIGHT_PHI: "0.5"
+      LOG_LEVEL: "INFO"
+    # ports:  # Nur intern über backend-network erreichbar
+    #   - "8003:8000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      score-csv-receptor: # CSV-Receptor erstellt qaXtac_score_csv_queue
+        condition: service_started
+      semantic-model-generator: # Erstellt qaXtac_score_queue (unser Output)
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    volumes:
+      - ./score_analysis_project_QAxTactics/src:/app/src
+    networks:
+      - backend-network
+
+  score-analysis-project-tacxtac:
+    build:
+      context: ./score_analysis_project_TacticsxTactics
+      dockerfile: Dockerfile
+    container_name: score-analysis-project-tacxtac
+    environment:
+      RABBITMQ_URL: "amqp://admin:admin@rabbitmq:5672/"
+      TACXTAC_DATA_QUEUE: "tacXtac_data_queue"
+      TACXTAC_SCORE_QUEUE: "tacXtac_score_queue"
+      TACXTAC_SCORE_CSV_QUEUE: "tacXtac_score_csv_queue"
+      TACXTAC_DATA_DLQ: "tacXtac_data_dlq"
+      MIN_SUPPORT_TACTIC: "1"
+      USE_PSEUDOCOUNT: "False"
+      PSEUDOCOUNT: "0.5"
+      TANH_ALPHA: "0.5"
+      CONFIDENCE_K: "15"
+      DEFAULT_WEIGHT_LOGRR: "0.5"
+      DEFAULT_WEIGHT_PHI: "0.5"
+      LOG_LEVEL: "INFO"
+    # ports:  # Nur intern über backend-network erreichbar
+    #   - "8004:8000"
+    depends_on:
+      score-csv-receptor: # CSV-Receptor erstellt tacXtac_score_csv_queue
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+      semantic-model-generator: # Erstellt tacXtac_score_queue (unser Output)
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    volumes:
+      - ./score_analysis_project_TacticsxTactics/src:/app/src
+    networks:
+      - backend-network
+
+  semantic-model-data-receptor:
+    build:
+      context: ./semantic_model_data_receptor
+      dockerfile: Dockerfile
+    container_name: semantic-model-data-receptor
+    environment:
+      RABBITMQ_URL: "amqp://admin:admin@rabbitmq:5672/"
+      FOUNDATION_DATA_QUEUE: "foundation_data_queue"
+      TACXTAC_DATA_QUEUE: "tacXtac_data_queue"
+      QAXTAC_DATA_QUEUE: "qaXtac_data_queue"
+      LOG_LEVEL: "INFO"
+    # ports:  # Nur über Nginx /api/admin/model/update erreichbar
+    #   - "8006:8000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      foundational-semantic-model-generator: # Erstellt foundation_data_queue + DLQ
+        condition: service_healthy
+      score-analysis-project: # Erstellt qaXtac_data_queue + DLQ
+        condition: service_healthy
+      score-analysis-project-tacxtac: # Erstellt tacXtac_data_queue + DLQ
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./semantic_model_data_receptor/src:/app/src
+    networks:
+      - backend-network
+
+  semantic-model-status-manager:
+    build:
+      context: ./semantic_model_status_manager
+      dockerfile: Dockerfile
+    container_name: semantic-model-status-manager
+    environment:
+      RABBITMQ_URL: "amqp://admin:admin@rabbitmq:5672/"
+      STATUS_TOPIC_EXCHANGE: "semantic_model.status"
+      STATUS_TOPIC_ROUTING_KEY: "updates"
+      STATUS_QUEUE_NAME: "status_manager_queue"
+      MAX_CACHED_UPDATES: "10"
+      LOG_LEVEL: "INFO"
+    # ports:  # Nur über Nginx /api/admin/model/update/status erreichbar
+    #   - "8007:8000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./semantic_model_status_manager/src:/app/src
+    networks:
+      - backend-network
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: nginx
+    ports:
+      - "80:80"
+    depends_on:
+      semantic-model-provider:
+        condition: service_started
+      complementary-data-provider:
+        condition: service_started
+      complementary-data-receptor:
+        condition: service_started
+      semantic-model-data-receptor:
+        condition: service_started
+      score-csv-provider:
+        condition: service_started
+      semantic-model-status-manager:
+        condition: service_started
+    restart: unless-stopped
+    volumes:
+      - ../frontend:/usr/share/nginx/html:ro
+      - nginx_cache:/var/cache/nginx
+    networks:
+      - frontend-network
+      - backend-network
+      - qualitact-shared
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+  
+  qualitact-mcp:
+    build:
+      context: ./qualitact_mcp
+      dockerfile: Dockerfile
+    container_name: qualitact-mcp
+    environment:
+      QUALITACT_API_BASE_URL: "http://nginx:80"
+      LOG_LEVEL: "INFO"
+    # No host port exposed — reachable via qualitact-shared network only
+    depends_on:
+      nginx:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - backend-network
+      - qualitact-shared
+
+volumes:
+  mongodb_data:
+  fuseki_data:
+  rabbitmq_data:
+  nginx_cache:
+
+networks:
+  frontend-network:
+    driver: bridge
+  backend-network:
+    driver: bridge
+    internal: false
+  qualitact-shared:
+    external: true
