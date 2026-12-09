@@ -52,13 +52,13 @@
             <div class="collapse hide mt-2" id="filtersCollapse">
               <div class="ps-2" id="sub-filtersCollapse">
                 <div class="addfilters block" id="sub-sub-filtersCollapse">
-                  <label class="otherFilters" for="certaintySlider">Confidence Value (Percentage)</label>
+                  <label class="otherFilters" for="certaintySlider">Confidence Value (Percentage)</label><br>
                   <input type="range" class="slider" id="certaintySlider" min="0" max="1" step="0.01" value="0.0" disabled>
                   <input type="number" class="form-control" id="certaintyInput" min="0" max="1" step="0.01" value="0.0" disabled><br>
 
-                  <label class="otherFilters" for="correlationTacticSlider" id="correlationTacticsHead">Score Value between Tactics</label>
-                  <input type="range" class="slider" id="correlationTacticSlider" min="0" max="1" step="0.01" value="0.1">
-                  <input type="number" class="form-control" id="correlationTacticsInput" min="0" max="1" step="0.01" value="0.1">
+                  <label class="otherFilters" for="correlationTacticSlider" id="correlationTacticsHead">Score Value between Tactics</label><br>
+                  <input type="range" class="slider" id="correlationTacticSlider" min="0" max="1" step="0.01" value="1.0">
+                  <input type="number" class="form-control" id="correlationTacticsInput" min="0" max="1" step="0.01" value="1.0">
                 </div>
               </div>
             </div>
@@ -91,8 +91,50 @@
         </div>
 
       </div>
-      <div class="col-12 col-md-8">
-        <h2 class="display-6">QualiTact-AI Model</h2>
+      <div class="col-12 col-md-8" id="contentColumn">
+        <div class="page-header-row">
+          <button class="filterbar-toggle-btn" id="filterbarToggle" type="button" aria-label="Toggle filter sidebar" aria-expanded="true" aria-controls="filterbar">
+            <i class="bi bi-list"></i>
+            <span class="filterbar-toggle-label">Filters</span>
+          </button>
+          <!-- <h2 class="display-6">QualiTact-AI Model</h2> -->
+
+          <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #ffffff;">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#"><h2 class="display-6">QualiTact-AI Model</h2></a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarContent" aria-controls="mainNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="mainNavbarContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="#">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-requires-backend>
+                      Taxonomies
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                      <li><a class="dropdown-item" href="/taxonomy/tactic">Tactic</a></li>
+                    <li><a class="dropdown-item" href="/taxonomy/quality-attributes">Quality Attributes</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownAdminLink" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-requires-backend>
+                      Admin
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownAdminLink">
+                      <li><a class="dropdown-item" href="/admin/update">Model Update</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/api/docs" data-requires-backend>API docs</a>
+                </li>
+              </ul>
+              </div>
+            </div>
+        </nav>
+        </div>
         <div class="row" id="upper-model">
           <div class="col">
             <div id="stats">
@@ -101,20 +143,22 @@
             </div>
           </div>
           <div class="col-12 col-md-auto" id="export-area">
-            <div class="dropdown">
-              <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                Export JSON
-              </button>
-              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                <li><a class="dropdown-item" href="#" id="exportJson">Tactics sorted by Quality Attributes</a></li>
-                <li><a class="dropdown-item" href="#" id="exportJSONTacticsOnly">Only tactics</a></li>
-              </ul>
-            </div>
-            <div class="form-check" style="margin-top: 5px; font-size: 0.85rem;">
-              <input class="form-check-input" type="checkbox" id="includeTacticRelations" unchecked>
-              <label class="form-check-label" for="includeTacticRelations">
-                Include tactic relations
-              </label>
+            <div class="btn-group" id="exportGroup">
+              <div class="form-check" id="includeTacticRelationsWrapper">
+                <input class="form-check-input" type="checkbox" id="includeTacticRelations" unchecked>
+                <label class="form-check-label" for="includeTacticRelations">
+                  Include tactic relations
+                </label>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                  Export JSON
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
+                  <li><a class="dropdown-item" href="#" id="exportJson">Tactics sorted by Quality Attributes</a></li>
+                  <li><a class="dropdown-item" href="#" id="exportJSONTacticsOnly">Tactics sorted by categories</a></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

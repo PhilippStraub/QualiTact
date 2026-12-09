@@ -3,9 +3,58 @@
 import { allTriples, normalTriples, certaintyMap } from './dataProcessing.js';
 import { shorten } from './utilities.js';
 import { tacticDefinitions, tacticDefinitionsReferences } from '../data/tacticData.js';
+import { fetchTacticsTaxonomy } from './apiClient.js';
 
+// Some API reference entries come back as a single array element that is
+// itself a stringified list, e.g. "'url1', 'url2'" — split those back into
+// individual reference strings (mirrors taxonomyRefs.js splitStringifiedList).
+function splitStringifiedList(raw) {
+  const quoted = raw.match(/'([^']+)'/g);
+  if (quoted && quoted.length > 1) {
+    return quoted.map(m => m.slice(1, -1));
+  }
+  return [raw];
+}
 
-export function exportFilteredJSON() {
+function formatDefinitionReferences(refs) {
+  if (!refs || refs.length === 0) return null;
+  const flat = [];
+  refs.forEach(raw => {
+    if (typeof raw !== 'string') return;
+    flat.push(...splitStringifiedList(raw));
+  });
+  if (flat.length === 0) return null;
+  return flat.join(', ');
+}
+
+/**
+ * Builds a tacticShortName -> { Definition, DefinitionReferences } lookup from the
+ * live API taxonomy endpoint. Falls back to null (caller then uses the local
+ * tacticData.js data) if the API is unreachable, same "try live, catch -> local
+ * fallback" pattern already used for the model itself in dataProcessing.js.
+ */
+async function fetchTacticDefinitionsMap() {
+  try {
+    const taxonomy = await fetchTacticsTaxonomy();
+    const categories = taxonomy?.response?.categories || [];
+    const map = new Map();
+    categories.forEach(cat => {
+      (cat.tactics || []).forEach(t => {
+        if (!t.definition) return;
+        const entry = { Definition: t.definition };
+        const referencesText = formatDefinitionReferences(t.definitionReferences);
+        if (referencesText) entry.DefinitionReferences = referencesText;
+        map.set(t.id, entry);
+      });
+    });
+    return map;
+  } catch (error) {
+    console.warn('Failed to fetch tactic definitions from API, falling back to local data:', error);
+    return null;
+  }
+}
+
+export async function exportFilteredJSON() {
   const selectedAttributes = $('#tree-QA').jstree('get_checked');
   const selectedTactics = $('#tree-Tactics').jstree('get_checked');
   const minCorrelation = parseFloat(document.getElementById('correlationSlider').value);
@@ -15,9 +64,11 @@ export function exportFilteredJSON() {
   const showNegative = document.getElementById('showNegative').checked;
   const includeTacticRelations = document.getElementById('includeTacticRelations').checked;
 
+  const definitionsMap = await fetchTacticDefinitionsMap();
+
   // Collect all filtered tactics
   const tacticSet = new Set();
-  
+
   allTriples.forEach(({ subject, predicate, object }) => {
     if (subject.termType === 'Quad') {
       const tactic = subject.subject.value;
@@ -59,7 +110,7 @@ export function exportFilteredJSON() {
     );
     const typeShort = typeTriple ? shorten(typeTriple.object.value) : null;
     const tacticShortName = shorten(tacticIri);
-    
+
     const tacticObj = {
       Tactic: tacticShortName,
       Type: typeShort
@@ -69,11 +120,17 @@ export function exportFilteredJSON() {
       tacticObj.Score = +scoreValue.toFixed(4);
     }
 
-    // Definition hinzufügen, falls vorhanden
-    if (tacticDefinitions[tacticShortName]) {
+    // Definition: bevorzugt aus der API (falls erreichbar), sonst lokaler Fallback
+    const apiEntry = definitionsMap ? definitionsMap.get(tacticShortName) : undefined;
+    if (apiEntry) {
+      tacticObj.Definition = apiEntry.Definition;
+      if (apiEntry.DefinitionReferences) {
+        tacticObj.DefinitionReferences = apiEntry.DefinitionReferences;
+      }
+    } else if (tacticDefinitions[tacticShortName]) {
       tacticObj.Definition = tacticDefinitions[tacticShortName];
       if(tacticDefinitionsReferences[tacticShortName]) {
-        tacticObj.DefinitionReferences = 'Paper Reference-IDs: ' + tacticDefinitionsReferences[tacticShortName]+ ' (for DOI, check https://github.com/PhilippStraub/QualiTact/references.xlsx)';
+        tacticObj.DefinitionReferences = tacticDefinitionsReferences[tacticShortName];
       }
     }
 
@@ -304,7 +361,7 @@ export function exportFilteredJSONwithCertainty() {
  * Exports filtered JSON with tactics only (no quality attributes in main structure)
  * Includes optional tactic-to-tactic relationships (impacts/impactedBy)
  */
-export function exportFilteredJSONTacticsOnly() {
+export async function exportFilteredJSONTacticsOnly() {
   const selectedAttributes = $('#tree-QA').jstree('get_checked') || [];
   const selectedTactics = $('#tree-Tactics').jstree('get_checked') || [];
   const minCorrelation = parseFloat(document.getElementById('correlationSlider').value);
@@ -314,6 +371,8 @@ export function exportFilteredJSONTacticsOnly() {
   const showNegative = document.getElementById('showNegative').checked;
   const includeTacticRelations = document.getElementById('includeTacticRelations').checked;
   const tacticSet = new Set();
+
+  const definitionsMap = await fetchTacticDefinitionsMap();
 
   allTriples.forEach(({ subject, predicate, object }) => {
     if (subject.termType === 'Quad') {
@@ -357,21 +416,39 @@ export function exportFilteredJSONTacticsOnly() {
     );
     const typeShort = typeTriple ? shorten(typeTriple.object.value) : null;
     const tacticShortName = shorten(tacticIri);
-    
+
     const tacticObj = {
       Tactic: tacticShortName,
       Type: typeShort
     };
 
-    // Add definition if available
-    if (tacticDefinitions[tacticShortName]) {
+    // Definition: bevorzugt aus der API (falls erreichbar), sonst lokaler Fallback
+    const apiEntry = definitionsMap ? definitionsMap.get(tacticShortName) : undefined;
+    if (apiEntry) {
+      tacticObj.Definition = apiEntry.Definition;
+      if (apiEntry.DefinitionReferences) {
+        tacticObj.DefinitionReferences = apiEntry.DefinitionReferences;
+      }
+    } else if (tacticDefinitions[tacticShortName]) {
       tacticObj.Definition = tacticDefinitions[tacticShortName];
       if(tacticDefinitionsReferences[tacticShortName]) {
-        tacticObj.DefinitionReferences = 'Paper Reference-IDs: ' + tacticDefinitionsReferences[tacticShortName]+ ' (for DOI, check https://github.com/PhilippStraub/QualiTact/references.xlsx)';
+        tacticObj.DefinitionReferences = tacticDefinitionsReferences[tacticShortName];
       }
     }
 
     return tacticObj;
+  }
+
+  // Jede Taktik muss einer Kategorie zugeordnet sein (hasCategory-Triple); fehlt sie, ist das ein Datenfehler.
+  function getTacticCategory(tacticIri) {
+    const categoryTriple = normalTriples.find(t =>
+      t.subject.value === tacticIri &&
+      t.predicate.value === 'http://example.org/hasCategory'
+    );
+    if (!categoryTriple) {
+      throw new Error(`Tactic "${shorten(tacticIri)}" has no category (missing hasCategory triple).`);
+    }
+    return shorten(categoryTriple.object.value);
   }
 
   function findAffects(tacticIri) {
@@ -426,32 +503,46 @@ export function exportFilteredJSONTacticsOnly() {
     return affectedBy;
   }
 
-  const result = {
-    Tactics: Array.from(tacticSet).map(tacticIri => {
-      const tacticObj = createTacticObject(tacticIri);
-      
-      if (includeTacticRelations) {
-        const affectTactics = findAffects(tacticIri);
-        if (affectTactics.length > 0) {
-          tacticObj.Affects = affectTactics.map(t => {
-            const obj = createTacticObject(t.tacticIri);
-            obj.Score = +t.score.toFixed(4);
-            return obj;
-          });
-        }
+  // Taktiken nach Kategorie gruppieren
+  const categoryMap = new Map(); // categoryName -> tacticObj[]
 
-        const affectedByTactics = findAffectedBy(tacticIri);
-        if (affectedByTactics.length > 0) {
-          tacticObj.AffectedBy = affectedByTactics.map(t => {
-            const obj = createTacticObject(t.tacticIri);
-            obj.Score = +t.score.toFixed(4);
-            return obj;
-          });
-        }
+  Array.from(tacticSet).forEach(tacticIri => {
+    const tacticObj = createTacticObject(tacticIri);
+
+    if (includeTacticRelations) {
+      const affectTactics = findAffects(tacticIri);
+      if (affectTactics.length > 0) {
+        tacticObj.Affects = affectTactics.map(t => {
+          const obj = createTacticObject(t.tacticIri);
+          obj.Score = +t.score.toFixed(4);
+          return obj;
+        });
       }
 
-      return tacticObj;
-    })
+      const affectedByTactics = findAffectedBy(tacticIri);
+      if (affectedByTactics.length > 0) {
+        tacticObj.AffectedBy = affectedByTactics.map(t => {
+          const obj = createTacticObject(t.tacticIri);
+          obj.Score = +t.score.toFixed(4);
+          return obj;
+        });
+      }
+    }
+
+    const categoryName = getTacticCategory(tacticIri);
+    if (!categoryMap.has(categoryName)) {
+      categoryMap.set(categoryName, []);
+    }
+    categoryMap.get(categoryName).push(tacticObj);
+  });
+
+  const result = {
+    Categories: Array.from(categoryMap.entries())
+      .map(([categoryName, tactics]) => ({
+        Category: categoryName,
+        Tactics: tactics.slice().sort((a, b) => a.Tactic.localeCompare(b.Tactic))
+      }))
+      .sort((a, b) => a.Category.localeCompare(b.Category))
   };
 
   const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });

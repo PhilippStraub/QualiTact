@@ -17,10 +17,8 @@ The QualiTact model in this branch is based on linked quality attributes and tac
 ```
 .
 ├── README.md                                 #You are here!
-├── index.html                                #Model webpage
-├── style.css                                 #Webpage style
 ├── quality attribute assessment sheet.xlsx   #Assessment sheet used for studies' quality attribute retrieval
-├── js/                                       #Javascript modules webpage
+├── frontend/                                 #Webpage and Subpages of the QualiTact model, including styles and css
 ├── containers/                               #Containers to run the fullstack webapp of the QualiTact model
 ├── tools for semantic model creation/               #Tools for semantic model creation, now integrated as containers
 │   ├── foundational_semantic_model_generator/

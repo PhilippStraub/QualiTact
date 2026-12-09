@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QualiTact Admin - Model Update</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23ffc107'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='bold' text-anchor='middle' fill='%23fff'%3EQ%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+</head>
+<body>
+
+  <div class="container-fluid" id="adminUpdatePage">
+
+    <div class="page-header-row">
+      <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #ffffff;">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#"><h2 class="display-6">QualiTact-AI Admin</h2></a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarContent" aria-controls="mainNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="mainNavbarContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link" aria-current="page" href="/">QualiTact Model (Home)</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-requires-backend>
+                      Taxonomies
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                      <li><a class="dropdown-item" href="/taxonomy/tactic">Tactic</a></li>
+                    <li><a class="dropdown-item" href="/taxonomy/quality-attributes">Quality Attributes</a></li>
+                    </ul>
+                </li>
+              <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdownAdminLink" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-requires-backend>
+                    Admin
+                  </a>
+                  <ul class="dropdown-menu" aria-labelledby="navbarDropdownAdminLink">
+                    <li><a class="dropdown-item active" href="/admin/update">Model Update</a></li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/api/docs" data-requires-backend>API docs</a>
+                </li>
+              </ul>
+              </div>
+            </div>
+        </nav>
+    </div>
+
+    <div class="row">
+      <div class="col-12 col-lg-6">
+        <div class="filters" id="modelUpdateCard">
+          <label>Model Update</label><br>
+          <p class="expected-filename card-subtitle">Upload the 4 required Excel files to dispatch a new semantic model update. Each file must match the exact filename the API expects.</p>
+
+          <form id="modelUpdateForm" novalidate>
+            <div class="admin-file-field">
+              <label for="updateIdInput">Update ID</label>
+              <input type="text" class="form-control" id="updateIdInput" placeholder="e.g. 2026-08-20-01" autocomplete="off" required>
+            </div>
+
+            <div class="admin-file-field">
+              <label for="qaClassificationFile">QA Classification Overview <span class="expected-filename">(quality-attribute-classification-overview.xlsx)</span></label>
+              <div class="d-flex align-items-center gap-2">
+                <input type="file" class="form-control form-control-sm" id="qaClassificationFile" accept=".xlsx" required>
+                <button type="button" class="btn btn-outline-secondary btn-sm file-clear-btn" data-target="qaClassificationFile" title="Remove file" aria-label="Remove file"><i class="bi bi-trash"></i></button>
+              </div>
+              <span class="file-check" id="qaClassificationFileStatus"></span>
+            </div>
+
+            <div class="admin-file-field">
+              <label for="tacticClassificationFile">Tactic Classification Overview <span class="expected-filename">(tactic-classification-overview.xlsx)</span></label>
+              <div class="d-flex align-items-center gap-2">
+                <input type="file" class="form-control form-control-sm" id="tacticClassificationFile" accept=".xlsx" required>
+                <button type="button" class="btn btn-outline-secondary btn-sm file-clear-btn" data-target="tacticClassificationFile" title="Remove file" aria-label="Remove file"><i class="bi bi-trash"></i></button>
+              </div>
+              <span class="file-check" id="tacticClassificationFileStatus"></span>
+            </div>
+
+            <div class="admin-file-field">
+              <label for="qaDataFile">Quality Attributes Data <span class="expected-filename">(data-quality-attributes.xlsx)</span></label>
+              <div class="d-flex align-items-center gap-2">
+                <input type="file" class="form-control form-control-sm" id="qaDataFile" accept=".xlsx" required>
+                <button type="button" class="btn btn-outline-secondary btn-sm file-clear-btn" data-target="qaDataFile" title="Remove file" aria-label="Remove file"><i class="bi bi-trash"></i></button>
+              </div>
+              <span class="file-check" id="qaDataFileStatus"></span>
+            </div>
+
+            <div class="admin-file-field">
+              <label for="tacticDataFile">Tactics Data <span class="expected-filename">(data-tactics.xlsx)</span></label>
+              <div class="d-flex align-items-center gap-2">
+                <input type="file" class="form-control form-control-sm" id="tacticDataFile" accept=".xlsx" required>
+                <button type="button" class="btn btn-outline-secondary btn-sm file-clear-btn" data-target="tacticDataFile" title="Remove file" aria-label="Remove file"><i class="bi bi-trash"></i></button>
+              </div>
+              <span class="file-check" id="tacticDataFileStatus"></span>
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <button type="submit" class="btn btn-warning btn-sm" id="submitUpdateBtn" disabled>Push Update</button>
+            </div>
+            <div class="admin-form-message" id="updateFormMessage"></div>
+          </form>
+
+          <div id="updateStatusPanel" hidden>
+            <hr>
+            <label>Update Status</label>
+            <div>
+              <span class="expected-filename">ID:</span> <span id="statusUpdateId"></span>
+              &nbsp;<span class="status-badge" id="statusBadge"></span>
+            </div>
+            <div class="expected-filename" id="statusTimestamps"></div>
+            <div class="expected-filename" id="statusCurrentService"></div>
+            <div class="admin-form-message error" id="statusErrorDetails"></div>
+            <ul class="event-timeline" id="statusEventTimeline"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="filters" id="csvExportCard">
+          <label>CSV Export</label><br>
+          <p class="expected-filename card-subtitle">Download the latest quality-attribute/tactic and tactic/tactic score CSV files currently stored for the model.</p>
+          <button class="btn btn-outline-secondary btn-sm" id="downloadCsvBtn">Download latest CSV files</button>
+          <div id="csvMeta"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="/js/adminUpdate.js"></script>
+</body>
+</html>

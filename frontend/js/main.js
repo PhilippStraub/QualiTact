@@ -2,6 +2,9 @@
 
 import { parseRDFData } from './modules/dataProcessing.js';
 import { initializeUI } from './modules/uiHandlers.js';
+import { applyBackendOnlyNavState } from './modules/backendAvailability.js';
+
+applyBackendOnlyNavState();
 
 // Wait for all external libraries to be loaded
 async function initialize() {

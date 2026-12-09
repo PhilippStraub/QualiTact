@@ -12,6 +12,20 @@ export function initializeUI() {
   buildQATree(qualityAttributes);
   buildTacticTree(tactics);
 
+  // Filter sidebar toggle (burger icon) — starts expanded
+  const filterbar = document.getElementById('filterbar');
+  const contentColumn = document.getElementById('contentColumn');
+  const filterbarToggle = document.getElementById('filterbarToggle');
+  filterbarToggle.addEventListener('click', () => {
+    const isExpanded = filterbarToggle.getAttribute('aria-expanded') === 'true';
+    const nextExpanded = !isExpanded;
+    filterbar.classList.toggle('d-none', !nextExpanded);
+    contentColumn.classList.toggle('col-md-8', nextExpanded);
+    contentColumn.classList.toggle('col-md-12', !nextExpanded);
+    filterbarToggle.setAttribute('aria-expanded', String(nextExpanded));
+    filterbarToggle.classList.toggle('active', nextExpanded);
+  });
+
   // Event Listener für QA Tree Select All/Clear
   document.getElementById('selectAll').addEventListener('click', () => {
     if (isQATreeInitialized()) {

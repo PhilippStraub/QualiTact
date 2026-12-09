@@ -1,0 +1,627 @@
+/* Styles specific to the /taxonomy subpage. Shared with index.html: style.css
+   (page-header-row / subpage-nav-link, loading overlay). */
+
+#taxonomyPage {
+  padding: 0 24px 60px;
+  background-color: #fff;
+}
+
+
+
+/* Give the header row the same centered max-width as .tax-toolbar below it, so
+   the back-link can sit flush with the toolbar/line's left edge instead of an
+   arbitrary offset. */
+#taxonomyPage .page-header-row {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#taxonomyPage .subpage-nav-link.back {
+  left: 0;
+}
+
+/* style.css locks body/html scrolling at >=1101px for the model page's fixed-height
+   network canvas; this page has no such canvas and must scroll normally. */
+@media (min-width: 1101px) {
+  html, body {
+    overflow: auto !important;
+  }
+}
+
+/* --- Toolbar --------------------------------------------------------- */
+
+.tax-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 1600px;
+  margin: 0 auto 30px;
+  padding-top: 18px;
+  border-top: 1px solid #dee2e6;
+}
+
+.tax-divider {
+  width: 1px;
+  height: 20px;
+  background: #dee2e6;
+  margin: 0 6px;
+  flex: 0 0 auto;
+}
+
+.tax-pill-btn {
+  white-space: nowrap;
+  font: 500 12.5px/1 -apple-system, sans-serif;
+  color: #212529;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.tax-pill-btn:hover {
+  border-color: #ffc107;
+  color: #997404;
+}
+
+/* Draws the eye to "Expand all" on page load, so it's the obvious first
+   click for a new visitor — settles after a few pulses instead of staying
+   distracting forever. */
+.tax-pill-btn-highlight {
+  background: #ffc107;
+  border-color: #ffc107;
+  color: #212529;
+  font-weight: 600;
+  animation: tax-highlight-pulse 1.4s ease-in-out 3;
+}
+
+.tax-pill-btn-highlight:hover {
+  background: #ffca2c;
+  border-color: #ffca2c;
+  color: #212529;
+}
+
+@keyframes tax-highlight-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 193, 7, 0); }
+}
+
+.tax-def-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+}
+
+.tax-def-toggle-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid #dee2e6;
+  background: #fff;
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.tax-def-toggle-box.checked {
+  border-color: #ffc107;
+  background: #ffc107;
+}
+
+.tax-def-toggle-box.checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.tax-search-wrap {
+  position: relative;
+}
+
+.tax-search-input {
+  font: 400 12.5px/1 -apple-system, sans-serif;
+  color: #212529;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 20px;
+  padding: 8px 14px;
+  width: 260px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.tax-search-input:focus {
+  border-color: #ffc107;
+}
+
+.tax-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 420px;
+  max-width: 90vw;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  z-index: 20;
+  overflow: hidden;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.tax-suggestion {
+  display: block;
+  width: 100%;
+  padding: 9px 14px;
+  border: none;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.tax-suggestion:hover {
+  background: #f5f6f7;
+}
+
+.tax-suggestion-name {
+  font: 500 12.5px/1.3 -apple-system, sans-serif;
+  color: #212529;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.tax-suggestion-meta {
+  margin-top: 2px;
+  white-space: nowrap;
+  font: 400 10.5px/1 -apple-system, sans-serif;
+  color: #6c757d;
+}
+
+.tax-sortby-label {
+  white-space: nowrap;
+  font: 500 12.5px/1 -apple-system, sans-serif;
+  color: #6c757d;
+}
+
+.tax-sort-group {
+  display: flex;
+  border: 1px solid #dee2e6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.tax-sort-chip {
+  white-space: nowrap;
+  font: 500 12.5px/1 -apple-system, sans-serif;
+  padding: 8px 14px;
+  color: #b8b8bb;
+}
+
+.tax-sort-chip.active {
+  background: #212529;
+  color: #fff;
+}
+
+.tax-sort-chip.disabled {
+  cursor: not-allowed;
+  border-left: 1px solid #dee2e6;
+}
+
+/* --- Taxonomy tree ----------------------------------------------------- */
+
+.tax-root {
+  max-width: 1600px;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding-bottom: 20px;
+}
+
+.tax-error {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  background: #fff3cd;
+  border: 1px solid #ffe69c;
+  border-radius: 10px;
+  color: #664d03;
+  font: 400 13px/1.5 -apple-system, sans-serif;
+}
+
+:root {
+  --tax-line: #dee2e6;
+  --tax-name-w: 260px;
+  --tax-conn1-w: 24px;
+  --tax-design-w: 340px;
+  --tax-conn2-w: 40px;
+  --tax-impl-w: 340px;
+}
+
+.tax-tree-wrap {
+  display: flex;
+  align-items: flex-start;
+  min-width: max-content;
+}
+
+.tax-tree-label {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 0;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+
+.tax-tree-label span {
+  flex: 0 0 auto;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  color: #212529;
+  white-space: nowrap;
+}
+
+.tax-tree-label::after {
+  content: '';
+  width: 22px;
+  height: 0;
+  border-top: 1.5px solid var(--tax-line);
+  margin-top: 20px;
+  flex: 0 0 auto;
+}
+
+.tax-tree {
+  position: relative;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+}
+
+/* vertical spine connecting all category branches */
+.tax-tree::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 0;
+  border-left: 1.5px solid var(--tax-line);
+}
+
+.tax-cat {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+/* horizontal tick connecting the spine to this category's row */
+.tax-cat::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 20px;
+  width: 22px;
+  height: 0;
+  border-top: 1.5px solid var(--tax-line);
+}
+
+/* One fixed-width grid, shared by the header row (category name / type-pills)
+   and the body rows (tactic lists), so both are always column-aligned and the
+   same across every category regardless of which tactic types it has. */
+.tax-cat-grid {
+  display: grid;
+  grid-template-columns: var(--tax-name-w) var(--tax-conn1-w) var(--tax-design-w) var(--tax-conn2-w) var(--tax-impl-w);
+  row-gap: 16px;
+  align-items: start;
+}
+
+.qa-taxonomy-page .tax-cat-grid {
+  row-gap: 0;
+}
+
+.tax-col-name {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Column placement only (shared by the row-1 type-pill and the row-2 tactic
+   list below it) — grid-row is assigned separately per usage so they never
+   collide onto the same row. */
+.tax-col-design {
+  grid-column: 3;
+}
+
+.tax-col-impl {
+  grid-column: 5;
+}
+
+/* Used by pages with no type split (e.g. quality attributes: characteristics
+   just have one flat list of sub-characteristics) — spans the whole content
+   area to the right of the category name/connector instead of the narrower
+   design-only column, so the single list gets full room to breathe. */
+.tax-col-wide {
+  grid-column: 3 / 6;
+}
+
+.tax-subhead-row {
+  grid-row: 1;
+}
+
+.tax-body-row {
+  grid-row: 2;
+}
+
+.tax-cat-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 0;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.tax-cat-toggle .chevron {
+  font-size: 11px;
+  color: #9a9a9d;
+  width: 10px;
+  flex: 0 0 auto;
+}
+
+.tax-cat-toggle.expanded .chevron {
+  color: #997404;
+}
+
+.tax-cat-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #212529;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.tax-cat-toggle.expanded .tax-cat-name {
+  color: #997404;
+}
+
+.tax-cat-count {
+  font: 400 12.5px/1 -apple-system, sans-serif;
+  color: #6c757d;
+  flex: 0 0 auto;
+}
+
+/* One continuous connector line spanning from the category name all the way
+   to the implementation pill (tax-connector-full) whenever an implementation
+   tactic exists — it runs straight through the design column, appearing
+   continuous with only a small padded gap around the "Design Tactics" text
+   itself (see .tax-cat-subhead padding below), not a large empty stretch.
+   When there's a design tactic but no implementation tactic, the connector
+   stops right at the design pill (tax-connector-lead) instead of trailing
+   off into empty space with nothing to connect to. */
+.tax-connector {
+  grid-row: 1;
+  align-self: start;
+  margin-top: 20px;
+  height: 0;
+  border-top: 1.5px solid var(--tax-line);
+}
+
+.tax-connector-full {
+  grid-column: 2 / 5;
+}
+
+.tax-connector-lead {
+  grid-column: 2;
+}
+
+.tax-cat-subhead {
+  position: relative;
+  z-index: 1;
+  min-height: 40px;
+  width: fit-content;
+  max-width: 100%;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font: 600 10.5px/1 -apple-system, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6c757d;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tax-cat-subhead .n {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Left padding matches each tactic type's bullet-driven text indent, so the
+   tactic name text lines up exactly under its heading text. The design
+   pill's small right padding is the breathing-room gap in the connector
+   line right after "Design Tactics", before the line continues on. */
+.tax-col-design.tax-cat-subhead { padding-left: 17px; padding-right: 10px; }
+.tax-col-impl.tax-cat-subhead { padding-left: 20px; }
+
+.tax-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tax-tactic {
+  position: relative;
+  cursor: pointer;
+}
+
+.tax-tactic:hover .tax-tactic-name {
+  color: #997404;
+}
+
+.tax-tactic.design {
+  padding-left: 17px;
+}
+
+.tax-tactic.design::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  background: #417fe3;
+  transform: rotate(45deg);
+}
+
+/* Quality-attributes page: same amber circle used for tree nodes in the
+   QualiTact-AI model itself (bi-circle-fill text-warning). */
+.tax-tactic.circle {
+  padding-left: 17px;
+}
+
+.tax-tactic.circle::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffc107;
+}
+
+.tax-tactic.implementation {
+  padding-left: 20px;
+}
+
+.tax-tactic.implementation::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 11px;
+  height: 10px;
+  background: #97c2fc;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.tax-tactic-name {
+  font: 600 13.5px/1.4 -apple-system, sans-serif;
+  color: #212529;
+}
+
+.tax-tactic-def {
+  margin: 8px 0 0;
+  font: 12px/1.55 -apple-system, sans-serif;
+  color: #6c757d;
+}
+
+.tax-tactic-refs {
+  white-space: nowrap;
+}
+
+.tax-ref-link {
+  color: #997404;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tax-ref-link:hover {
+  text-decoration: underline;
+}
+
+/* Non-URL references (e.g. ISO/IEC standard numbers) are spelled out as
+   plain text instead of being turned into a numbered/linked citation. */
+.tax-tactic-refs-standard {
+  color: #997404;
+}
+
+/* A characteristic's own definition (quality-attributes page) sits above its
+   sub-characteristics list, inside the same wide content column — give it a
+   little separation so it reads as the category's intro, not another item. */
+.tax-col-wide > .tax-tactic-def {
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* --- Back to top ------------------------------------------------------- */
+
+/* Fixed in the same left column the "QualiTact Architectural Tactics" /
+   "QualiTact Quality Attributes" tree label sits in, so once that label has
+   scrolled out of view the button appears to take its place. Toggled via
+   .visible by taxonomy.js / quality-attributes-taxonomy.js based on scroll
+   position. */
+.tax-back-to-top {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font: 500 12.5px/1 -apple-system, sans-serif;
+  color: #212529;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  z-index: 40;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+}
+
+.tax-back-to-top.visible {
+  display: flex;
+}
+
+.tax-back-to-top:hover {
+  border-color: #ffc107;
+  color: #997404;
+}
+
+.tax-back-to-top i {
+  font-size: 13px;
+}
+
+/* --- Search result highlight -------------------------------------------- */
+
+/* Every tactic / sub-characteristic name and category name carries this id
+   scheme so a search match can be scrolled to and highlighted precisely,
+   instead of just centering on its (potentially much taller) category. */
+[id^="tax-item-"] {
+  scroll-margin-top: 40px;
+}
+
+@keyframes tax-search-highlight-pulse {
+  0% { box-shadow: 0 0 0 6px rgba(255, 193, 7, 0.55); }
+  100% { box-shadow: 0 0 0 6px rgba(255, 193, 7, 0); }
+}
+
+.tax-search-highlight {
+  border-radius: 4px;
+  animation: tax-search-highlight-pulse 2s ease-out;
+}

@@ -86,6 +86,54 @@ export async function fetchTactics(minScore = 0.2) {
 }
 
 /**
+ * Fetches the hierarchical tactics taxonomy (categories -> design/implementation tactics)
+ * @returns {Promise<Object>} Taxonomy data ({ metadata, categories: [{ id, type, tactics }] })
+ */
+export async function fetchTacticsTaxonomy() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/model/tactics/taxonomy`, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error('Error fetching tactics taxonomy:', error);
+    throw error;
+  }
+}
+
+/**
+ * Fetches the hierarchical quality-attributes taxonomy (characteristics -> sub-characteristics)
+ * @returns {Promise<Object>} Taxonomy data ({ metadata, "quality-attributes": [{ id, name, definition, definitionReferences, subCharacteristics }] })
+ */
+export async function fetchQualityAttributesTaxonomy() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/model/quality-attributes/taxonomy`, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error('Error fetching quality-attributes taxonomy:', error);
+    throw error;
+  }
+}
+
+/**
  * Fetches a single tactic by ID
  * @param {string} tacticId - Tactic identifier
  * @returns {Promise<Object>} Tactic details
@@ -133,6 +181,77 @@ export async function fetchQualityAttribute(qaId) {
     console.error(`Error fetching quality attribute ${qaId}:`, error);
     throw error;
   }
+}
+
+/**
+ * Builds an Error carrying the parsed response body and HTTP status,
+ * so callers can branch on error.status (e.g. 404 vs 400) without re-parsing.
+ */
+async function buildResponseError(response) {
+  const data = await response.json().catch(() => null);
+  const message = data?.detail || data?.error || `HTTP error! status: ${response.status}`;
+  const error = new Error(message);
+  error.status = response.status;
+  return error;
+}
+
+/**
+ * Uploads a semantic model update (4 required .xlsx files + update_id) to
+ * POST /api/admin/model/update. See semantic_model_data_receptor/api.py for
+ * the exact multipart field names expected by the API.
+ * @param {FormData} formData - must contain 'update_id' and the 4 file fields
+ * @returns {Promise<Object>} UpdateResponse ({ status, update_id, message, queues_published })
+ */
+export async function uploadModelUpdate(formData) {
+  const response = await fetch(`${API_BASE_URL}/admin/model/update`, {
+    method: 'POST',
+    body: formData,
+  });
+
+  if (!response.ok) {
+    throw await buildResponseError(response);
+  }
+
+  return await response.json();
+}
+
+/**
+ * Fetches the processing status of a model update by its update_id.
+ * @param {string} updateId
+ * @returns {Promise<Object>} StatusResponse ({ overall_status, events, has_errors, ... })
+ */
+export async function fetchUpdateStatus(updateId) {
+  const response = await fetch(`${API_BASE_URL}/admin/model/update/status?update_id=${encodeURIComponent(updateId)}`, {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    throw await buildResponseError(response);
+  }
+
+  return await response.json();
+}
+
+/**
+ * Fetches the latest model score CSV files (base64-encoded content).
+ * @returns {Promise<Object>} { response: { metadata, files: [{ filename, content }] } }
+ */
+export async function fetchModelCsv() {
+  const response = await fetch(`${API_BASE_URL}/admin/model/csv`, {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    throw await buildResponseError(response);
+  }
+
+  return await response.json();
 }
 
 /**
