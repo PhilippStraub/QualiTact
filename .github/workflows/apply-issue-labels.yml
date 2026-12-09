@@ -1,0 +1,39 @@
+name: Apply issue labels
+
+# Issue forms cannot apply user-selected labels natively.
+# This reads the "Labels" dropdown from the issue body and applies them.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  apply-labels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.issue.body || '';
+            const match = body.match(/###\s+Labels\s*\n+([^\n]+)/);
+            if (!match) return;
+
+            const allowed = new Set([
+              'bug', 'enhancement', 'documentation',
+              'question', 'good first issue', 'help wanted',
+            ]);
+            const labels = match[1]
+              .split(',')
+              .map(l => l.trim())
+              .filter(l => allowed.has(l));
+
+            if (labels.length === 0) return;
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              labels,
+            });

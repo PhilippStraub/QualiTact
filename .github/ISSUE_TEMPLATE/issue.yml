@@ -1,0 +1,96 @@
+name: Issue
+description: Standard structure for every issue (bug, feature, chore, ...)
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every issue follows the same structure. Checklists use `- [ ]` so progress is tracked by GitHub.
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: Statement why this issue exists and why the change is required.
+      placeholder: "Currently X happens / is missing. This matters because Y."
+    validations:
+      required: true
+
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      description: Free text. Name the affected part(s) of the system, comma-separated if several.
+      placeholder: "e.g. Frontend, Backend, Infra, Semantic Model"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: labels
+    attributes:
+      label: Labels
+      description: Select one or more. They are applied to the issue automatically after creation.
+      multiple: true
+      options:
+        - bug
+        - enhancement
+        - documentation
+        - question
+        - good first issue
+        - help wanted
+    validations:
+      required: true
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: Checklist of the to-dos that can be marked off.
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Checklist of the criteria that must be met for this issue to be done.
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: regression_checks
+    attributes:
+      label: Necessary Regression Checks
+      description: Checklist of the regression tests/checks required before closing.
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: List the issues this issue depends on (e.g. `Blocked by #12`). Write `None` if there are none.
+      placeholder: "None"
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of Scope
+      description: What is explicitly NOT part of this issue.
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Logs, screenshots, repro steps, links.
+    validations:
+      required: false
