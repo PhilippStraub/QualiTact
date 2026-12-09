@@ -1,0 +1,2708 @@
+openapi: 3.0.3
+info:
+  title: QualiTact API
+  version: 0.1.0
+  description: |
+    REST API for the QualiTact semantic model system providing architectural quality attributes,
+    tactics, and their relationships for software architecture decision-making.
+    
+    ## Authentication
+    OAuth 2.0 authentication with GitHub is planned for future releases.
+    Currently, public endpoints are open and admin endpoints are unprotected.
+    
+    ## Rate Limiting
+    Public endpoints are rate-limited to 100 requests per minute per IP address.
+  contact:
+    name: QualiTact Project
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost
+    description: Local development server
+  - url: https://qualitact.example.com
+    description: Production server (future)
+
+tags:
+  - name: Public
+    description: Public read-only endpoints for accessing the semantic model
+  - name: Admin
+    description: Administrative endpoints for managing the system (requires authentication in production)
+  - name: Health
+    description: Health check endpoints
+
+paths:
+  # Public Endpoints
+  
+  /api/health:
+    get:
+      tags: [Health]
+      summary: Aggregated Health Check
+      description: Returns health status of public-facing services (semantic-model-provider and complementary-data-provider)
+      operationId: getPublicHealth
+      responses:
+        '200':
+          description: Services are healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-03T14:58:11.090079+00:00"
+                    totalServices: 2
+                    healthyServices: 2
+                    unhealthyServices: 0
+                  health:
+                    - service: "semantic-model-provider"
+                      status: "ok"
+                      fuseki: "connected"
+                    - service: "complementary-data-provider"
+                      status: "ok"
+                      mongodb: "connected"
+        '503':
+          description: One or more services are unhealthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/model:
+    get:
+      tags: [Public]
+      summary: Get Full Semantic Model
+      description: Returns the complete QualiTact semantic model in RDF Turtle format wrapped in JSON
+      operationId: getFullModel
+      responses:
+        '200':
+          description: Full semantic model
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SemanticModelResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/model/quality-attributes:
+    get:
+      tags: [Public]
+      summary: Get Quality Attributes
+      description: |
+        Returns quality attributes in two modes:
+        - **Collection mode** (no parameters): Returns all quality attributes with minimal data (ID only)
+        - **Resource mode** (with qa parameters): Returns specific quality attributes with full details including name, definition, and references
+      operationId: getQualityAttributes
+      parameters:
+        - name: qa
+          in: query
+          required: false
+          description: Quality Attribute IDs (multiple values allowed). Omit for collection mode (all QAs). Provide one or more for resource mode (specific QAs with details).
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+          example: ["Security", "Performance_Efficiency"]
+      responses:
+        '200':
+          description: Quality attributes list (collection or resource mode)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/QualityAttributesCollectionResponse'
+                  - $ref: '#/components/schemas/QualityAttributesResourceResponse'
+              examples:
+                collectionMode:
+                  summary: Collection mode (no qa parameters)
+                  value:
+                    response:
+                      metadata:
+                        timestamp: "2026-03-02T14:32:19.928106+00:00"
+                      quality-attributes:
+                        - id: "Security"
+                        - id: "Usability"
+                        - id: "Performance_Efficiency"
+                resourceMode:
+                  summary: Resource mode (with qa parameters)
+                  value:
+                    response:
+                      metadata:
+                        timestamp: "2026-03-02T14:32:26.357673+00:00"
+                      quality-attributes:
+                        - id: "Security"
+                          name: "Security"
+                          definitionReferences: []
+                        - id: "Usability"
+                          name: "Usability"
+                          definitionReferences: []
+        '404':
+          description: One or more Quality Attributes not found (resource mode only)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityAttributeNotFoundError'
+
+  /api/model/quality-attributes/{qa_id}:
+    get:
+      tags: [Public]
+      summary: Get Single Quality Attribute
+      description: Returns detailed information about a specific quality attribute
+      operationId: getSingleQualityAttribute
+      parameters:
+        - name: qa_id
+          in: path
+          required: true
+          description: Quality attribute identifier (e.g., "Security", "Performance_Efficiency")
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Quality attribute details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityAttributeDetailResponse'
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-03T14:26:44.637937+00:00"
+                  quality-attribute:
+                    id: "Performance_Efficiency"
+                    name: "Performance Efficiency"
+                    definition: null
+                    definitionReferences: []
+        '404':
+          description: Quality attribute not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityAttributeErrorResponse'
+
+  /api/model/quality-attributes/{qa_id}/definition:
+    get:
+      tags: [Public]
+      summary: Get Quality Attribute Definition
+      description: Returns the detailed definition and description of a quality attribute
+      operationId: getQualityAttributeDefinition
+      parameters:
+        - name: qa_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Quality attribute definition
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityAttributeDetailResponse'
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-03T14:27:40.842867+00:00"
+                  quality-attribute:
+                    id: "Performance_Efficiency"
+                    name: "Performance Efficiency"
+                    definition: null
+                    definitionReferences: []
+        '404':
+          description: Quality attribute not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityAttributeErrorResponse'
+
+  /api/model/quality-attributes/taxonomy:
+    get:
+      tags: [Public]
+      summary: Get Quality Attributes Taxonomy
+      description: Returns the hierarchical taxonomy structure of quality attributes with characteristics and their sub-characteristics based on ISO 25010 standard.
+      operationId: getQualityAttributesTaxonomy
+      responses:
+        '200':
+          description: Quality attributes taxonomy structure with characteristics and sub-characteristics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityAttributesTaxonomyResponse'
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-02T14:09:13.916227+00:00"
+                  quality-attributes:
+                    - id: "Compatibility"
+                      name: "Compatibility"
+                      type: "Characteristic"
+                      definitionReferences: []
+                      subCharacteristics:
+                        - id: "Co-existence"
+                          name: "Co-existence"
+                          type: "SubCharacteristic"
+                          definitionReferences: []
+                        - id: "Interoperability"
+                          name: "Interoperability"
+                          type: "SubCharacteristic"
+                          definitionReferences: []
+                    - id: "Performance_Efficiency"
+                      name: "Performance Efficiency"
+                      type: "Characteristic"
+                      definitionReferences: []
+                      subCharacteristics:
+                        - id: "Resource_utilization"
+                          name: "Resource utilization"
+                          type: "SubCharacteristic"
+                          definitionReferences: []
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/model/tactics:
+    get:
+      tags: [Public]
+      summary: Get Tactics
+      description: |
+        Returns tactics in two modes:
+        - **Collection mode** (no parameters): Returns all tactics with minimal data (ID and type only)
+        - **Resource mode** (with t parameters): Returns specific tactics with full details including name, definition, and references
+        
+        **Optional Fields (Resource Mode):**
+        - **plantUml**: Include PlantUML diagrams (default: false)
+        - **examples**: Include code examples (default: false)
+      operationId: getTactics
+      parameters:
+        - name: t
+          in: query
+          required: false
+          description: Tactic IDs (multiple values allowed). Omit for collection mode (all tactics). Provide one or more for resource mode (specific tactics with details).
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+          example: ["Containerization", "Pruning"]
+        - name: plantUml
+          in: query
+          required: false
+          description: Include plantUML diagrams in resource mode (default false)
+          schema:
+            type: boolean
+            default: false
+        - name: examples
+          in: query
+          required: false
+          description: Include code examples in resource mode (default false)
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Tactics list (collection or resource mode)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/TacticsCollectionResponse'
+                  - $ref: '#/components/schemas/TacticsResourceResponse'
+              examples:
+                collectionMode:
+                  summary: Collection mode (no t parameters)
+                  value:
+                    response:
+                      metadata:
+                        timestamp: "2026-03-02T15:01:19.798350+00:00"
+                      tactics:
+                        - id: "Containerization"
+                          type: "DesignTactic"
+                        - id: "Pruning"
+                          type: "DesignTactic"
+                        - id: "Buffering"
+                          type: "ImplementationTactic"
+                resourceMode:
+                  summary: Resource mode (with t parameters)
+                  value:
+                    response:
+                      metadata:
+                        timestamp: "2026-03-02T15:01:34.815300+00:00"
+                      tactics:
+                        - id: "Containerization"
+                          name: "Containerization"
+                          type: "DesignTactic"
+                          definitionReferences: []
+        '404':
+          description: One or more Tactics not found (resource mode only)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TacticNotFoundError'
+
+  /api/model/tactics/{tactic_id}:
+    get:
+      tags: [Public]
+      summary: Get Single Tactic
+      description: Returns detailed information about a specific tactic
+      operationId: getSingleTactic
+      parameters:
+        - name: tactic_id
+          in: path
+          required: true
+          description: Tactic identifier
+          schema:
+            type: string
+          example: Containerization
+      responses:
+        '200':
+          description: Tactic details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleTacticResourceResponse'
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-03T13:53:30.469534+00:00"
+                  tactic:
+                    id: "Containerization"
+                    name: "Containerization"
+                    definition: "The Containerization tactic is characterized by the encapsulation of models and their runtime dependencies into isolated, portable execution environments. This requires the specification of container configuration files that specify the model's environment, dependencies, and entry points. As a container runs as an independent unit, it enables the concurrent execution of multiple models and abstraction from hardware or the operating system. Normally, a model inside a container exposes an interface that allows the model to be used as a service."
+                    definitionReferences:
+                      - "12"
+                      - "128"
+                      - "291"
+                    examples:
+                      - id: "69a6e29ecd4f6b23527749dd"
+                        title: "Docker Container Example"
+                        language: "java"
+                        code: "boolean i = true"
+                        createdAt: "2026-03-03T13:31:10.276251+00:00"
+                        lastEditedAt: "2026-03-03T13:52:46.868555+00:00"
+        '404':
+          description: One or more Tactics not found (resource mode only)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleTacticNotFoundError'
+
+  /api/model/tactics/{tactic_id}/definition:
+    get:
+      tags: [Public]
+      summary: Get Tactic Definition
+      description: Returns the detailed definition and description of a tactic (without examples)
+      operationId: getTacticDefinition
+      parameters:
+        - name: tactic_id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: Containerization
+      responses:
+        '200':
+          description: Tactic definition
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: object
+                    required:
+                      - metadata
+                      - tactic
+                    properties:
+                      metadata:
+                        $ref: '#/components/schemas/MetadataOnlyTimestamp'
+                      tactic:
+                        type: object
+                        required:
+                          - id
+                          - name
+                          - definitionReferences
+                        properties:
+                          id:
+                            type: string
+                            example: "Containerization"
+                          name:
+                            type: string
+                            example: "Containerization"
+                          definition:
+                            type: string
+                            nullable: true
+                            description: Full text definition of the tactic
+                            example: "The Containerization tactic is characterized by the encapsulation of models and their runtime dependencies into isolated, portable execution environments..."
+                          definitionReferences:
+                            type: array
+                            items:
+                              type: string
+                            description: Reference numbers for the definition
+                            example: ["12", "128", "291"]
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-03T14:27:40.742074+00:00"
+                  tactic:
+                    id: "Containerization"
+                    name: "Containerization"
+                    definition: "The Containerization tactic is characterized by the encapsulation of models and their runtime dependencies into isolated, portable execution environments. This requires the specification of container configuration files that specify the model's environment, dependencies, and entry points. As a container runs as an independent unit, it enables the concurrent execution of multiple models and abstraction from hardware or the operating system. Normally, a model inside a container exposes an interface that allows the model to be used as a service."
+                    definitionReferences:
+                      - "12"
+                      - "128"
+                      - "291"
+        '404':
+          description: Tactic not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleTacticNotFoundError'
+
+  /api/model/tactics/{tactic_id}/examples:
+    get:
+      tags: [Public]
+      summary: Get Tactic Examples
+      description: Returns practical examples of how to implement a specific tactic. The examples array may be empty if no examples are available for this tactic.
+      operationId: getTacticExamples
+      parameters:
+        - name: tactic_id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: Containerization
+      responses:
+        '200':
+          description: Tactic examples (may be empty array)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamplesResponse'
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-03T13:53:30.469534+00:00"
+                  tactic:
+                    id: "Containerization"
+                    examples:
+                      - id: "69a6e29ecd4f6b23527749dd"
+                        title: "Docker Container Example"
+                        language: "java"
+                        code: "boolean i = true"
+                        createdAt: "2026-03-03T13:31:10.276251+00:00"
+                        lastEditedAt: "2026-03-03T13:52:46.868555+00:00"
+        '404':
+          description: Tactic not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleTacticNotFoundError'
+
+  /api/model/tactics/design-tactics:
+    get:
+      tags: [Public]
+      summary: Get Design Tactics
+      description: Returns a collection of all design-time tactics with minimal data (ID and type only). No parameters accepted.
+      operationId: getDesignTactics
+      responses:
+        '200':
+          description: Design tactics collection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TacticsCollectionResponse'
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-02T17:04:22.711737+00:00"
+                  tactics:
+                    - id: "Containerization"
+                      type: "DesignTactic"
+                    - id: "Load_balancing"
+                      type: "DesignTactic"
+                    - id: "Caching"
+                      type: "DesignTactic"
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/model/tactics/implementation-tactics:
+    get:
+      tags: [Public]
+      summary: Get Implementation Tactics
+      description: Returns a collection of all implementation-time tactics with minimal data (ID and type only). No parameters accepted.
+      operationId: getImplementationTactics
+      responses:
+        '200':
+          description: Implementation tactics collection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TacticsCollectionResponse'
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-02T17:04:24.315566+00:00"
+                  tactics:
+                    - id: "ADMM-based_compression"
+                      type: "ImplementationTactic"
+                    - id: "Buffering"
+                      type: "ImplementationTactic"
+                    - id: "Pruning"
+                      type: "ImplementationTactic"
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/model/tactics/relevant:
+    get:
+      tags: [Public]
+      summary: Get Relevant Tactics
+      description: Returns tactics filtered by Quality Attributes and their scores. Uses default thresholds from environment variables (DEFAULT_MIN_QA_SCORE and DEFAULT_MIN_TACTIC_SCORE).
+      operationId: getRelevantTactics
+      parameters:
+        - name: qa
+          in: query
+          required: true
+          description: Quality Attribute IDs (multiple values allowed, at least 1 required)
+          schema:
+            type: array
+            items:
+              type: string
+            minItems: 1
+          style: form
+          explode: true
+          example: ["Security", "Performance_Efficiency"]
+        - name: includeTacticRelations
+          in: query
+          required: false
+          description: Include tactic-to-tactic affects/affectedBy relations
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: List of relevant tactics with optional relations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RelevantTacticsResponse'
+              example:
+                metadata:
+                  totalNumTactics: 3
+                  timestamp: "2026-03-03T14:48:26.948654+00:00"
+                tactics:
+                  - id: "Quantization"
+                    type: "DesignTactic"
+                    definition: "The Quantization tactic is characterized by a transformation that reduces the numeric precision of model parameters and activations, typically from 32-bit floating point to lower-precision formats such as 8-bit integers or 16-bit floats."
+                    QualityAttributes: ["Performance_Efficiency"]
+                    Scores: [0.147]
+                  - id: "Background_queue"
+                    type: "ImplementationTactic"
+                    QualityAttributes: ["Performance_Efficiency"]
+                    Scores: [0.1451]
+                  - id: "Input_modification"
+                    type: "DesignTactic"
+                    definition: "The Input Modification tactic is characterized by altering the model input space through preprocessing operations."
+                    QualityAttributes: ["Performance_Efficiency"]
+                    Scores: [0.1035]
+        '400':
+          description: No Quality Attributes provided
+        '404':
+          description: Invalid Quality Attributes OR no tactics found that meet the score threshold
+
+  /api/model/tactics/taxonomy:
+    get:
+      tags: [Public]
+      summary: Get Tactics Taxonomy
+      description: Returns the hierarchical taxonomy structure of tactics grouped by categories. Each category contains tactics of both design and implementation types.
+      operationId: getTacticsTaxonomy
+      responses:
+        '200':
+          description: Tactics taxonomy structure grouped by categories
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxonomyResponseTactics'
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-02T18:30:00.000000+00:00"
+                  categories:
+                    - id: "Architecture_Optimization"
+                      type: "Category"
+                      tactics:
+                        - id: "Hardware-driven_software_design"
+                          name: "Hardware-driven software design"
+                          type: "DesignTactic"
+                          definitionReferences: []
+                        - id: "Metrics-driven_optimization"
+                          name: "Metrics-driven optimization"
+                          type: "DesignTactic"
+                          definitionReferences: []
+                    - id: "Learning_Approach"
+                      type: "Category"
+                      tactics:
+                        - id: "Federated_learning"
+                          name: "Federated learning"
+                          type: "DesignTactic"
+                          definitionReferences: []
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # Admin Endpoints
+  
+  /api/admin/health:
+    get:
+      tags: [Admin, Health]
+      summary: Aggregated Health Check (All Services)
+      description: Returns health status of all internal services and infrastructure components (MongoDB, Fuseki, RabbitMQ)
+      operationId: getAdminHealth
+      responses:
+        '200':
+          description: Complete system health status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: object
+                    properties:
+                      metadata:
+                        type: object
+                        properties:
+                          timestamp:
+                            type: string
+                            format: date-time
+                          totalServices:
+                            type: integer
+                          healthyServices:
+                            type: integer
+                          unhealthyServices:
+                            type: integer
+                          infrastructureStatus:
+                            type: string
+                            enum: [healthy, unhealthy]
+                      infrastructure:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            type:
+                              type: string
+                              enum: [database, message-broker]
+                            status:
+                              type: string
+                              enum: [ok, error]
+                            details:
+                              type: object
+                      services:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            status:
+                              type: string
+                              enum: [ok, unhealthy]
+                            dependencies:
+                              type: object
+              example:
+                response:
+                  metadata:
+                    timestamp: "2026-03-03T15:10:00.000000+00:00"
+                    totalServices: 12
+                    healthyServices: 11
+                    unhealthyServices: 1
+                    infrastructureStatus: "healthy"
+                  infrastructure:
+                    - name: "mongodb"
+                      type: "database"
+                      status: "ok"
+                      details:
+                        connection: "connected"
+                        database: "qualitact"
+                    - name: "jena-fuseki"
+                      type: "database"
+                      status: "ok"
+                      details:
+                        connection: "connected"
+                        dataset: "qualiTact"
+                    - name: "rabbitmq"
+                      type: "message-broker"
+                      status: "ok"
+                      details:
+                        connection: "connected"
+                        management: "accessible"
+                  services:
+                    - name: "semantic-model-provider"
+                      status: "ok"
+                      dependencies:
+                        fuseki: "connected"
+                    - name: "complementary-data-provider"
+                      status: "ok"
+                      dependencies:
+                        mongodb: "connected"
+                    - name: "complementary-data-receptor"
+                      status: "ok"
+                      dependencies:
+                        mongodb: "connected"
+                        rabbitmq: "connected"
+                        semantic_model_provider: "connected"
+                    - name: "semantic-model-aggregator"
+                      status: "ok"
+                      dependencies:
+                        rabbitmq: "connected"
+                        aggregator: "initialized"
+                    - name: "semantic-model-generator"
+                      status: "ok"
+                      dependencies:
+                        rabbitmq: "connected"
+                        generator: "initialized"
+                    - name: "semantic-model-data-receptor"
+                      status: "ok"
+                      dependencies:
+                        rabbitmq: "connected"
+                        fuseki: "connected"
+                    - name: "semantic-model-status-manager"
+                      status: "ok"
+                      dependencies:
+                        rabbitmq: "connected"
+                    - name: "foundational-semantic-model-generator"
+                      status: "ok"
+                      dependencies:
+                        rabbitmq: "connected"
+                        generator: "initialized"
+                    - name: "score-analysis-project"
+                      status: "ok"
+                      dependencies:
+                        rabbitmq: "connected"
+                    - name: "score-analysis-project-tacxtac"
+                      status: "ok"
+                      dependencies:
+                        rabbitmq: "connected"
+                    - name: "score-csv-receptor"
+                      status: "unhealthy"
+                      dependencies:
+                        rabbitmq: "connected"
+                        mongodb: "not_connected"
+                        provider: "initialized"
+                    - name: "score-csv-provider"
+                      status: "ok"
+                      dependencies:
+                        mongodb: "connected"
+
+  /api/admin/model/update:
+    post:
+      tags: [Admin]
+      summary: Upload Model Update
+      description: |
+        Receives a semantic model update consisting of 4 Excel files and an update_id.
+        The files are distributed to processing queues (foundation_data_queue, tacXtac_data_queue, qaXtac_data_queue).
+      operationId: uploadModelUpdate
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                update_id:
+                  type: string
+                  description: Unique identifier for this update
+                quality-attribute-classification-overview.xlsx:
+                  type: string
+                  format: binary
+                  description: Quality Attribute Classification Overview Excel file
+                tactic-classification-overview.xlsx:
+                  type: string
+                  format: binary
+                  description: Tactic Classification Overview Excel file
+                data-quality-attributes.xlsx:
+                  type: string
+                  format: binary
+                  description: Quality Attributes Data Excel file
+                data-tactics.xlsx:
+                  type: string
+                  format: binary
+                  description: Tactics Data Excel file
+              required:
+                - update_id
+                - quality-attribute-classification-overview.xlsx
+                - tactic-classification-overview.xlsx
+                - data-quality-attributes.xlsx
+                - data-tactics.xlsx
+      responses:
+        '200':
+          description: Update successfully dispatched to all queues
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadResponse'
+        '400':
+          description: Bad request - missing or invalid files/parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error during dispatch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service unavailable - dispatcher not ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/model/update/status:
+    get:
+      tags: [Admin]
+      summary: Get Update Status
+      description: Retrieves the current status of a semantic model update by update_id
+      operationId: getUpdateStatus
+      parameters:
+        - name: update_id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Unique identifier for the update
+      responses:
+        '200':
+          description: Status successfully retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateStatusResponse'
+        '404':
+          description: Update ID not found in cache
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Status aggregator not initialized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/model/csv:
+    get:
+      tags: [Admin]
+      summary: Get Latest CSV Files
+      description: Download the latest generated CSV score files
+      operationId: getLatestCSV
+      responses:
+        '200':
+          description: CSV files as a ZIP archive
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+
+  /api/admin/model/csv/version:
+    get:
+      tags: [Admin]
+      summary: Get Current CSV Version
+      description: Returns version information about the current CSV files
+      operationId: getCSVVersion
+      responses:
+        '200':
+          description: CSV version information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionResponse'
+
+  /api/admin/model/cache/stats:
+    get:
+      tags: [Admin]
+      summary: Get Cache Statistics
+      description: Returns statistics about the semantic model provider cache
+      operationId: getCacheStats
+      responses:
+        '200':
+          description: Cache statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CacheStatsResponse'
+
+  /api/admin/model/cache/clear:
+    post:
+      tags: [Admin]
+      summary: Clear Cache
+      description: |
+        Clears BOTH cache layers in one call:
+        1. The semantic-model-provider's in-memory cache, and
+        2. The Nginx gateway proxy_cache (purged afterwards, best-effort).
+
+        Clearing only one layer is the most common cause of "I updated the model
+        but still get the old one". Requesting the backend directly
+        (`http://localhost:8009/api/model`) bypasses Nginx and only reflects the
+        provider layer, so verify *through* Nginx via the `X-Cache-Status` header.
+
+        If `nginx_cache_purged` is `false`, the gateway cache could not be purged
+        (e.g. Nginx unreachable) — retry `POST /api/admin/cache/purge` manually.
+      operationId: clearCache
+      responses:
+        '200':
+          description: Cache cleared successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Cache cleared successfully
+                  stats_before_clear:
+                    type: object
+                    description: Provider cache statistics captured before clearing
+                    properties:
+                      size:
+                        type: integer
+                        example: 7
+                      hits:
+                        type: integer
+                        example: 1432
+                      misses:
+                        type: integer
+                        example: 58
+                      hit_rate:
+                        type: number
+                        example: 96.11
+                  nginx_cache_purged:
+                    type: boolean
+                    description: Whether the Nginx gateway proxy_cache was purged successfully
+                    example: true
+
+  /api/admin/model/complementary-data:
+    get:
+      tags: [Admin]
+      summary: Export Complementary Data
+      description: |
+        Exports all complementary data (tactics and quality attributes) as JSON for backup or transfer to another system.
+        
+        **Response Format:**
+        - All fields are included in the response, even if they are `null` or empty
+        - This ensures compatibility with the import endpoint
+        
+        **Fields in Response:**
+        - `metadata`: Export metadata (timestamp, version, statistics)
+        - `tactics`: Array of tactic objects with id (required), name, definition, definitionReferences, plantUML, and examples
+        - `quality-attributes`: Array of quality attribute objects with id (required), name, definition, and definitionReferences
+        
+        The response can be directly imported via POST `/api/admin/model/complementary-data/update`.
+      operationId: exportComplementaryData
+      responses:
+        '200':
+          description: Export successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplementaryDataExportResponse'
+              examples:
+                complete_export:
+                  summary: Complete export with all fields
+                  value:
+                    response:
+                      metadata:
+                        timestamp: "2026-03-03T14:30:00Z"
+                        version: "1.0"
+                        statistics:
+                          total_tactics: 120
+                          total_quality_attributes: 25
+                          total_examples: 45
+                      tactics:
+                        - id: "Caching"
+                          name: "Caching"
+                          definition: "Store frequently accessed data in a fast cache"
+                          definitionReferences: ["Bass2021", "1"]
+                          plantUML: "@startuml\nCache -> Database\n@enduml"
+                          examples:
+                            - id: "507f1f77bcf86cd799439011"
+                              title: "Redis Cache Example"
+                              language: "Java"
+                              code: "RedisClient client = new RedisClient();"
+                              createdAt: "2026-01-01T10:00:00Z"
+                              lastEditedAt: "2026-01-15T14:20:00Z"
+                        - id: "LoadBalancing"
+                          name: "Load Balancing"
+                          definition: null
+                          definitionReferences: null
+                          plantUML: null
+                          examples: []
+                      quality-attributes:
+                        - id: "Performance"
+                          name: "Performance"
+                          definition: "Time behavior and resource utilization"
+                          definitionReferences: ["ISO25010"]
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/model/complementary-data/update:
+    post:
+      tags: [Admin]
+      summary: Import Complementary Data
+      description: |
+        Imports complementary data from JSON. Matches by ID and replaces existing data.
+        Returns statistics about matched and unmatched IDs.
+        
+        **Request Format:**
+        - Can use the full export response from GET `/api/admin/model/complementary-data` (with metadata)
+        - Or a simplified version with only `tactics` and `quality-attributes` (metadata is optional)
+        - Only the data fields (tactics, quality-attributes) are used for import; metadata is ignored if present
+        
+        **Required Fields per Object:**
+        - Tactics: `id` (string, REQUIRED) - must match semantic model ID
+        - Quality Attributes: `id` (string, REQUIRED) - must match semantic model ID
+        - Examples: All fields optional (id/timestamps auto-generated on import)
+        
+        **Optional Fields:**
+        - Tactics: `name`, `definition`, `definitionReferences` (list), `plantUML`, `examples` (list)
+        - Quality Attributes: `name`, `definition`, `definitionReferences` (list)
+        - Examples: `title`, `language`, `code`
+        
+        **Note:** Example IDs are regenerated during import to prevent ID collisions between systems.
+      operationId: importComplementaryData
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComplementaryDataImportRequest'
+            examples:
+              full_export:
+                summary: Full export format (with metadata)
+                description: Complete export including metadata and all fields (even if null)
+                value:
+                  response:
+                    metadata:
+                      timestamp: "2026-03-03T14:30:00Z"
+                      version: "1.0"
+                      statistics:
+                        total_tactics: 2
+                        total_quality_attributes: 1
+                        total_examples: 1
+                    tactics:
+                      - id: "Caching"
+                        name: "Caching"
+                        definition: "Store frequently accessed data in a cache"
+                        definitionReferences: ["Bass2021", "1"]
+                        plantUML: "@startuml\nCache -> Database\n@enduml"
+                        examples:
+                          - id: "507f1f77bcf86cd799439011"
+                            title: "Redis Cache Example"
+                            language: "Java"
+                            code: "RedisClient client = new RedisClient();"
+                            createdAt: "2026-01-01T10:00:00Z"
+                            lastEditedAt: "2026-01-15T14:20:00Z"
+                      - id: "LoadBalancing"
+                        name: "Load Balancing"
+                        definition: null
+                        definitionReferences: null
+                        plantUML: null
+                        examples: []
+                    quality-attributes:
+                      - id: "Performance"
+                        name: "Performance"
+                        definition: "Time behavior and resource utilization"
+                        definitionReferences: ["ISO25010"]
+              simplified:
+                summary: Simplified format (without metadata)
+                description: Minimal import format with only required fields (id) and desired optional fields
+                value:
+                  response:
+                    tactics:
+                      - id: "Caching"
+                        definition: "Store frequently accessed data"
+                      - id: "LoadBalancing"
+                    quality-attributes:
+                      - id: "Performance"
+                        name: "Performance"
+                        definition: "Time behavior"
+      responses:
+        '200':
+          description: Import completed (may include unmatched IDs)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplementaryDataImportResult'
+              example:
+                message: "Import completed"
+                statistics:
+                  tactics:
+                    in_import: 2
+                    matched: 2
+                    unmatched_in_import: []
+                    not_in_import: ["SomeTactic", "AnotherTactic"]
+                  quality_attributes:
+                    in_import: 1
+                    matched: 1
+                    unmatched_in_import: []
+                    not_in_import: ["SomeQA"]
+                updated_tactics: ["Caching", "LoadBalancing"]
+                updated_quality_attributes: ["Performance"]
+        '400':
+          description: Invalid request data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation error - missing required fields or invalid format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/model/quality-attributes/{qa_id}/definition:
+    put:
+      tags: [Admin]
+      summary: Update Quality Attribute Definition
+      description: Updates the definition of a quality attribute. Only the qa_id is required; all other fields are optional.
+      operationId: updateQualityAttributeDefinition
+      parameters:
+        - name: qa_id
+          in: path
+          required: true
+          description: Quality Attribute ID from semantic model
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Fields to update
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QualityAttributeDefinitionUpdate'
+      responses:
+        '200':
+          description: Quality attribute definition updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+              example:
+                message: "Quality attribute definition updated successfully"
+                id: "Performance_Efficiency"
+        '404':
+          description: Quality attribute not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/model/tactics/{tactic_id}/definition:
+    put:
+      tags: [Admin]
+      summary: Update Tactic Definition
+      description: Updates the definition of a tactic. Only the tactic_id is required; all other fields are optional.
+      operationId: updateTacticDefinition
+      parameters:
+        - name: tactic_id
+          in: path
+          required: true
+          description: Tactic ID from semantic model
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Fields to update
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TacticDefinitionUpdate'
+      responses:
+        '200':
+          description: Tactic definition updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+              example:
+                message: "Tactic definition updated successfully"
+                id: "Caching"
+        '404':
+          description: Tactic not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/model/tactics/{tactic_id}/examples:
+    post:
+      tags: [Admin]
+      summary: Add Tactic Example
+      description: Adds a new code example to a tactic. Example ID is automatically generated by the database.
+      operationId: addTacticExample
+      parameters:
+        - name: tactic_id
+          in: path
+          required: true
+          description: Tactic ID from semantic model
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Example data
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TacticExampleUpdate'
+      responses:
+        '201':
+          description: Example created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+              example:
+                message: "Example added successfully"
+                id: "65f1a2b3c4d5e6f7a8b9c0d1"
+        '404':
+          description: Tactic not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/model/tactics/{tactic_id}/examples/{example_id}:
+    put:
+      tags: [Admin]
+      summary: Update Tactic Example
+      description: Updates an existing code example for a tactic.
+      operationId: updateTacticExample
+      parameters:
+        - name: tactic_id
+          in: path
+          required: true
+          description: Tactic ID from semantic model
+          schema:
+            type: string
+        - name: example_id
+          in: path
+          required: true
+          description: Example ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: Fields to update
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TacticExampleUpdate'
+      responses:
+        '200':
+          description: Example updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+              example:
+                message: "Example updated successfully"
+                id: "65f1a2b3c4d5e6f7a8b9c0d1"
+        '404':
+          description: Tactic or example not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      tags: [Admin]
+      summary: Delete Tactic Example
+      description: Deletes a code example from a tactic.
+      operationId: deleteTacticExample
+      parameters:
+        - name: tactic_id
+          in: path
+          required: true
+          description: Tactic ID from semantic model
+          schema:
+            type: string
+        - name: example_id
+          in: path
+          required: true
+          description: Example ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Example deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+              example:
+                message: "Example deleted successfully"
+                id: "65f1a2b3c4d5e6f7a8b9c0d1"
+        '404':
+          description: Tactic or example not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              type: object
+              properties:
+                timestamp:
+                  type: string
+                  format: date-time
+                  example: "2026-03-03T14:58:11.090079+00:00"
+                totalServices:
+                  type: integer
+                  description: Total number of public services monitored
+                  example: 2
+                healthyServices:
+                  type: integer
+                  description: Number of services reporting healthy status
+                  example: 2
+                unhealthyServices:
+                  type: integer
+                  description: Number of services reporting unhealthy status
+                  example: 0
+            health:
+              type: array
+              items:
+                type: object
+                properties:
+                  service:
+                    type: string
+                    description: Service name
+                  status:
+                    type: string
+                    enum: [ok, error]
+                    description: Service health status
+                  fuseki:
+                    type: string
+                    description: Fuseki connection status (semantic-model-provider only)
+                  mongodb:
+                    type: string
+                    description: MongoDB connection status (complementary-data-provider only)
+                  message:
+                    type: string
+                    description: Error message (if status is error)
+
+    ErrorResponse:
+      type: object
+      description: Standard error response from FastAPI
+      properties:
+        detail:
+          type: string
+          description: Error detail message
+          example: "Tactic Caching not found"
+
+    QualityAttributeErrorResponse:
+      type: object
+      properties:
+        detail:
+          type: string
+
+    SemanticModelResponse:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            model:
+              type: string
+              description: RDF Turtle serialization of the semantic model
+
+    QualityAttributesCollectionResponse:
+      type: object
+      description: Response for collection mode (no qa parameters) - returns minimal data
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            quality-attributes:
+              type: array
+              items:
+                $ref: '#/components/schemas/QualityAttributeCollectionItem'
+
+    QualityAttributeCollectionItem:
+      type: object
+      description: Minimal quality attribute data (collection mode)
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          example: "Security"
+
+    QualityAttributesResourceResponse:
+      type: object
+      description: Response for resource mode (with qa parameters) - returns detailed data
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            quality-attributes:
+              type: array
+              items:
+                $ref: '#/components/schemas/QualityAttributeResourceItem'
+
+    QualityAttributeResourceItem:
+      type: object
+      description: Detailed quality attribute data (resource mode)
+      required:
+        - id
+        - name
+        - definitionReferences
+      properties:
+        id:
+          type: string
+          example: "Security"
+        name:
+          type: string
+          example: "Security"
+        definition:
+          type: string
+          nullable: true
+          description: Definition text (if available)
+        definitionReferences:
+          type: array
+          items:
+            type: string
+          description: References for the definition
+          example: []
+
+    QualityAttributeDetailResponse:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            quality-attribute:
+              $ref: '#/components/schemas/QualityAttributeResourceItem'
+
+    TacticsCollectionResponse:
+      type: object
+      description: Response for collection mode (no t parameters) - returns minimal data
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            tactics:
+              type: array
+              items:
+                $ref: '#/components/schemas/TacticCollectionItem'
+
+    TacticCollectionItem:
+      type: object
+      description: Minimal tactic data (collection mode)
+      required:
+        - id
+        - type
+      properties:
+        id:
+          type: string
+          example: "Containerization"
+        type:
+          type: string
+          enum: [DesignTactic, ImplementationTactic]
+          example: "DesignTactic"
+
+    TacticsResourceResponse:
+      type: object
+      description: Response for resource mode (with t parameters) - returns detailed data
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            tactics:
+              type: array
+              items:
+                $ref: '#/components/schemas/TacticResourceItem'
+
+    SingleTacticResourceResponse:
+      type: object
+      description: Response for single tactic endpoint - returns detailed data including examples
+      properties:
+        response:
+          type: object
+          required:
+            - metadata
+            - tactic
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            tactic:
+              type: object
+              required:
+                - id
+                - name
+                - definitionReferences
+              properties:
+                id:
+                  type: string
+                  example: "Containerization"
+                name:
+                  type: string
+                  example: "Containerization"
+                definition:
+                  type: string
+                  nullable: true
+                  description: Full text definition of the tactic (if available)
+                  example: "The Containerization tactic is characterized by..."
+                definitionReferences:
+                  type: array
+                  items:
+                    type: string
+                  description: Reference numbers for the definition
+                  example: ["12", "128", "291"]
+                examples:
+                  type: array
+                  nullable: true
+                  items:
+                    $ref: '#/components/schemas/Example'
+                  description: Code examples for this tactic
+
+    TacticResourceItem:
+      type: object
+      description: Detailed tactic data (resource mode)
+      required:
+        - id
+        - name
+        - type
+        - definitionReferences
+      properties:
+        id:
+          type: string
+          example: "Containerization"
+        name:
+          type: string
+          example: "Containerization"
+        type:
+          type: string
+          enum: [DesignTactic, ImplementationTactic]
+          example: "DesignTactic"
+        definition:
+          type: string
+          nullable: true
+          description: Definition text (if available)
+        definitionReferences:
+          type: array
+          items:
+            type: string
+          description: References for the definition
+          example: []
+        plantUML:
+          type: string
+          nullable: true
+          description: PlantUML diagram (only included if plantUml parameter is true)
+        examples:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/Example'
+          description: Code examples (only included if examples parameter is true)
+
+    TacticsResponse:
+      type: object
+      deprecated: true
+      description: Deprecated - use TacticsCollectionResponse or TacticsResourceResponse instead
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/Metadata'
+            tactics:
+              type: array
+              items:
+                $ref: '#/components/schemas/Tactic'
+
+    Tactic:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        type:
+          type: string
+          enum: [design, implementation]
+        relevanceScore:
+          type: number
+          format: float
+        qualityAttributes:
+          type: array
+          items:
+            type: object
+            properties:
+              qaId:
+                type: string
+              score:
+                type: number
+        relatedTactics:
+          type: array
+          items:
+            type: object
+            properties:
+              tacticId:
+                type: string
+              score:
+                type: number
+
+    TacticDetailResponse:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/Metadata'
+            tactic:
+              allOf:
+                - $ref: '#/components/schemas/Tactic'
+                - type: object
+                  properties:
+                    definition:
+                      type: string
+                    examples:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Example'
+                    plantUml:
+                      type: string
+
+    DefinitionResponse:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/Metadata'
+            definition:
+              type: string
+
+    ExamplesResponse:
+      type: object
+      description: Response for tactic examples endpoint
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            tactic:
+              type: object
+              required:
+                - id
+                - examples
+              properties:
+                id:
+                  type: string
+                  example: "Containerization"
+                  description: Tactic identifier
+                examples:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Example'
+                  description: List of practical examples for this tactic
+                  example: []
+
+    Example:
+      type: object
+      required:
+        - id
+        - title
+        - language
+        - code
+        - createdAt
+        - lastEditedAt
+      properties:
+        id:
+          type: string
+          description: MongoDB ObjectId of the example
+          example: "69a6e29ecd4f6b23527749dd"
+        title:
+          type: string
+          description: Title of the code example
+          example: "Redis Cache Implementation"
+        language:
+          type: string
+          description: Programming language of the code
+          example: "java"
+        code:
+          type: string
+          description: The actual code example
+          example: "boolean i = true"
+        createdAt:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when the example was created
+          example: "2026-03-03T13:31:10.276251+00:00"
+        lastEditedAt:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when the example was last edited
+          example: "2026-03-03T13:52:46.868555+00:00"
+
+    TacticDefinitionUpdate:
+      type: object
+      description: Update fields for tactic definition (all fields optional)
+      properties:
+        name:
+          type: string
+          description: Tactic name
+          example: "Caching"
+        definition:
+          type: string
+          description: Tactic definition text
+          example: "Store frequently accessed data in a fast-access storage layer"
+        definitionReferences:
+          type: array
+          items:
+            type: string
+          description: References for the definition
+          example: ["Bass et al. 2021"]
+        plantUML:
+          type: string
+          description: PlantUML diagram code
+          example: "@startuml\nComponent1 --> Component2\n@enduml"
+
+    TacticExampleUpdate:
+      type: object
+      description: Update fields for tactic example (all fields optional)
+      properties:
+        title:
+          type: string
+          description: Example title
+          example: "Redis Caching Implementation"
+        language:
+          type: string
+          description: Programming language
+          example: "python"
+        code:
+          type: string
+          description: Code example
+          example: "import redis\ncache = redis.Redis()"
+
+    QualityAttributeDefinitionUpdate:
+      type: object
+      description: Update fields for quality attribute definition (all fields optional)
+      properties:
+        name:
+          type: string
+          description: Quality attribute name
+          example: "Performance Efficiency"
+        definition:
+          type: string
+          description: Quality attribute definition text
+          example: "Performance relative to the amount of resources used"
+        definitionReferences:
+          type: array
+          items:
+            type: string
+          description: References for the definition
+          example: ["ISO/IEC 25010:2011"]
+
+    SuccessResponse:
+      type: object
+      description: Standard success response
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          description: Success message
+          example: "Operation completed successfully"
+        id:
+          type: string
+          description: ID of created/updated resource (optional)
+          example: "65f1a2b3c4d5e6f7a8b9c0d1"
+
+    UploadResponse:
+      type: object
+      required:
+        - status
+        - update_id
+        - message
+        - queues_published
+      properties:
+        status:
+          type: string
+          example: success
+          description: Status of the update
+        update_id:
+          type: string
+          description: The update ID that was processed
+        message:
+          type: string
+          description: Success message
+        queues_published:
+          type: array
+          items:
+            type: string
+          description: List of queues the data was published to
+          example: ["foundation_data_queue", "tacXtac_data_queue", "qaXtac_data_queue"]
+
+    UpdateStatusResponse:
+      type: object
+      description: Response for GET /model/update/status?update_id={id}
+      required:
+        - update_id
+        - overall_status
+        - initiated_at
+        - last_updated
+        - events
+        - has_errors
+        - is_db_written
+      properties:
+        update_id:
+          type: string
+          description: The update identifier
+        overall_status:
+          type: string
+          enum: [processing, completed, failed]
+          description: Overall status of the update
+        initiated_at:
+          type: string
+          format: date-time
+          description: Timestamp of first event
+        last_updated:
+          type: string
+          format: date-time
+          description: Timestamp of last event
+        current_service:
+          type: string
+          nullable: true
+          description: Name of the currently processing service
+        events:
+          type: array
+          description: List of all events for this update
+          items:
+            type: object
+            required: [timestamp, event_type, service]
+            properties:
+              timestamp:
+                type: string
+                format: date-time
+              event_type:
+                type: string
+                enum: [PROCESSING, COMPLETED, ERROR]
+              service:
+                type: string
+              error_details:
+                type: string
+                nullable: true
+        has_errors:
+          type: boolean
+          description: Whether any errors occurred
+        error_details:
+          type: string
+          nullable: true
+          description: Details of the first error if any
+        is_db_written:
+          type: boolean
+          description: Whether data has been written to database
+      example:
+        update_id: xyz123
+        overall_status: processing
+        initiated_at: "2026-02-11T10:30:00Z"
+        last_updated: "2026-02-11T10:35:00Z"
+        current_service: foundational_semantic_model_generator
+        events:
+          - timestamp: "2026-02-11T10:30:00Z"
+            event_type: PROCESSING
+            service: semantic_model_data_receptor
+            error_details: null
+        has_errors: false
+        error_details: null
+        is_db_written: false
+
+    VersionResponse:
+      type: object
+      properties:
+        version:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        file_count:
+          type: integer
+
+    CacheStatsResponse:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              type: object
+              properties:
+                timestamp:
+                  type: string
+                  format: date-time
+                  example: "2026-03-03T15:30:00.000000+00:00"
+            cache:
+              type: object
+              properties:
+                size:
+                  type: integer
+                  description: Number of cached entries
+                  example: 42
+                hits:
+                  type: integer
+                  description: Number of cache hits
+                  example: 1523
+                misses:
+                  type: integer
+                  description: Number of cache misses
+                  example: 87
+                hit_rate:
+                  type: number
+                  format: float
+                  description: Cache hit rate percentage
+                  example: 94.6
+
+    Metadata:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        source:
+          type: string
+        version:
+          type: string
+    
+    MetadataOnlyTimestamp:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+
+    RelevantTacticsResponse:
+      type: object
+      properties:
+        metadata:
+          type: object
+          properties:
+            totalNumTactics:
+              type: integer
+            timestamp:
+              type: string
+              format: date-time
+        tactics:
+          type: array
+          items:
+            $ref: '#/components/schemas/RelevantTactic'
+
+    RelevantTactic:
+      type: object
+      required:
+        - id
+        - type
+        - QualityAttributes
+        - Scores
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+        definition:
+          type: string
+          nullable: true
+        QualityAttributes:
+          type: array
+          items:
+            type: string
+          description: List of Quality Attribute IDs relevant to this tactic
+        Scores:
+          type: array
+          items:
+            type: number
+            format: float
+          description: Scores corresponding to each Quality Attribute (same order)
+        Affects:
+          type: array
+          items:
+            $ref: '#/components/schemas/TacticRelation'
+          nullable: true
+          description: Tactics affected by this tactic (only included if includeTacticRelations=true)
+        AffectedBy:
+          type: array
+          items:
+            $ref: '#/components/schemas/TacticRelation'
+          nullable: true
+          description: Tactics that affect this tactic (only included if includeTacticRelations=true)
+
+    TacticRelation:
+      type: object
+      properties:
+        Tactic:
+          type: string
+          description: Related tactic ID
+        Type:
+          type: string
+          description: Type of the related tactic
+        Definition:
+          type: string
+          nullable: true
+        Score:
+          type: number
+          format: float
+          description: Relevance score for this relation
+
+    TaxonomyResponse:
+      type: object
+      deprecated: true
+      description: Deprecated - use QualityAttributesTaxonomyResponse or TaxonomyResponseTactics instead
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            taxonomy:
+              type: array
+              items:
+                $ref: '#/components/schemas/TaxonomyNode'
+
+    QualityAttributesTaxonomyResponse:
+      type: object
+      description: Response for quality attributes taxonomy endpoint
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            quality-attributes:
+              type: array
+              items:
+                $ref: '#/components/schemas/QualityAttributeCharacteristicItem'
+
+    QualityAttributeCharacteristicItem:
+      type: object
+      description: A quality characteristic (top-level quality attribute)
+      required:
+        - id
+        - name
+        - type
+        - definitionReferences
+        - subCharacteristics
+      properties:
+        id:
+          type: string
+          example: "Compatibility"
+          description: Characteristic identifier
+        name:
+          type: string
+          example: "Compatibility"
+          description: Human-readable characteristic name
+        type:
+          type: string
+          example: "Characteristic"
+          description: Type (always "Characteristic")
+        definition:
+          type: string
+          nullable: true
+          description: Definition text (if available)
+        definitionReferences:
+          type: array
+          items:
+            type: string
+          description: References for the characteristic definition
+          example: []
+        subCharacteristics:
+          type: array
+          items:
+            $ref: '#/components/schemas/QualityAttributeSubCharacteristicItem'
+
+    QualityAttributeSubCharacteristicItem:
+      type: object
+      description: A quality sub-characteristic
+      required:
+        - id
+        - name
+        - type
+        - definitionReferences
+      properties:
+        id:
+          type: string
+          example: "Interoperability"
+          description: Sub-characteristic identifier
+        name:
+          type: string
+          example: "Interoperability"
+          description: Human-readable sub-characteristic name
+        type:
+          type: string
+          example: "SubCharacteristic"
+          description: Type (always "SubCharacteristic")
+        definition:
+          type: string
+          nullable: true
+          description: Definition text (if available)
+        definitionReferences:
+          type: array
+          items:
+            type: string
+          description: References for the sub-characteristic definition
+          example: []
+
+
+    TaxonomyNode:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identifier of the taxonomy node (e.g., Quality Attribute or Tactic category)
+        name:
+          type: string
+          description: Human-readable label
+        type:
+          type: string
+          description: Type of node (e.g., category, subcategory, quality_attribute, tactic)
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaxonomyNode'
+          description: Child nodes in the taxonomy hierarchy
+
+    TaxonomyResponseTactics:
+      type: object
+      description: Response for tactics taxonomy endpoint
+      properties:
+        response:
+          type: object
+          properties:
+            metadata:
+              $ref: '#/components/schemas/MetadataOnlyTimestamp'
+            categories:
+              type: array
+              items:
+                $ref: '#/components/schemas/TacticsCategoryItem'
+
+    TacticsCategoryItem:
+      type: object
+      description: A category grouping tactics
+      required:
+        - id
+        - type
+        - tactics
+      properties:
+        id:
+          type: string
+          example: "Architecture_Optimization"
+          description: Category identifier
+        type:
+          type: string
+          example: "Category"
+          description: Type (always "Category")
+        tactics:
+          type: array
+          items:
+            $ref: '#/components/schemas/TacticTaxonomyItem'
+
+    TacticTaxonomyItem:
+      type: object
+      description: A tactic within a taxonomy category
+      required:
+        - id
+        - name
+        - type
+        - definitionReferences
+      properties:
+        id:
+          type: string
+          example: "Containerization"
+          description: Tactic identifier
+        name:
+          type: string
+          example: "Containerization"
+          description: Human-readable tactic name
+        type:
+          type: string
+          enum: [DesignTactic, ImplementationTactic]
+          example: "DesignTactic"
+          description: Tactic type
+        definitionReferences:
+          type: array
+          items:
+            type: string
+          description: References for the tactic definition
+          example: []
+
+    TaxonomyNodeTactic:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identifier of the taxonomy node (e.g., Quality Attribute or Tactic category)
+        name:
+          type: string
+          description: Human-readable label
+        type:
+          type: string
+          description: Type of node (e.g., category, subcategory, quality_attribute, tactic)
+        Definition:
+          type: string
+          nullable: true
+        DefinitionReferences:
+          type: array
+          items:
+            type: string
+          nullable: true
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaxonomyNode'
+          description: Child nodes in the taxonomy hierarchy
+
+
+    QualityAttributeNotFoundError:
+      type: object
+      properties:
+        detail:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "One or more Quality Attributes do not exist in the model"
+            invalid_quality_attributes:
+              type: array
+              items:
+                type: string
+              description: List of Quality Attribute IDs that were not found
+              example: ["InvalidQA123"]
+            valid_quality_attributes:
+              type: array
+              items:
+                type: string
+              description: List of all valid Quality Attribute IDs in the model
+              example: ["Security", "Performance_Efficiency", "Usability"]
+
+    TacticNotFoundError:
+      type: object
+      properties:
+        detail:
+          type: object
+          properties:
+            message:
+              type: string
+              example: "One or more Tactics do not exist in the model"
+            invalid_tactics:
+              type: array
+              items:
+                type: string
+              description: List of Tactic IDs that were not found
+              example: ["InvalidTactic123"]
+            valid_tactics:
+              type: array
+              items:
+                type: string
+              description: List of all valid Tactic IDs in the model
+              example: ["Containerization", "Pruning", "Buffering"]
+
+    SingleTacticNotFoundError:
+      type: object
+      properties:
+        detail:
+          type: string
+          example: "Tactic not found"
+
+    # Complementary Data Export/Import Schemas
+
+    ComplementaryDataExample:
+      type: object
+      description: Code example for a tactic
+      properties:
+        id:
+          type: string
+          description: Example ID (MongoDB ObjectId, auto-generated on import)
+          example: "507f1f77bcf86cd799439011"
+        title:
+          type: string
+          nullable: true
+          description: Example title
+          example: "Redis Cache Example"
+        language:
+          type: string
+          nullable: true
+          description: Programming language
+          example: "Java"
+        code:
+          type: string
+          nullable: true
+          description: Code example text
+          example: "RedisClient client = new RedisClient();"
+        createdAt:
+          type: string
+          nullable: true
+          description: Creation timestamp (ISO format, auto-generated on import)
+          example: "2026-01-01T10:00:00Z"
+        lastEditedAt:
+          type: string
+          nullable: true
+          description: Last edit timestamp (ISO format, auto-generated on import)
+          example: "2026-01-15T14:20:00Z"
+
+    ComplementaryDataTactic:
+      type: object
+      description: Tactic with complementary data
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          description: Tactic ID (REQUIRED, must match semantic model ID)
+          example: "Caching"
+        name:
+          type: string
+          nullable: true
+          description: Tactic name
+          example: "Caching"
+        definition:
+          type: string
+          nullable: true
+          description: Tactic definition text (may be null/empty)
+          example: "Store frequently accessed data in a fast cache"
+        definitionReferences:
+          type: array
+          items:
+            type: string
+          nullable: true
+          description: List of reference strings
+          example: ["Bass2021", "1"]
+        plantUML:
+          type: string
+          nullable: true
+          description: PlantUML diagram code
+          example: "@startuml\\nCache -> Database\\n@enduml"
+        examples:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComplementaryDataExample'
+          description: List of code examples
+          default: []
+
+    ComplementaryDataQualityAttribute:
+      type: object
+      description: Quality Attribute with complementary data
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          description: Quality Attribute ID (REQUIRED, must match semantic model ID)
+          example: "Performance"
+        name:
+          type: string
+          nullable: true
+          description: Quality Attribute name
+          example: "Performance"
+        definition:
+          type: string
+          nullable: true
+          description: Quality Attribute definition text (may be null/empty)
+          example: "Time behavior and resource utilization"
+        definitionReferences:
+          type: array
+          items:
+            type: string
+          nullable: true
+          description: List of reference strings
+          example: ["ISO25010"]
+
+    ComplementaryDataExportStatistics:
+      type: object
+      description: Statistics for export data
+      required:
+        - total_tactics
+        - total_quality_attributes
+        - total_examples
+      properties:
+        total_tactics:
+          type: integer
+          description: Total number of tactics in export
+          example: 120
+        total_quality_attributes:
+          type: integer
+          description: Total number of quality attributes in export
+          example: 25
+        total_examples:
+          type: integer
+          description: Total number of examples across all tactics
+          example: 45
+
+    ComplementaryDataExportMetadata:
+      type: object
+      description: Metadata for complementary data export
+      required:
+        - timestamp
+        - version
+        - statistics
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          description: Export timestamp (ISO 8601)
+          example: "2026-03-03T14:30:00Z"
+        version:
+          type: string
+          description: Export format version
+          example: "1.0"
+        statistics:
+          $ref: '#/components/schemas/ComplementaryDataExportStatistics'
+
+    ComplementaryDataExportData:
+      type: object
+      description: Complementary data export container
+      required:
+        - metadata
+        - tactics
+        - quality-attributes
+      properties:
+        metadata:
+          $ref: '#/components/schemas/ComplementaryDataExportMetadata'
+        tactics:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComplementaryDataTactic'
+          description: List of tactics with complementary data
+        quality-attributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComplementaryDataQualityAttribute'
+          description: List of quality attributes with complementary data
+
+    ComplementaryDataExportResponse:
+      type: object
+      description: Response for complementary data export
+      required:
+        - response
+      properties:
+        response:
+          $ref: '#/components/schemas/ComplementaryDataExportData'
+
+    ComplementaryDataImportData:
+      type: object
+      description: Data container for complementary data import (metadata is optional)
+      required:
+        - tactics
+        - quality-attributes
+      properties:
+        metadata:
+          $ref: '#/components/schemas/ComplementaryDataExportMetadata'
+          nullable: true
+          description: Optional metadata (ignored during import)
+        tactics:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComplementaryDataTactic'
+          description: List of tactics to import
+          default: []
+        quality-attributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComplementaryDataQualityAttribute'
+          description: List of quality attributes to import
+          default: []
+
+    ComplementaryDataImportRequest:
+      type: object
+      description: Request for complementary data import
+      required:
+        - response
+      properties:
+        response:
+          $ref: '#/components/schemas/ComplementaryDataImportData'
+
+    ResourceImportStatistics:
+      type: object
+      description: Statistics for a single resource type during import
+      properties:
+        in_import:
+          type: integer
+          description: Total number of items in the import
+          example: 2
+        matched:
+          type: integer
+          description: Number of items that matched existing IDs in database
+          example: 2
+        unmatched_in_import:
+          type: array
+          items:
+            type: string
+          description: IDs in import that don't exist in database (not imported)
+          example: []
+        not_in_import:
+          type: array
+          items:
+            type: string
+          description: IDs in database that are not in import (not modified)
+          example: ["SomeTactic", "AnotherTactic"]
+
+    ComplementaryDataImportResult:
+      type: object
+      description: Result of complementary data import
+      required:
+        - message
+        - statistics
+        - updated_tactics
+        - updated_quality_attributes
+      properties:
+        message:
+          type: string
+          description: Result message
+          example: "Import completed"
+        statistics:
+          type: object
+          description: Import statistics for each resource type
+          properties:
+            tactics:
+              $ref: '#/components/schemas/ResourceImportStatistics'
+            quality_attributes:
+              $ref: '#/components/schemas/ResourceImportStatistics'
+        updated_tactics:
+          type: array
+          items:
+            type: string
+          description: List of tactic IDs that were successfully updated
+          example: ["Caching", "LoadBalancing"]
+        updated_quality_attributes:
+          type: array
+          items:
+            type: string
+          description: List of quality attribute IDs that were successfully updated
+          example: ["Performance"]
+
+    ValidationErrorResponse:
+      type: object
+      description: Validation error response (HTTP 422)
+      properties:
+        detail:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                example: "missing"
+              loc:
+                type: array
+                items:
+                  oneOf:
+                    - type: string
+                    - type: integer
+                example: ["body", "response", "tactics", 0, "id"]
+              msg:
+                type: string
+                example: "Field required"
+              input:
+                type: object
+
+
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: OAuth 2.0 authentication with GitHub (planned for future releases)
+      flows:
+        authorizationCode:
+          authorizationUrl: https://github.com/login/oauth/authorize
+          tokenUrl: https://github.com/login/oauth/access_token
+          scopes:
+            read:user: Read user profile
+    
+# Security is disabled for current version, will be enabled in future releases
+# security:
+#   - oauth2: [read:user]

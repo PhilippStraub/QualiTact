@@ -1,0 +1,29 @@
+[project]
+name = "complementary-data-receptor"
+version = "0.1.0"
+description = "Service for managing complementary data (tactics and quality attributes) synchronized with semantic model"
+authors = [
+    {name = "stphic24",email = "philipp.straub@reutlingen-university.de"}
+]
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "fastapi (>=0.128.5,<0.129.0)",
+    "uvicorn (>=0.40.0,<0.41.0)",
+    "aio-pika (>=9.5.8,<10.0.0)",
+    "motor (>=3.7.0,<4.0.0)",
+    "pymongo (>=4.10.1,<5.0.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "pydantic (>=2.10.5,<3.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "complementary_data_receptor", from = "src"}]
+
+[tool.poetry.scripts]
+complementary-data-receptor = "complementary_data_receptor.main:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
