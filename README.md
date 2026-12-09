@@ -27,7 +27,9 @@ The QualiTact model in this branch is based on linked quality attributes and tac
 │   ├── semantic_model_generator/
 │   ├── score_analysis_project_QAxTactics/
 │   └── score_analysis_project_TacticsxTactics/
-└── data/                                     #Experimental data of our study
+└── data/                                     
+    ├── research-results/                     #Experimental data of our study
+    └── qualitact-model-input/                #Data required to reach a defined qualitact state
 ```
 For each tool to create the semantic model, a *dedicated readme* is provided within the project. 
 
