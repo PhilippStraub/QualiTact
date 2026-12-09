@@ -1,7 +1,8 @@
 # QualiTact: A Semantic Model for Quality-driven Development of AI-based Systems based on Architectural Tactics
 
-## Introduction
-In this repository, the *QualiTact* model can be accessed, which supports the quality-driven development of AI-based systems based on tactic identification and planning. In a dedicated journal article, we present our approach for developing the RDF-based semantic model and illustrate how the model supports the identification of applied tactics in the source code of three cases of AI-based systems. *Currently, the contributed article is under review.* However, all data supporting the findings of our study as well as the model can be publicly accessed in this repository. 
+
+## Context
+In this repository, the *QualiTact* model can be accessed, which supports the quality-driven development of AI-based systems based on tactic identification and planning. In a dedicated journal article, we present our approach for developing the RDF-based semantic model and illustrate how the model supports the identification of applied tactics in the source code of three cases of AI-based systems. The article is published in the *Journal of Systems and Software* and can be accessed via [https://doi.org/10.1016/j.jss.2026.113127](https://doi.org/10.1016/j.jss.2026.113127). All data supporting the findings of our study as well as the model can be publicly accessed in this repository. 
 
 This link routes you to the model: [QualiTact Webpage](https://philippstraub.github.io/QualiTact/)
 
@@ -18,6 +19,7 @@ The QualiTact model in this branch is based on linked quality attributes and tac
 ├── index.html                                #Model webpage
 ├── style.css                                 #Webpage style
 ├── references.xlsx                           #References for meanings of tactics
+├── quality attribute assessment sheet.xlsx   #Assessment sheet used for studies' quality attribute retrieval
 ├── README.md                                 #You are here!
 ├── js/                                       #Javascript modules webpage
 ├── semantic model development/               #Tools for semantic model creation
@@ -199,4 +201,19 @@ To resolve this issue, we recommend increasing the number of quality attributes 
 [1] Straub, P., Decker, C., Kuhrmann, M. (2026). On Architectural Tactics for Resource-Constrained and Safety-Critical AI-Based Systems. In: Taibi, D., Smite, D. (eds) Software Engineering and Advanced Applications. SEAA 2025. Lecture Notes in Computer Science, vol 16082. Springer, Cham. https://doi.org/10.1007/978-3-032-04200-2_16
 
 ## Reference this repository 
-*On acceptance, an article reference will be provided here.*
+If you use *QualiTact* in your research, please cite the following article:
+
+> Straub, P., Korfmann, R., & Kuhrmann, M. (2026). QualiTact: A semantic model for quality-driven development of AI-based systems based on architectural tactics. *Journal of Systems and Software*, 113-127. https://doi.org/10.1016/j.jss.2026.113127
+
+BibTeX:
+```bibtex
+@article{Straub2026,
+  title   = {QualiTact: A semantic model for quality-driven development of AI-based systems based on architectural tactics},
+  author  = {Straub, Philipp and Korfmann, Robin and Kuhrmann, Marco},
+  journal = {Journal of Systems and Software},
+  year    = {2026},
+  pages   = {113127},
+  doi     = {10.1016/j.jss.2026.113127},
+  url     = {https://doi.org/10.1016/j.jss.2026.113127}
+}
+```
